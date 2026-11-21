@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { absoluteUrlOf, hrefIn, hrefOf, pageHref, searchHref } from "./href";
+import { absoluteUrlOf, hasRawFormats, hrefIn, hrefOf, pageHref, rawHref, searchHref } from "./href";
 
 describe("hrefOf", () => {
   test("種類ごとの区切りの下に slug を置く", () => {
@@ -33,5 +33,13 @@ describe("searchHref", () => {
   test("検索語をクエリとしてエンコードし、1ページ目は page を付けない", () => {
     expect(searchHref("C# & C++", 1)).toBe("/search?q=C%23+%26+C%2B%2B");
     expect(searchHref("a", 2)).toBe("/search?q=a&page=2");
+  });
+});
+
+describe("rawHref", () => {
+  test("本文の形式の URL を持つのは記事だけ", () => {
+    expect(hasRawFormats({ kind: "article", slug: "a" })).toBe(true);
+    expect(hasRawFormats({ kind: "song", slug: "s" })).toBe(false);
+    expect(rawHref({ kind: "article", slug: "a" }, "md")).toBe("/articles/a.md");
   });
 });

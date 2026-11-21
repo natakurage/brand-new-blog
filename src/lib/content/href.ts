@@ -1,4 +1,4 @@
-import type { BlogPost, ContentKind, Kind } from "./types";
+import type { ContentKind, Kind } from "./types";
 
 export type Addressable = { kind: Kind; slug: string };
 
@@ -24,7 +24,12 @@ export const rawFormats = ["md", "txt"] as const;
 
 export type RawFormat = typeof rawFormats[number];
 
-export const rawHref = (article: BlogPost, format: RawFormat): string => {
+// 本文をそのままの形式でも配っているのは記事だけ
+type RawAddressable = Addressable & { kind: "article" };
+
+export const hasRawFormats = (item: Addressable): item is RawAddressable => item.kind === "article";
+
+export const rawHref = (article: RawAddressable, format: RawFormat): string => {
   return `${hrefOf(article)}.${format}`;
 };
 

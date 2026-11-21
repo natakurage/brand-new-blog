@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { MdClose, MdContentCopy } from "react-icons/md";
 import { PiExport } from "react-icons/pi";
 import useTimeout from "@/app/hooks/useTimeout";
-import { absoluteUrlOf, type Addressable } from "@/lib/content/href";
+import { absoluteUrlOf, hasRawFormats, rawHref, type Addressable } from "@/lib/content/href";
 
 const formats = {
   normal: "通常",
@@ -47,14 +47,13 @@ export default function ListExporter(
     setCopied(false);
   }, 3000);
 
-  const exportedContent = () => {
-    const separatorValue = separatorValues[separator];
-    const formatExtension = format === "normal" ? "" : `.${format}`;
-    const urls = items.map((item) => absoluteUrlOf(item, origin) + formatExtension);
-    const content = urls.join(separatorValue);
+  // 形式を選べるのは記事だけ。記事以外は通常の URL のまま書き出す
+  const canChooseFormat = items.some(hasRawFormats);
+  const urlOf = (item: Addressable): string => (
+    format !== "normal" && hasRawFormats(item) ? new URL(rawHref(item, format), origin).href : absoluteUrlOf(item, origin)
+  );
 
-    return content;
-  };
+  const exportedContent = () => items.map(urlOf).join(separatorValues[separator]);
 
   const handleCopy = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
@@ -102,23 +101,28 @@ export default function ListExporter(
                 </div>
               </>
             }
-            <h3 className="font-bold">記事のフォーマット</h3>
-            <div className="flex flex-wrap gap-2">
-              {
-                (["normal", "txt", "md"] as const).map((f) => (
-                  <label className="w-full flex items-center gap-2" key={formats[f]}>
-                    <input
-                      type="radio"
-                      name="format"
-                      value={f}
-                      checked={format === f}
-                      onChange={() => setFormat(f)}
-                    />
-                    {formats[f]}
-                  </label>
-                ))
-              }
-              </div>
+            {
+              canChooseFormat && <>
+                <h3 className="font-bold">記事のフォーマット</h3>
+                <p className="text-sm text-base-content/70">記事以外は通常のURLで書き出します。</p>
+                <div className="flex flex-wrap gap-2">
+                  {
+                    (["normal", "txt", "md"] as const).map((f) => (
+                      <label className="w-full flex items-center gap-2" key={formats[f]}>
+                        <input
+                          type="radio"
+                          name="format"
+                          value={f}
+                          checked={format === f}
+                          onChange={() => setFormat(f)}
+                        />
+                        {formats[f]}
+                      </label>
+                    ))
+                  }
+                </div>
+              </>
+            }
             <h3 className="font-bold mt-4">区切り文字</h3>
               <div className="flex flex-wrap gap-2">
               {
