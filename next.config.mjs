@@ -29,11 +29,19 @@ const pageRewrites = [
     },
     {
         source: "/articles/:slug.md",
-        destination: "/api/raw/:slug/md"
+        destination: "/api/raw/article/:slug/md"
     },
     {
         source: "/articles/:slug.txt",
-        destination: "/api/raw/:slug/txt"
+        destination: "/api/raw/article/:slug/txt"
+    },
+    {
+        source: "/songs/:slug.md",
+        destination: "/api/raw/song/:slug/md"
+    },
+    {
+        source: "/songs/:slug.txt",
+        destination: "/api/raw/song/:slug/txt"
     }
 ];
 

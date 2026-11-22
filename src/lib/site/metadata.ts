@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { GlobalSettings } from "@/lib/model/types";
+import { rawFormats, rawHref, type RawAddressable, type RawFormat } from "./href";
 
 type OpenGraph = NonNullable<Metadata["openGraph"]>;
 
@@ -17,3 +18,10 @@ export const pageMetadata = (settings: GlobalSettings, path: string, openGraph?:
   alternates: { canonical: path },
   openGraph: { ...siteOpenGraph(settings), url: path, ...openGraph },
 }) satisfies Metadata;
+
+const mediaTypes: Record<RawFormat, string> = { md: "text/markdown", txt: "text/plain" };
+
+// 同じ内容の別の形式。<link rel="alternate" type="..."> になる
+export const rawAlternates = (item: RawAddressable) => Object.fromEntries(
+  rawFormats.map((format) => [mediaTypes[format], rawHref(item, format)]),
+);

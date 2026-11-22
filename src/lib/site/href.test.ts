@@ -8,6 +8,7 @@ import {
   pageHref,
   rawFormats,
   rawHref,
+  rawKinds,
   searchHref,
   sitePathOf,
 } from "./href";
@@ -49,10 +50,12 @@ describe("searchHref", () => {
 });
 
 describe("rawHref", () => {
-  test("本文の形式の URL を持つのは記事だけ", () => {
+  test("本文の形式の URL を持つのは記事と曲", () => {
     expect(hasRawFormats({ kind: "article", slug: "a" })).toBe(true);
-    expect(hasRawFormats({ kind: "song", slug: "s" })).toBe(false);
+    expect(hasRawFormats({ kind: "song", slug: "s" })).toBe(true);
+    expect(hasRawFormats({ kind: "album", slug: "b" })).toBe(false);
     expect(rawHref({ kind: "article", slug: "a" }, "md")).toBe("/articles/a.md");
+    expect(rawHref({ kind: "song", slug: "s" }, "txt")).toBe("/songs/s.txt");
   });
 });
 
@@ -71,15 +74,17 @@ describe("addressOf", () => {
     expect(addressOf(new URL(hrefOf(item), "https://example.com").pathname)).toEqual({ item });
   });
 
-  test("rawHref で作ったパスから、記事と形式に戻る", () => {
-    const item = { kind: "article", slug: "a" } as const;
-    for (const format of rawFormats) {
-      expect(addressOf(rawHref(item, format))).toEqual({ item, format });
+  test("rawHref で作ったパスから、項目と形式に戻る", () => {
+    for (const kind of rawKinds) {
+      const item = { kind, slug: "a" };
+      for (const format of rawFormats) {
+        expect(addressOf(rawHref(item, format))).toEqual({ item, format });
+      }
     }
   });
 
   test("本文の形式を持たない種類では、拡張子も slug の一部", () => {
-    expect(addressOf("/songs/s.md")).toEqual({ item: { kind: "song", slug: "s.md" } });
+    expect(addressOf("/albums/b.md")).toEqual({ item: { kind: "album", slug: "b.md" } });
   });
 
   test("項目を指さないパスは null", () => {

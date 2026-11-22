@@ -46,7 +46,7 @@ const find = (item: Addressable): Promise<Content | Tag | null> => {
   }
 };
 
-// 本文の形式（.md・.txt）へのリンクも、その記事として表す
+// 本文の形式（.md・.txt）へのリンクも、その項目として表す
 async function internalPreview(path: string): Promise<LinkPreview> {
   const url = new URL(path, ORIGIN);
   const address = addressOf(url.pathname);

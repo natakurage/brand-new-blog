@@ -6,7 +6,7 @@ import Link from "next/link";
 import StructuredData from "@/components/StructuredData";
 import { Song } from "@/lib/model/types";
 import { getShareInfo } from "@/lib/site/share";
-import { getSongCreditText } from "@/lib/site/credit";
+import { lyricsMarkdown } from "@/lib/site/rawText";
 import { repositories } from "@/lib/data/repositories";
 import { isPreview } from "@/lib/data/preview";
 import { YouTubePlayer } from "@/components/YoutubePlayer";
@@ -24,8 +24,8 @@ import Credit from "@/components/Credit";
 import type { MusicRecording, WithContext } from "schema-dts";
 import { licenseUrl } from "@/lib/model/license";
 import { CALENDAR, ORIGIN } from "@/lib/config";
-import { pageMetadata } from "@/lib/site/metadata";
-import { absoluteUrlOf, hrefOf } from "@/lib/site/href";
+import { pageMetadata, rawAlternates } from "@/lib/site/metadata";
+import { absoluteUrlOf, hrefOf, rawHref } from "@/lib/site/href";
 import { describe } from "@/lib/model/summary";
 
 // 完成したページを返す。作り置きにない URL は完成を待ってから返すので、存在しなければ 404 になる（待たないと、先に枠を 200 で送ってしまう）
@@ -44,16 +44,18 @@ export async function generateMetadata(props: PageProps<"/songs/[slug]">) {
   const title = song.title + " - " + data.siteName;
   const description = describe(song) || data.description;
   const albums = await placementsFor(song.slug, repositories.albums);
+  const metadata = pageMetadata(data, hrefOf(song), {
+    type: "music.song",
+    title: title,
+    description: description,
+    // OGP の music:musician はプロフィールの URL で、アーティストの URL は持っていないので省く
+    albums: albums.map(({ collection, index }) => ({ url: absoluteUrlOf(collection, ORIGIN), track: index + 1 })),
+  });
   return {
-    ...pageMetadata(data, hrefOf(song), {
-      type: "music.song",
-      title: title,
-      description: description,
-      // OGP の music:musician はプロフィールの URL で、アーティストの URL は持っていないので省く
-      albums: albums.map(({ collection, index }) => ({ url: absoluteUrlOf(collection, ORIGIN), track: index + 1 })),
-    }),
+    ...metadata,
     title: (await isPreview() ? "(プレビュー)" : "") + title,
     description: description,
+    alternates: { ...metadata.alternates, types: rawAlternates(song) },
   };
 }
 
@@ -163,12 +165,10 @@ export default async function SongPage(props: PageProps<"/songs/[slug]">) {
   const { youtube_url, mp3_url, flac_url, other_urls } = separate_urls(song.url);
   const downloadable = !!(mp3_url || flac_url);
 
-  const modifiedLyrics = song.lyrics?.replaceAll(/(?<!\n)\n(?!\n)/g, '  \n');
+  const lyrics = song.lyrics && lyricsMarkdown(song.lyrics);
 
   const shareInfo = getShareInfo(song, data.siteName, ORIGIN);
 
-  const creditText = getSongCreditText(song, ORIGIN, CALENDAR);
-  const shareFullText = `# ${song.title}\n\n ${song.content}\n\n## Lyrics\n\n${modifiedLyrics}\n\n---\n\n${creditText}`;
 
   return (
     <>
@@ -226,7 +226,7 @@ export default async function SongPage(props: PageProps<"/songs/[slug]">) {
               <h2 className="text-2xl font-bold">Lyrics</h2>
                 <div className="prose dark:prose-invert! wrap-break-word">
                   <Markdown>
-                    {modifiedLyrics}
+                    {lyrics}
                   </Markdown>
                 </div>
             </section>
@@ -235,7 +235,7 @@ export default async function SongPage(props: PageProps<"/songs/[slug]">) {
             <Suspense>
               <ListNavigator navigations={navigations} />
             </Suspense>
-            <ShareButtons shareText={shareInfo.text} shareUrl={shareInfo.url} fullText={shareFullText} />
+            <ShareButtons shareText={shareInfo.text} shareUrl={shareInfo.url} fullTextHref={rawHref(song, "md")} />
             <Credit
               workType="曲"
               title={song.title}

@@ -32,13 +32,17 @@ export const rawFormats = ["md", "txt"] as const;
 
 export type RawFormat = typeof rawFormats[number];
 
-// 本文をそのままの形式でも配っているのは記事だけ
-type RawAddressable = Addressable & { kind: "article" };
+// 本文をそのままの形式でも配っている種類（app/api/raw と next.config の rewrites）
+export const rawKinds = ["article", "song"] as const;
 
-export const hasRawFormats = (item: Addressable): item is RawAddressable => item.kind === "article";
+export type RawKind = typeof rawKinds[number];
 
-export const rawHref = (article: RawAddressable, format: RawFormat): string => {
-  return `${hrefOf(article)}.${format}`;
+export type RawAddressable = Addressable & { kind: RawKind };
+
+export const hasRawFormats = (item: Addressable): item is RawAddressable => (rawKinds as readonly Kind[]).includes(item.kind);
+
+export const rawHref = (item: RawAddressable, format: RawFormat): string => {
+  return `${hrefOf(item)}.${format}`;
 };
 
 // hrefOf・rawHref の逆。それ以外のパス（一覧・ページ送り・検索など）は null

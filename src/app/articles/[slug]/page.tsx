@@ -2,7 +2,6 @@ import { parseParams, SlugParams } from "@/lib/site/params";
 import { notFound } from "next/navigation";
 import { BlogPost } from "@/lib/model/types";
 import { getShareInfo } from "@/lib/site/share";
-import { getCreditText } from "@/lib/site/credit";
 import { repositories } from "@/lib/data/repositories";
 import { isPreview } from "@/lib/data/preview";
 import { Suspense } from "react";
@@ -22,7 +21,7 @@ import { licenseUrl } from "@/lib/model/license";
 import Image from "next/image";
 import Link from "next/link";
 import { CALENDAR, ORIGIN } from "@/lib/config";
-import { pageMetadata } from "@/lib/site/metadata";
+import { pageMetadata, rawAlternates } from "@/lib/site/metadata";
 import { absoluteUrlOf, hrefOf, ogImageHref, rawHref } from "@/lib/site/href";
 import { describe } from "@/lib/model/summary";
 
@@ -57,10 +56,7 @@ export async function generateMetadata(props: PageProps<"/articles/[slug]">) {
     description: description,
     alternates: {
       ...metadata.alternates,
-      types: {
-        "text/markdown": rawHref(post, "md"),
-        "text/plain": rawHref(post, "txt"),
-      },
+      types: rawAlternates(post),
     },
   };
 }
@@ -123,8 +119,6 @@ export default async function ArticlePage(props: PageProps<"/articles/[slug]">) 
 
   const contentWarnings = post.tags.map((tag) => tag.contentWarning).filter((cw): cw is string => !!cw);
 
-  const creditText = getCreditText(post, data.author, ORIGIN, CALENDAR);
-  const shareFullText = `# ${post.title}\n\n ${post.content}\n\n---\n\n${creditText}`;
   return (
     <>
       <JsonLD post={post} />
@@ -161,7 +155,7 @@ export default async function ArticlePage(props: PageProps<"/articles/[slug]">) 
             <Suspense>
               <ListNavigator navigations={navigations} />
             </Suspense>
-            <ShareButtons shareText={shareInfo.text} shareUrl={shareInfo.url} fullText={shareFullText} />
+            <ShareButtons shareText={shareInfo.text} shareUrl={shareInfo.url} fullTextHref={rawHref(post, "md")} />
             <Credit
               title={post.title}
               author={data.author}

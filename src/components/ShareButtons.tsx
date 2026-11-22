@@ -10,7 +10,9 @@ interface SocialButton {
   className: string;
 }
 
-export default async function ShareButtons({ shareText, shareUrl, fullText }: { shareText: string, shareUrl: string, fullText?: string }) {
+export default async function ShareButtons(
+  { shareText, shareUrl, fullTextHref }: { shareText: string, shareUrl: string, fullTextHref?: string }
+) {
   const xShareURL = new URL("https://x.com/intent/post");
   xShareURL.searchParams.append("text", shareText);
   xShareURL.searchParams.append("url", shareUrl);
@@ -79,7 +81,7 @@ export default async function ShareButtons({ shareText, shareUrl, fullText }: { 
       <li>
         <CopyButton
           url={shareUrl}
-          fullText={fullText}
+          fullTextHref={fullTextHref}
           className="btn btn-neutral text-white flex-1"
         />
       </li>

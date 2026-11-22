@@ -6,7 +6,8 @@ import useTimeout from "@/app/hooks/useTimeout";
 
 type CopyMessageType = "URLをコピーしました!" | "全文をコピーしました!";
 
-export default function CopyButton({ url, fullText, className }: { url: string, fullText?: string, className?: string }) {
+// 全文は fullTextHref から取得する。本文をページのデータに重ねて持たないため
+export default function CopyButton({ url, fullTextHref, className }: { url: string, fullTextHref?: string, className?: string }) {
   const popoverRef = useRef<HTMLUListElement | null>(null);
   const [copied, setCopied] = useState(false);
   const [copyMessage, setCopyMessage] = useState<CopyMessageType | null>();
@@ -14,13 +15,29 @@ export default function CopyButton({ url, fullText, className }: { url: string, 
     setCopied(false);
   }, 3000);
 
-  const handleClick = (isFullText: boolean) => {
-    const textToCopy = (isFullText && fullText) ? fullText: url;
-    navigator.clipboard.writeText(textToCopy);
+  const notify = (message: CopyMessageType) => {
     setCopied(true);
-    closePopover();
-    setCopyMessage(isFullText ? "全文をコピーしました!" : "URLをコピーしました!");
+    setCopyMessage(message);
     setButtonDisappear();
+  };
+
+  const copyUrl = () => {
+    closePopover();
+    navigator.clipboard.writeText(url);
+    notify("URLをコピーしました!");
+  };
+
+  // Safari はクリックから時間がたった書き込みを拒むので、取得を待たずに Promise のまま ClipboardItem に渡す
+  const copyFullText = async (href: string) => {
+    closePopover();
+    const text = fetch(href).then(async (response) => {
+      if (!response.ok) {
+        throw new Error(`${response.status} ${href}`);
+      }
+      return new Blob([await response.text()], { type: "text/plain" });
+    });
+    await navigator.clipboard.write([new ClipboardItem({ "text/plain": text })]);
+    notify("全文をコピーしました!");
   };
 
   const closePopover = () => {
@@ -54,14 +71,14 @@ export default function CopyButton({ url, fullText, className }: { url: string, 
         className="dropdown dropdown-end menu p-2 shadow bg-base-100 rounded-box w-52"
       >
         <li>
-          <button onClick={() => handleClick(false)}>
+          <button onClick={copyUrl}>
             URLをコピー
           </button>
         </li>
         {
-          fullText !== undefined && (
+          fullTextHref !== undefined && (
             <li>
-              <button onClick={() => handleClick(true)}>
+              <button onClick={() => copyFullText(fullTextHref)}>
                 全文をコピー
               </button>
             </li>

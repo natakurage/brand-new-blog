@@ -48,7 +48,7 @@ export default function ListExporter(
     setCopied(false);
   }, 3000);
 
-  // 形式を選べるのは記事だけ。記事以外は通常の URL のまま書き出す
+  // 形式を選べるのは本文の形式を持つ種類（記事・曲）だけ。ほかは通常の URL のまま書き出す
   const canChooseFormat = items.some(hasRawFormats);
   const urlOf = (item: Addressable): string => (
     format !== "normal" && hasRawFormats(item) ? new URL(rawHref(item, format), origin).href : absoluteUrlOf(item, origin)
@@ -104,8 +104,8 @@ export default function ListExporter(
             }
             {
               canChooseFormat && <>
-                <h3 className="font-bold">記事のフォーマット</h3>
-                <p className="text-sm text-base-content/70">記事以外は通常のURLで書き出します。</p>
+                <h3 className="font-bold">記事・曲のフォーマット</h3>
+                <p className="text-sm text-base-content/70">記事・曲以外は通常のURLで書き出します。</p>
                 <div className="flex flex-wrap gap-2">
                   {
                     (["normal", "txt", "md"] as const).map((f) => (

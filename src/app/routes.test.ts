@@ -1,6 +1,6 @@
 import { expectTypeOf, test } from "vitest";
 import type { AppRouteHandlerRoutes, AppRoutes, RewriteRoutes } from "../../.next/types/routes";
-import type { RawFormat, SegmentOf, rssPath, searchPath } from "@/lib/site/href";
+import type { RawFormat, RawKind, SegmentOf, rssPath, searchPath } from "@/lib/site/href";
 import type { CollectionKind, ContentKind, Kind, Tag } from "@/lib/model/types";
 
 // 型だけの照合なので tsc で確かめる。ルートの型は next typegen（build・dev でも）が src/app と next.config から作る
@@ -24,7 +24,7 @@ test("リスト・アルバム・タグのページ番号のパスはルート�
 });
 
 test("rawHref のパスはルートとして実在する", () => {
-  expectTypeOf<`/${SegmentOf<"article">}/[slug].${RawFormat}`>().toExtend<Routes>();
+  expectTypeOf<WithoutRoute<{ [K in RawKind]: `/${SegmentOf<K>}/[slug].${RawFormat}` }>>().toBeNever();
 });
 
 test("検索と RSS のパスはルートとして実在する", () => {
