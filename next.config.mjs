@@ -45,6 +45,10 @@ const nextConfig = {
         remotePatterns: [
             {
                 hostname: "cdn.sanity.io"
+            },
+            // react-tweet のアイコン・画像（components/TweetEmbed.tsx）
+            {
+                hostname: "pbs.twimg.com"
             }
         ]
     },

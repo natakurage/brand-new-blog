@@ -14,23 +14,17 @@ export default function HLSAudioPlayer({ url }: { url: string }) {
       const hls = new Hls();
       hls.loadSource(url);
       hls.attachMedia(audio);
-      // hls.on(Hls.Events.MANIFEST_PARSED, () => {
-      //   audio.play();
-      // });
-    } else if (audio.canPlayType("application/vnd.apple.mpegurl")) {
-      audio.src = url;
-      // audio.addEventListener("loadedmetadata", () => {
-      //   audio.play();
-      // });
-    } else {
-      console.error("HLS is not supported in this browser.");
+      return () => hls.destroy();
     }
-
-    return () => {
-      if (audio) {
-        audio.src = "";
-      }
-    };
+    if (audio.canPlayType("application/vnd.apple.mpegurl")) {
+      audio.src = url;
+      // src に空文字を入れると、ページ自身の URL を読み込もうとする。属性を外して load するのが読み込みを止める方法
+      return () => {
+        audio.removeAttribute("src");
+        audio.load();
+      };
+    }
+    console.error("HLS is not supported in this browser.");
   }, [url]);
 
   if (!url) {

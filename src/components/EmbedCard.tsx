@@ -65,7 +65,7 @@ function PreviewCard({ url, meta }: { url: string; meta: Metadata }) {
   );
 }
 
-function LinkOnlyCard({ url, notice }: { url: string; notice?: string }) {
+export function LinkOnlyCard({ url, notice }: { url: string; notice?: string }) {
   return (
     <div className="card glass card-compact bg-base-100 shadow-xl my-5 not-prose">
       <div className="card-body">
