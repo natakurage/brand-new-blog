@@ -29,7 +29,7 @@ export const articleListQuery = defineQuery(`{
 export const relatedArticlesQuery = defineQuery(`*[_type == "${sanityTypeOf.article}" && ${hasSlug} && slug.current != $slug && count((tags[]->slug.current)[@ in $tagSlugs]) > 0]
     | order(_createdAt desc) [0...$limit]${articleProjection}`);
 
-const articleSearchFilter = /* groq */ `_type == "${sanityTypeOf.article}" && ${hasSlug} && (body match $terms || title match $terms)`;
+const articleSearchFilter = /* groq */ `_type == "${sanityTypeOf.article}" && ${hasSlug} && [title, body] match text::query($search)`;
 
 export const articleAddressesQuery = defineQuery(`*[${articleFilter}] | order(_createdAt desc)${addressProjection}`);
 

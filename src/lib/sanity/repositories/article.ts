@@ -12,11 +12,10 @@ import { toAddress, toArticleSummary, toBlogPost } from "../mappers";
 import type { SanityBlogPostResolved } from "../types";
 import { sliceOf, type ClientFor } from "../fetchOptions";
 import { slugLookup } from "./capabilities";
+import { textQueryOf } from "../search";
 
 type ArticlePage = { items: SanityBlogPostResolved[]; total: number };
 type Address = { _type: string; slug: string };
-
-const termsOf = (text: string): string[] => text.split(" ").filter(Boolean);
 
 export const createSanityArticleRepository = (clientFor: ClientFor): ArticleRepository => ({
   ...slugLookup(clientFor, { bySlugQuery: articleBySlugQuery, slugsQuery: articleSlugsQuery, map: toBlogPost }),
@@ -44,13 +43,21 @@ export const createSanityArticleRepository = (clientFor: ClientFor): ArticleRepo
   },
 
   async searchAddresses(text, ctx) {
-    const entries = await clientFor(ctx).fetch<Address[]>(articleSearchAddressesQuery, { terms: termsOf(text) });
+    const search = textQueryOf(text);
+    if (!search) {
+      return [];
+    }
+    const entries = await clientFor(ctx).fetch<Address[]>(articleSearchAddressesQuery, { search });
     return entries.map(toAddress);
   },
 
   async search(text, page, ctx) {
-    const terms = termsOf(text);
-    const result = await clientFor(ctx).fetch<ArticlePage>(articleSearchQuery, { terms, ...sliceOf(page) });
+    const search = textQueryOf(text);
+    // 構文の文字だけの入力は語が残らず、そのまま渡すと全件に当たる
+    if (!search) {
+      return { items: [], total: 0 };
+    }
+    const result = await clientFor(ctx).fetch<ArticlePage>(articleSearchQuery, { search, ...sliceOf(page) });
     return { items: result.items.map(toArticleSummary), total: result.total };
   },
 });
