@@ -54,13 +54,16 @@ export const hrefIn = (item: Addressable, collection: Addressable): string => {
 
 export const searchPath = "/search";
 
+// 検索語を渡すクエリパラメータの名前。検索欄のフォームの入力名にも使う
+export const searchQueryParam = "q";
+
 export const rssPath = "/rss";
 
 // サイト全体の OG 画像（app/opengraph-image.tsx）
 export const siteOgImagePath = "/opengraph-image";
 
 export const searchHref = (q: string, n: number): string => {
-  const params = new URLSearchParams({ q });
+  const params = new URLSearchParams({ [searchQueryParam]: q });
   if (n !== 1) {
     params.set("page", String(n));
   }

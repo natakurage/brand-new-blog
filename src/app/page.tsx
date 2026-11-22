@@ -3,7 +3,7 @@ import { repositories } from "@/lib/repositories";
 import StructuredData from "@/components/StructuredData";
 import type { WebSite, WithContext } from "schema-dts";
 import { ORIGIN } from "@/lib/config";
-import { indexHref, pageHref, searchPath, siteOgImagePath } from "@/lib/content/href";
+import { indexHref, pageHref, searchPath, searchQueryParam, siteOgImagePath } from "@/lib/content/href";
 import { pageMetadata } from "@/lib/metadata";
 
 export async function generateMetadata() {
@@ -25,7 +25,7 @@ async function JsonLD() {
     image: new URL(siteOgImagePath, ORIGIN).href,
     potentialAction: {
       "@type": "SearchAction",
-      target: new URL(`${searchPath}?q={search_term_string}`, ORIGIN).href,
+      target: new URL(`${searchPath}?${searchQueryParam}={search_term_string}`, ORIGIN).href,
       // @ts-expect-error: 'query-input' is not in the schema-dts types but required by schema.org
       "query-input": "required name=search_term_string"
     },

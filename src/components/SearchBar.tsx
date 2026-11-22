@@ -1,33 +1,35 @@
 "use client";
 
-import { useRouter } from "nextjs-toploader/app";
-import { useState } from "react";
+import Form from "next/form";
+import { useTopLoader } from "nextjs-toploader";
 import { MdSearch } from "react-icons/md";
-import { searchHref } from "@/lib/content/href";
+import { searchPath, searchQueryParam } from "@/lib/content/href";
 
 export default function SearchBar({ onSubmit }: { onSubmit?: () => void }) {
-  const [query, setQuery] = useState("");
-  const router = useRouter();
+  const loader = useTopLoader();
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (query.length < 2) return;
+    const query = new FormData(e.currentTarget).get(searchQueryParam);
+    if (typeof query !== "string" || !query.trim()) {
+      e.preventDefault();
+      return;
+    }
+    // Form の遷移はリンクのクリックではないので、プログレスバーが自動では始まらない
+    loader.start();
     onSubmit?.();
-    router.push(searchHref(query, 1));
   };
 
   return (
-    <form onSubmit={handleSubmit} className="flex">
+    <Form action={searchPath} onSubmit={handleSubmit} className="flex">
       <label className="input w-full flex items-center gap-2">
         <input
           type="text"
+          name={searchQueryParam}
           className="grow w-full overflow-x-auto"
           placeholder="Search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
         />
         <MdSearch />
       </label>
-    </form>
+    </Form>
   );
 }

@@ -3,10 +3,10 @@ import * as v from "valibot";
 import ItemList from "@/components/ItemList";
 import { repositories } from "@/lib/repositories";
 import { PageNumber, parseSearchParams } from "@/lib/params";
-import { searchHref } from "@/lib/content/href";
+import { searchHref, searchQueryParam } from "@/lib/content/href";
 
 const SearchParams = v.object({
-  q: v.optional(v.pipe(v.string(), v.trim())),
+  [searchQueryParam]: v.optional(v.pipe(v.string(), v.trim())),
   page: v.optional(PageNumber),
 });
 
