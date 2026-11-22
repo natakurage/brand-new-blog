@@ -3,7 +3,6 @@ import "./globals.css";
 import { Footer } from "@/components/Footer";
 import { repositories } from "@/lib/repositories";
 import NextTopLoader from "nextjs-toploader";
-import AntiAdblock from "@/components/AntiAdblock";
 import { ThemeProvider } from "next-themes";
 import { isPreview } from "@/lib/preview";
 import PreviewWarning from "@/components/PreviewWarning";
@@ -56,7 +55,6 @@ export default async function RootLayout({
             { data.useSidebar && <SideBar pages={data.navbarPages} /> }
           </div>
           <Footer />
-          { data.adblock && !preview && <AntiAdblock /> }
         </ThemeProvider>
       </body>
     </html>

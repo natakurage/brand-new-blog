@@ -206,7 +206,6 @@ export const toSiteSettings = (gs: SanityGlobalSettingsResolved, linkLists: Sani
     bio: gs.bio ?? "",
     contactUrl: gs.contactUrl,
     useSidebar: gs.useSidebar ?? false,
-    adblock: gs.adblock ?? false,
     showRelatedPosts: gs.showRelatedPosts ?? false,
     showNewPosts: gs.showNewPosts ?? false,
     itemsPerPage: gs.itemsPerPage ?? 10,

@@ -26,7 +26,6 @@ export interface GlobalSettings {
   bio: string;
   contactUrl?: string;
   useSidebar: boolean;
-  adblock: boolean;
   showRelatedPosts: boolean;
   showNewPosts: boolean;
   itemsPerPage: number;
