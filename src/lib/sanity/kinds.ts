@@ -1,4 +1,4 @@
-import type { Kind } from "@/lib/content/types";
+import type { Kind } from "@/lib/model/types";
 import type { Tag as SanityTag } from "../../../@types/sanity/sanity.types";
 import type { SanityBlogPostResolved, SanityMusicAlbumResolved, SanityPostListResolved, SanitySongResolved } from "./types";
 

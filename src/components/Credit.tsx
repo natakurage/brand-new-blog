@@ -1,6 +1,6 @@
 import Markdown from "react-markdown";
-import type { CcLicenseId, License } from "@/lib/content/license";
-import { ccLicenses } from "@/lib/content/license";
+import type { CcLicenseId, License } from "@/lib/model/license";
+import { ccLicenses } from "@/lib/model/license";
 import Link from "next/link";
 import Image from "next/image";
 import CopyLicenseButton from "./CopyLicenseButton";

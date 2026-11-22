@@ -1,9 +1,9 @@
 import { Suspense } from "react";
 import * as v from "valibot";
 import ItemList from "@/components/ItemList";
-import { repositories } from "@/lib/repositories";
-import { PageNumber, parseSearchParams } from "@/lib/params";
-import { searchHref, searchQueryParam } from "@/lib/content/href";
+import { repositories } from "@/lib/data/repositories";
+import { PageNumber, parseSearchParams } from "@/lib/site/params";
+import { searchHref, searchQueryParam } from "@/lib/site/href";
 
 const SearchParams = v.object({
   [searchQueryParam]: v.optional(v.pipe(v.string(), v.trim())),

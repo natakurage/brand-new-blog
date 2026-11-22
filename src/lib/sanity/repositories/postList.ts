@@ -1,4 +1,4 @@
-import type { PostListRepository } from "@/lib/content/repository";
+import type { PostListRepository } from "@/lib/model/repository";
 import { postListBySlugQuery, postListListQuery, postListSlugsQuery, postListsContainingQuery } from "../queries";
 import { toPostList, toPostListSummary } from "../mappers";
 import type { SanityPostListResolved } from "../types";

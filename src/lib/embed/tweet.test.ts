@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { tweetIdOf } from "./fetchTweet";
+import { tweetIdOf } from "./tweet";
 
 describe("tweetIdOf", () => {
   test("x.com と twitter.com の投稿の URL から ID を取り出す", () => {

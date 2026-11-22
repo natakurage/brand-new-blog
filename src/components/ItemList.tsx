@@ -1,6 +1,5 @@
-import type { ContentSummary } from "@/lib/content/types";
-import { pageCount } from "@/lib/content/pagination";
-import type { Addressable } from "@/lib/content/href";
+import type { Addressable, ContentSummary } from "@/lib/model/types";
+import { pageCount } from "@/lib/site/pagination";
 import Paginator from "./Paginator";
 import ListItem from "./ListItem";
 import ListExporter from "./ListExporter";

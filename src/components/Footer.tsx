@@ -1,4 +1,4 @@
-import { repositories } from "@/lib/repositories";
+import { repositories } from "@/lib/data/repositories";
 import Link from "next/link";
 import SiteLink from "./SiteLink";
 import { FaXTwitter, FaGithub, FaBluesky, FaYoutube, FaKey } from "react-icons/fa6";

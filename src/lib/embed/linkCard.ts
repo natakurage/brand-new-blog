@@ -1,12 +1,12 @@
 import { load } from "cheerio";
 import { cacheLife } from "next/cache";
-import type { Content, Tag } from "@/lib/content/types";
-import { repositories } from "@/lib/repositories";
-import { ORIGIN } from "./config";
-import { describe } from "./content/summary";
-import { addressOf, hasOgImage, ogImageHref, type Addressable } from "./content/href";
+import type { Addressable, Content, Tag } from "@/lib/model/types";
+import { repositories } from "@/lib/data/repositories";
+import { ORIGIN } from "@/lib/config";
+import { describe } from "@/lib/model/summary";
+import { addressOf, hasOgImage, ogImageHref } from "@/lib/site/href";
 
-export interface Metadata {
+export interface LinkCardData {
   metadata: {
       website: string;
       title: string;
@@ -20,7 +20,7 @@ export interface Metadata {
 // noPreview はリンク先が存在するがプレビューを作れないもの（Web ページでない、プレビュー未対応の内部ページ）。
 // unavailable は一時的に取得できなかったもの
 export type LinkPreview =
-  | { status: "found"; metadata: Metadata }
+  | { status: "found"; metadata: LinkCardData }
   | { status: "notFound" }
   | { status: "noPreview" }
   | { status: "unavailable" };

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { revalidateTag } from "next/cache";
-import { parseChangeNotification } from "@/lib/source";
-import { tagsToInvalidate } from "@/lib/content/cacheTags";
+import { parseChangeNotification } from "@/lib/data/source";
+import { tagsToInvalidate } from "@/lib/data/cacheTags";
 
 export async function POST(req: NextRequest) {
   const notification = await parseChangeNotification(req);

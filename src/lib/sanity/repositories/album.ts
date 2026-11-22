@@ -1,4 +1,4 @@
-import type { AlbumRepository } from "@/lib/content/repository";
+import type { AlbumRepository } from "@/lib/model/repository";
 import { albumBySlugQuery, albumListQuery, albumSlugsQuery, albumsContainingQuery } from "../queries";
 import { toAlbum, toAlbumSummary } from "../mappers";
 import type { SanityMusicAlbumResolved } from "../types";

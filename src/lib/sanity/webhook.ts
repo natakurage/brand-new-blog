@@ -2,8 +2,8 @@ import "server-only";
 import * as v from "valibot";
 import type { NextRequest } from "next/server";
 import { parseBody } from "next-sanity/webhook";
-import type { Change, ChangeNotification } from "@/lib/content/change";
-import { isCollectionKind, itemKindIn } from "@/lib/content/types";
+import type { Change, ChangeNotification } from "@/lib/model/change";
+import { isCollectionKind, itemKindIn } from "@/lib/model/types";
 import { kindOfSanityType } from "./kinds";
 
 /*

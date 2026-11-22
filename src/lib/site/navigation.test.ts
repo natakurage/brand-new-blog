@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { navigationIn, navigationsFor, placementIn } from "./navigation";
-import { album, article, postList, song } from "./fixtures";
-import type { PostList } from "./types";
+import { album, article, postList, song } from "@/lib/model/fixtures";
+import type { PostList } from "@/lib/model/types";
 
 const list = postList("l", [article("a"), article("b"), article("c")]);
 

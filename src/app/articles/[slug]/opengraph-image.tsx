@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
-import { parseParams, SlugParams } from "@/lib/params";
-import { repositories } from "@/lib/repositories";
-import { ogImageSize, renderOgImage } from "@/lib/ogImage";
+import { parseParams, SlugParams } from "@/lib/site/params";
+import { repositories } from "@/lib/data/repositories";
+import { ogImageSize, renderOgImage } from "@/lib/site/ogImage";
 
 export const size = ogImageSize;
 export const contentType = "image/png";

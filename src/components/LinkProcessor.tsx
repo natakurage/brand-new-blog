@@ -2,7 +2,7 @@ import EmbedCard from "./EmbedCard";
 import TweetEmbed from "./TweetEmbed";
 import { YouTubePlayer } from "./YoutubePlayer";
 import { ORIGIN } from "@/lib/config";
-import { sitePathOf } from "@/lib/content/href";
+import { sitePathOf } from "@/lib/site/href";
 
 export function isYouTube(url: string) {
   try {

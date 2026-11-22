@@ -4,7 +4,8 @@ import { useRef, useState } from "react";
 import { MdClose, MdContentCopy } from "react-icons/md";
 import { PiExport } from "react-icons/pi";
 import useTimeout from "@/app/hooks/useTimeout";
-import { absoluteUrlOf, hasRawFormats, rawHref, type Addressable } from "@/lib/content/href";
+import { absoluteUrlOf, hasRawFormats, rawHref } from "@/lib/site/href";
+import type { Addressable } from "@/lib/model/types";
 
 const formats = {
   normal: "通常",

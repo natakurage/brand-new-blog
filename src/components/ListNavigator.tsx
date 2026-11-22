@@ -1,7 +1,7 @@
 "use client";
 
-import type { ListNavigation } from "@/lib/content/navigation";
-import { listParam } from "@/lib/content/href";
+import type { ListNavigation } from "@/lib/site/navigation";
+import { listParam } from "@/lib/site/href";
 import SiteLink from "./SiteLink";
 import { useSearchParams } from "next/navigation";
 import { MdNavigateBefore, MdNavigateNext } from "react-icons/md";

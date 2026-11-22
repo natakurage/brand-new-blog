@@ -1,5 +1,5 @@
 import type { SanityClient } from "next-sanity";
-import type { ReadContext } from "@/lib/content/repository";
+import type { ReadContext } from "@/lib/model/repository";
 
 export type ClientFor = (ctx: ReadContext) => SanityClient;
 

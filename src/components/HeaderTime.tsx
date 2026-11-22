@@ -3,8 +3,8 @@ import { MdUpdate } from "react-icons/md";
 import { FaRegHourglass, FaRulerHorizontal, FaScrewdriverWrench } from "react-icons/fa6";
 import { cacheLife, cacheTag } from "next/cache";
 import { CALENDAR } from "@/lib/config";
-import type { Addressable } from "@/lib/content/href";
-import { documentTag } from "@/lib/content/cacheTags";
+import type { Addressable } from "@/lib/model/types";
+import { documentTag } from "@/lib/data/cacheTags";
 
 interface HeaderTimeProps {
   item: Addressable;

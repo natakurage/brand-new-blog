@@ -1,4 +1,4 @@
-import type { ArticleSummary } from "@/lib/content/types";
+import type { ArticleSummary } from "@/lib/model/types";
 import ListItem from "./ListItem";
 
 export async function RelatedPosts({ posts }: { posts: ArticleSummary[] }) {

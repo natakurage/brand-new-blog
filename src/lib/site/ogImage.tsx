@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { repositories } from "@/lib/repositories";
+import { repositories } from "@/lib/data/repositories";
 
 export const ogImageSize = { width: 1200, height: 630 };
 

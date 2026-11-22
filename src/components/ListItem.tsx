@@ -2,8 +2,9 @@ import SiteLink from "./SiteLink";
 import { MdAccessTime } from "react-icons/md";
 import TagList from "./TagList";
 import { FaRegHourglass, FaRulerHorizontal } from "react-icons/fa6";
-import { hasDigest, isWork, type ContentKind, type ContentSummary } from "@/lib/content/types";
-import { hrefIn, hrefOf, type Addressable } from "@/lib/content/href";
+import { hasDigest, isWork, type ContentKind, type ContentSummary } from "@/lib/model/types";
+import { hrefIn, hrefOf } from "@/lib/site/href";
+import type { Addressable } from "@/lib/model/types";
 import { CALENDAR } from "@/lib/config";
 
 const kindLabels: Record<ContentKind, string> = {

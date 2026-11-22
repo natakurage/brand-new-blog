@@ -1,8 +1,8 @@
 import "server-only";
 import type { ComponentType } from "react";
 import type { NextRequest } from "next/server";
-import type { Repositories } from "@/lib/content/repository";
-import type { ChangeNotification } from "@/lib/content/change";
+import type { Repositories } from "@/lib/model/repository";
+import type { ChangeNotification } from "@/lib/model/change";
 import { createSanityRepositories } from "@/lib/sanity/repositories";
 import { getClient } from "@/lib/sanity/client";
 import { parseSanityWebhook } from "@/lib/sanity/webhook";

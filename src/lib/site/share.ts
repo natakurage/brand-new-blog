@@ -1,4 +1,4 @@
-import type { CollectionSummary, ItemSummary } from "./types";
+import type { CollectionSummary, ItemSummary } from "@/lib/model/types";
 import { absoluteUrlOf } from "./href";
 
 interface ShareInfo {

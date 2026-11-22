@@ -1,5 +1,4 @@
-import type { Kind } from "./types";
-import type { Addressable } from "./href";
+import type { Addressable, Kind } from "./types";
 
 // CMS で起きた変更。slugs は変更前後の slug（slug が変わったときは両方）。
 // membershipChanged は、その種類にどの文書が含まれるか・どのタグに属するかが変わりうる変更（作成・削除・slug やタグの変更）かどうか。

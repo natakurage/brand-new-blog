@@ -1,5 +1,5 @@
-import { hrefOf } from "@/lib/content/href";
-import { Tag } from "@/lib/content/types";
+import { hrefOf } from "@/lib/site/href";
+import { Tag } from "@/lib/model/types";
 import SiteLink from "./SiteLink";
 
 export default function TagList({ tags, className }: { tags: Tag[], className?: string }) {

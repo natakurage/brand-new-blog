@@ -1,6 +1,17 @@
 import { describe, expect, test } from "vitest";
-import { absoluteUrlOf, addressOf, hasRawFormats, hrefIn, hrefOf, pageHref, rawFormats, rawHref, searchHref, sitePathOf, type Addressable } from "./href";
-import type { Kind } from "./types";
+import {
+  absoluteUrlOf,
+  addressOf,
+  hasRawFormats,
+  hrefIn,
+  hrefOf,
+  pageHref,
+  rawFormats,
+  rawHref,
+  searchHref,
+  sitePathOf,
+} from "./href";
+import type { Addressable, Kind } from "@/lib/model/types";
 
 describe("hrefOf", () => {
   test("種類ごとの区切りの下に slug を置く", () => {

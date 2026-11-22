@@ -1,4 +1,4 @@
-import type { Page, PageRequest } from "./repository";
+import type { Page, PageRequest } from "@/lib/model/repository";
 
 // 一覧の URL はその一覧そのものを指すので、空でも1ページ目は存在する
 export const pageCount = (total: number, size: number): number => Math.max(1, Math.ceil(total / size));

@@ -1,10 +1,10 @@
 import ItemList from "@/components/ItemList";
-import { repositories } from "@/lib/repositories";
+import { repositories } from "@/lib/data/repositories";
 import StructuredData from "@/components/StructuredData";
 import type { WebSite, WithContext } from "schema-dts";
 import { ORIGIN } from "@/lib/config";
-import { indexHref, pageHref, searchPath, searchQueryParam, siteOgImagePath } from "@/lib/content/href";
-import { pageMetadata } from "@/lib/metadata";
+import { indexHref, pageHref, searchPath, searchQueryParam, siteOgImagePath } from "@/lib/site/href";
+import { pageMetadata } from "@/lib/site/metadata";
 
 export async function generateMetadata() {
   const data = await repositories.siteSettings.get();

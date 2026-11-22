@@ -1,4 +1,4 @@
-import { fetchLinkPreview, type Metadata } from "@/lib/fetchMetadata";
+import { fetchLinkPreview, type LinkCardData } from "@/lib/embed/linkCard";
 import SiteLink from "./SiteLink";
 import { Suspense } from "react";
 
@@ -24,7 +24,7 @@ async function EmbedCardInner({ url }: { url: string }) {
   }
 }
 
-function PreviewCard({ url, meta }: { url: string; meta: Metadata }) {
+function PreviewCard({ url, meta }: { url: string; meta: LinkCardData }) {
   const isInternal = url.startsWith("/");
 
   return (

@@ -1,17 +1,17 @@
 import { cache } from "react";
-import { parseParams, SlugPageParams } from "@/lib/params";
-import { Album } from "@/lib/content/types";
-import { repositories } from "@/lib/repositories";
+import { parseParams, SlugPageParams } from "@/lib/site/params";
+import { Album } from "@/lib/model/types";
+import { repositories } from "@/lib/data/repositories";
 import { notFound } from "next/navigation";
 import ItemList from "@/components/ItemList";
 import StructuredData from "@/components/StructuredData";
 import type { MusicAlbum, WithContext } from "schema-dts";
-import { licenseUrl } from "@/lib/content/license";
+import { licenseUrl } from "@/lib/model/license";
 import { ORIGIN } from "@/lib/config";
-import { absoluteUrlOf, hrefOf, ogImageHref, pageHref } from "@/lib/content/href";
-import { hasPage, pageOf } from "@/lib/content/pagination";
-import { pageMetadata } from "@/lib/metadata";
-import { digestOf } from "@/lib/content/summary";
+import { absoluteUrlOf, hrefOf, ogImageHref, pageHref } from "@/lib/site/href";
+import { hasPage, pageOf } from "@/lib/site/pagination";
+import { pageMetadata } from "@/lib/site/metadata";
+import { digestOf } from "@/lib/model/summary";
 
 // 完成したページを返す。作り置きにない URL は完成を待ってから返すので、存在しなければ 404 になる（待たないと、先に枠を 200 で送ってしまう）
 export const ensureStatic = "navigation";

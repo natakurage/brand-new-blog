@@ -1,4 +1,4 @@
-import type { PagedList, SlugLookup } from "@/lib/content/repository";
+import type { PagedList, SlugLookup } from "@/lib/model/repository";
 import { sliceOf, type ClientFor } from "../fetchOptions";
 
 export const slugLookup = <E, T>(

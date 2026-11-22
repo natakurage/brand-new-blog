@@ -1,6 +1,4 @@
-import type { ContentKind, Kind } from "./types";
-
-export type Addressable = { kind: Kind; slug: string };
+import type { Addressable, ContentKind, Kind } from "@/lib/model/types";
 
 const segments = {
   article: "articles",

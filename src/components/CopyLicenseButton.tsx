@@ -1,7 +1,7 @@
 "use client";
 
-import type { CcLicenseId } from "@/lib/content/license";
-import { ccLicenses } from "@/lib/content/license";
+import type { CcLicenseId } from "@/lib/model/license";
+import { ccLicenses } from "@/lib/model/license";
 import { useState } from "react";
 import { MdContentCopy } from "react-icons/md";
 

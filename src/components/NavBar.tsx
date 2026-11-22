@@ -9,7 +9,7 @@ import { MdComputer, MdDarkMode, MdLightMode, MdRssFeed } from "react-icons/md";
 import Image from "next/image";
 import { useTheme } from "next-themes";
 import { useMounted } from "@/app/hooks/useMounted";
-import { rssPath } from "@/lib/content/href";
+import { rssPath } from "@/lib/site/href";
 
 export function NavBar({
   topLogo,

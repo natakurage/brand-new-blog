@@ -1,11 +1,11 @@
 import ItemList from "@/components/ItemList";
-import { parseParams, SlugPageParams } from "@/lib/params";
+import { parseParams, SlugPageParams } from "@/lib/site/params";
 import ContentWarning from "@/components/ContentWarning";
-import { repositories } from "@/lib/repositories";
+import { repositories } from "@/lib/data/repositories";
 import { notFound } from "next/navigation";
-import { hrefOf, pageHref } from "@/lib/content/href";
-import { hasPage } from "@/lib/content/pagination";
-import { pageMetadata } from "@/lib/metadata";
+import { hrefOf, pageHref } from "@/lib/site/href";
+import { hasPage } from "@/lib/site/pagination";
+import { pageMetadata } from "@/lib/site/metadata";
 
 // 完成したページを返す。作り置きにない URL は完成を待ってから返すので、存在しなければ 404 になる（待たないと、先に枠を 200 で送ってしまう）
 export const ensureStatic = "navigation";

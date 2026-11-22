@@ -2,8 +2,8 @@ import Link from "next/link";
 import SiteLink from "@/components/SiteLink";
 import SearchBar from "@/components/SearchBar";
 import { MdRssFeed } from "react-icons/md";
-import { LinkItem } from "@/lib/content/types";
-import { rssPath } from "@/lib/content/href";
+import { LinkItem } from "@/lib/model/types";
+import { rssPath } from "@/lib/site/href";
 
 export default function SideBar({ pages }: { pages?: LinkItem[] }) {
   return (

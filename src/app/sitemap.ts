@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
-import { repositories } from "@/lib/repositories";
+import { repositories } from "@/lib/data/repositories";
 import { ORIGIN } from "@/lib/config";
-import { hrefOf, indexHref, pageHref } from "@/lib/content/href";
-import { pageCount } from "@/lib/content/pagination";
+import { hrefOf, indexHref, pageHref } from "@/lib/site/href";
+import { pageCount } from "@/lib/site/pagination";
 
 type SitemapEntry = MetadataRoute.Sitemap[number];
 

@@ -3,7 +3,7 @@
 import Form from "next/form";
 import { useTopLoader } from "nextjs-toploader";
 import { MdSearch } from "react-icons/md";
-import { searchPath, searchQueryParam } from "@/lib/content/href";
+import { searchPath, searchQueryParam } from "@/lib/site/href";
 
 export default function SearchBar({ onSubmit }: { onSubmit?: () => void }) {
   const loader = useTopLoader();

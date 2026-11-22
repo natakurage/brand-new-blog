@@ -1,15 +1,15 @@
 import { NavBar } from "@/components/NavBar";
 import "./globals.css";
 import { Footer } from "@/components/Footer";
-import { repositories } from "@/lib/repositories";
+import { repositories } from "@/lib/data/repositories";
 import NextTopLoader from "nextjs-toploader";
 import { ThemeProvider } from "next-themes";
-import { isPreview } from "@/lib/preview";
+import { isPreview } from "@/lib/data/preview";
 import PreviewWarning from "@/components/PreviewWarning";
 import SideBar from "@/components/SideBar";
 import { ORIGIN } from "@/lib/config";
-import { siteOpenGraph } from "@/lib/metadata";
-import { PreviewTools } from "@/lib/source";
+import { siteOpenGraph } from "@/lib/site/metadata";
+import { PreviewTools } from "@/lib/data/source";
 
 export async function generateMetadata() {
   const data = await repositories.siteSettings.get();

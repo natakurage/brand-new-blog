@@ -1,12 +1,12 @@
 import * as v from "valibot";
-import { parseParams, SlugParam } from "@/lib/params";
+import { parseParams, SlugParam } from "@/lib/site/params";
 import { notFound } from "next/navigation";
-import { isPreview } from "@/lib/preview";
-import { repositories } from "@/lib/repositories";
-import { getCreditText } from "@/lib/content/credit";
+import { isPreview } from "@/lib/data/preview";
+import { repositories } from "@/lib/data/repositories";
+import { getCreditText } from "@/lib/site/credit";
 import { CALENDAR, ORIGIN } from "@/lib/config";
-import { toPlainText } from "@/lib/content/summary";
-import { rawFormats } from "@/lib/content/href";
+import { toPlainText } from "@/lib/model/summary";
+import { rawFormats } from "@/lib/site/href";
 
 const RawParams = v.strictObject({ slug: SlugParam, format: v.pipe(v.string(), v.picklist(rawFormats)) });
 

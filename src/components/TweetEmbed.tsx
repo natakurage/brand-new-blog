@@ -18,7 +18,7 @@ import {
   type TwitterComponents,
 } from "react-tweet";
 import type { Tweet } from "react-tweet/api";
-import { fetchTweet, tweetIdOf } from "@/lib/fetchTweet";
+import { fetchTweet, tweetIdOf } from "@/lib/embed/tweet";
 import { LinkOnlyCard } from "./EmbedCard";
 
 // 画像を自サイトの画像最適化を通して配り、閲覧者のブラウザが X に通信しないようにする

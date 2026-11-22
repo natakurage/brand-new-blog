@@ -1,9 +1,9 @@
 import ItemList from "@/components/ItemList";
-import { parseParams, PageParams } from "@/lib/params";
-import { repositories } from "@/lib/repositories";
-import { indexHref, pageHref } from "@/lib/content/href";
-import { pageMetadata } from "@/lib/metadata";
-import { hasPage } from "@/lib/content/pagination";
+import { parseParams, PageParams } from "@/lib/site/params";
+import { repositories } from "@/lib/data/repositories";
+import { indexHref, pageHref } from "@/lib/site/href";
+import { pageMetadata } from "@/lib/site/metadata";
+import { hasPage } from "@/lib/site/pagination";
 import { notFound } from "next/navigation";
 
 // 完成したページを返す。作り置きにない URL は完成を待ってから返すので、存在しなければ 404 になる（待たないと、先に枠を 200 で送ってしまう）

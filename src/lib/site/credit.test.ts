@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { getSongCreditText } from "./credit";
 import { createCalendar } from "./date";
-import { song } from "./fixtures";
+import { song } from "@/lib/model/fixtures";
 
 const calendar = createCalendar({ locale: "ja-JP", timeZone: "Asia/Tokyo" });
 

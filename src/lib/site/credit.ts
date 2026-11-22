@@ -1,6 +1,6 @@
-import type { BlogPost, Song } from "./types";
+import type { BlogPost, Song } from "@/lib/model/types";
 import { absoluteUrlOf } from "./href";
-import { licenseLabel } from "./license";
+import { licenseLabel } from "@/lib/model/license";
 import type { Calendar } from "./date";
 
 const field = (key: string, value: string): string => `${key}: ${value}`;

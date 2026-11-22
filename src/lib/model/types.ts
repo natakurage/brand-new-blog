@@ -2,6 +2,9 @@ import type { License } from "./license";
 
 export type Kind = ContentKind | Tag["kind"];
 
+// 種類と slug で、サイトの中の1つの項目を特定する
+export type Addressable = { kind: Kind; slug: string };
+
 export interface LinkItem {
   href: string;
   name: string;

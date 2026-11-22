@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import type { GlobalSettings } from "@/lib/content/types";
+import type { GlobalSettings } from "@/lib/model/types";
 
 type OpenGraph = NonNullable<Metadata["openGraph"]>;
 

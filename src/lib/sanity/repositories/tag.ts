@@ -1,5 +1,5 @@
-import type { TagRepository } from "@/lib/content/repository";
-import type { ContentKind } from "@/lib/content/types";
+import type { TagRepository } from "@/lib/model/repository";
+import type { ContentKind } from "@/lib/model/types";
 import { taggedAddressesQuery, taggedListQuery, tagBySlugQuery, tagSlugsQuery } from "../queries";
 import { toAddress, toContentSummary, toTag } from "../mappers";
 import type { SanityEntryOf } from "../kinds";

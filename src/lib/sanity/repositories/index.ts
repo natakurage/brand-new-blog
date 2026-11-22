@@ -1,4 +1,4 @@
-import type { Repositories } from "@/lib/content/repository";
+import type { Repositories } from "@/lib/model/repository";
 import type { ClientFor } from "../fetchOptions";
 import { createSanityArticleRepository } from "./article";
 import { createSanitySongRepository } from "./song";

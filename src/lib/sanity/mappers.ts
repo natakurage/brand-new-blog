@@ -1,5 +1,6 @@
 import type { LinkItem as SanityLinkItem, Tag as SanityTag } from "../../../@types/sanity/sanity.types";
 import type {
+  Addressable,
   Album,
   AlbumMeta,
   AlbumSummary,
@@ -17,9 +18,9 @@ import type {
   SongMeta,
   SongSummary,
   Tag,
-} from "@/lib/content/types";
-import type { CcLicenseId, License } from "@/lib/content/license";
-import { digestOf } from "@/lib/content/summary";
+} from "@/lib/model/types";
+import type { CcLicenseId, License } from "@/lib/model/license";
+import { digestOf } from "@/lib/model/summary";
 import type {
   SanityBlogPostResolved,
   SanityGlobalSettingsResolved,
@@ -29,7 +30,6 @@ import type {
   SanitySongResolved,
 } from "./types";
 import { kindOfSanityType, type SanityEntryOf } from "./kinds";
-import type { Addressable } from "@/lib/content/href";
 
 // Sanity の文書の形を知っているのは、このファイルと queries.ts だけにする
 

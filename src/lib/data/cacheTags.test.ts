@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { documentsIn, tagsFor, tagsToInvalidate } from "./cacheTags";
-import { article, postList } from "./fixtures";
-import type { Tag } from "./types";
+import { article, postList } from "@/lib/model/fixtures";
+import type { Tag } from "@/lib/model/types";
 
 const tag: Tag = { kind: "tag", slug: "t", name: "タグ" };
 

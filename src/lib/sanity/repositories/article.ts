@@ -1,4 +1,4 @@
-import type { ArticleRepository } from "@/lib/content/repository";
+import type { ArticleRepository } from "@/lib/model/repository";
 import {
   articleAddressesQuery,
   articleBySlugQuery,

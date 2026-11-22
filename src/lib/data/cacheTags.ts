@@ -1,6 +1,5 @@
-import type { Addressable } from "./href";
-import type { CollectionSummary, Content, ItemSummary, Kind, Tag } from "./types";
-import type { Change } from "./change";
+import type { Addressable, CollectionSummary, Content, ItemSummary, Kind, Tag } from "@/lib/model/types";
+import type { Change } from "@/lib/model/change";
 
 // キャッシュの無効化に使う名前。結果に含まれる文書ごとのタグと、どの文書が含まれるかが変わりうる結果に付ける種類ごとのタグがある
 

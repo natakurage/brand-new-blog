@@ -1,4 +1,4 @@
-import type { SongRepository } from "@/lib/content/repository";
+import type { SongRepository } from "@/lib/model/repository";
 import { songAddressesQuery, songBySlugQuery, songListQuery, songSlugsQuery } from "../queries";
 import { toAddress, toSong, toSongSummary } from "../mappers";
 import type { ClientFor } from "../fetchOptions";

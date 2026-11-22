@@ -1,18 +1,18 @@
 import type {
+  Addressable,
   Album,
   AlbumSummary,
   ArticleMeta,
   ArticleSummary,
   BlogPost,
-  GlobalSettings,
   ContentSummary,
+  GlobalSettings,
   PostList,
   PostListSummary,
   Song,
   SongSummary,
   Tag,
 } from "./types";
-import type { Addressable } from "./href";
 
 /*
  * 実装が守る契約

@@ -1,5 +1,5 @@
-import type { Album, PostList } from "./types";
-import { hrefIn, hrefOf, type Addressable } from "./href";
+import type { Addressable, Album, PostList } from "@/lib/model/types";
+import { hrefIn, hrefOf } from "./href";
 
 export type NavigationLink = { title: string; href: string };
 

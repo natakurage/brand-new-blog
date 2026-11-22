@@ -1,11 +1,10 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
-import type { ArticleListQuery, PageRequest, ReadContext, Repositories } from "@/lib/content/repository";
-import type { ArticleMeta, Kind } from "@/lib/content/types";
-import type { Addressable } from "@/lib/content/href";
-import { containingTag, documentTag, documentsIn, kindTag, siteSettingsTag, taggedTag, tagsFor, type Taggable } from "@/lib/content/cacheTags";
-import { source } from "@/lib/source";
-import { isPreview } from "@/lib/preview";
+import type { ArticleListQuery, PageRequest, ReadContext, Repositories } from "@/lib/model/repository";
+import type { Addressable, ArticleMeta, Kind } from "@/lib/model/types";
+import { containingTag, documentTag, documentsIn, kindTag, siteSettingsTag, taggedTag, tagsFor, type Taggable } from "./cacheTags";
+import { source } from "./source";
+import { isPreview } from "./preview";
 
 // "use cache" の関数が外側の変数を取り込むとキャッシュのキーに入るため、各メソッドをモジュールの最上位の関数として書く
 

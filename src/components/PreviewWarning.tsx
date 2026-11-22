@@ -1,4 +1,4 @@
-import { repositories } from "@/lib/repositories";
+import { repositories } from "@/lib/data/repositories";
 import Link from "next/link";
 import { MdWarning } from "react-icons/md";
 import { draftMode } from "next/headers";

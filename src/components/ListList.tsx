@@ -1,8 +1,8 @@
-import type { CollectionSummary } from "@/lib/content/types";
-import { pageCount } from "@/lib/content/pagination";
+import type { CollectionSummary } from "@/lib/model/types";
+import { pageCount } from "@/lib/site/pagination";
 import SiteLink from "./SiteLink";
 import Paginator from "./Paginator";
-import { hrefOf } from "@/lib/content/href";
+import { hrefOf } from "@/lib/site/href";
 
 interface ListListProps {
   lists: CollectionSummary[];

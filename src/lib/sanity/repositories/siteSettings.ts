@@ -1,4 +1,4 @@
-import type { SiteSettingsRepository } from "@/lib/content/repository";
+import type { SiteSettingsRepository } from "@/lib/model/repository";
 import { linkListsQuery, siteSettingsQuery } from "../queries";
 import { linkListIds, toSiteSettings } from "../mappers";
 import type { SanityGlobalSettingsResolved, SanityLinkListResolved } from "../types";
