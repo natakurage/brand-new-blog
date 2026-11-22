@@ -20,6 +20,16 @@ export const hrefOf = (item: Addressable): string => {
   return `/${segments[item.kind]}/${item.slug}`;
 };
 
+const kindOfSegment = new Map(Object.entries(segments).map(([kind, segment]) => [segment as string, kind as Kind]));
+
+const decodeSegment = (segment: string): string | null => {
+  try {
+    return decodeURIComponent(segment);
+  } catch {
+    return null;
+  }
+};
+
 export const rawFormats = ["md", "txt"] as const;
 
 export type RawFormat = typeof rawFormats[number];
@@ -33,8 +43,38 @@ export const rawHref = (article: RawAddressable, format: RawFormat): string => {
   return `${hrefOf(article)}.${format}`;
 };
 
+// hrefOf・rawHref の逆。それ以外のパス（一覧・ページ送り・検索など）は null
+export const addressOf = (pathname: string): { item: Addressable; format?: RawFormat } | null => {
+  const [, segment, name, ...rest] = pathname.split("/");
+  const kind = kindOfSegment.get(segment);
+  if (!kind || !name || rest.length > 0) {
+    return null;
+  }
+  const decoded = decodeSegment(name);
+  if (decoded === null) {
+    return null;
+  }
+  const format = rawFormats.find((f) => decoded.endsWith(`.${f}`));
+  if (format && hasRawFormats({ kind, slug: decoded })) {
+    return { item: { kind, slug: decoded.slice(0, -format.length - 1) }, format };
+  }
+  return { item: { kind, slug: decoded } };
+};
+
+// サイト内の URL ならサイト内のパス（クエリ・フラグメントを含む）を、外部の URL なら null を返す
+export const sitePathOf = (href: string, origin: string): string | null => {
+  const url = new URL(href, origin);
+  return url.origin === new URL(origin).origin ? url.pathname + url.search + url.hash : null;
+};
+
 // opengraph-image.tsx を置いている種類だけ
-export const ogImageHref = (item: Addressable & { kind: "article" | "song" | "album" }): string => {
+const ogImageKinds = ["article", "song", "album"] as const;
+
+type OgImageAddressable = Addressable & { kind: typeof ogImageKinds[number] };
+
+export const hasOgImage = (item: Addressable): item is OgImageAddressable => (ogImageKinds as readonly Kind[]).includes(item.kind);
+
+export const ogImageHref = (item: OgImageAddressable): string => {
   return `${hrefOf(item)}/opengraph-image`;
 };
 

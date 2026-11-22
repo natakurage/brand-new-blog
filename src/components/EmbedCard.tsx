@@ -2,6 +2,7 @@ import { fetchLinkPreview, type Metadata } from "@/lib/fetchMetadata";
 import SiteLink from "./SiteLink";
 import { Suspense } from "react";
 
+// サイト内のページは / で始まるパスで、外部のページは絶対 URL で受け取る
 export default function EmbedCard({ url }: { url: string }) {
   return <Suspense fallback={<EmbedCardSkeleton />} >
     <EmbedCardInner url={url}/>
@@ -24,7 +25,7 @@ async function EmbedCardInner({ url }: { url: string }) {
 }
 
 function PreviewCard({ url, meta }: { url: string; meta: Metadata }) {
-  const isInternal = url.startsWith("/") || typeof window !== "undefined" && window.location.origin === new URL(url).origin;
+  const isInternal = url.startsWith("/");
 
   return (
     <div

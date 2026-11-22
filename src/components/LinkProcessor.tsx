@@ -1,6 +1,8 @@
 import EmbedCard from "./EmbedCard";
 import TweetEmbed from "./TweetEmbed";
 import { YouTubePlayer } from "./YoutubePlayer";
+import { ORIGIN } from "@/lib/config";
+import { sitePathOf } from "@/lib/content/href";
 
 export function isYouTube(url: string) {
   try {
@@ -35,13 +37,16 @@ function isTwitter(url: string) {
 
 export default function LinkProcessor({ href, children }: { href: string, children: React.ReactNode }) {
   let url = null;
-  if (href.startsWith("/")) {
-    return <EmbedCard url={href} />;
-  }
   try {
-    url = new URL(href);
+    // 絶対 URL と / で始まるパスだけをカードにする
+    url = href.startsWith("/") ? new URL(href, ORIGIN) : new URL(href);
   } catch {
     return <a href={href}>{children}</a>;
+  }
+  // サイト内のカードはパスで扱い、クライアント側の遷移にする
+  const sitePath = sitePathOf(url.href, ORIGIN);
+  if (sitePath !== null) {
+    return <EmbedCard url={sitePath} />;
   }
   if (url.searchParams.get("embed") != null) {
     if (isYouTube(url.href)) {
@@ -52,5 +57,5 @@ export default function LinkProcessor({ href, children }: { href: string, childr
       return <TweetEmbed url={url.href.split("?")[0]} />;
     }
   }
-  return href && <EmbedCard url={href} />;
+  return <EmbedCard url={url.href} />;
 }

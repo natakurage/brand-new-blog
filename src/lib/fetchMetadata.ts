@@ -1,10 +1,10 @@
 import { load } from "cheerio";
 import { cacheLife } from "next/cache";
-import { Content } from "@/lib/content/types";
+import type { Content, Tag } from "@/lib/content/types";
 import { repositories } from "@/lib/repositories";
 import { ORIGIN } from "./config";
 import { describe } from "./content/summary";
-import { ogImageHref } from "./content/href";
+import { addressOf, hasOgImage, ogImageHref, type Addressable } from "./content/href";
 
 export interface Metadata {
   metadata: {
@@ -29,18 +29,32 @@ export async function fetchLinkPreview(url: string): Promise<LinkPreview> {
   return url.startsWith("/") ? internalPreview(url) : externalPreview(url);
 }
 
-async function internalPreview(url: string): Promise<LinkPreview> {
-  const absUrl = new URL(url, ORIGIN);
-  const [, type, slug] = absUrl.pathname.split("/");
-  let post: Content | null;
-  if (type === "articles") {
-    post = await repositories.articles.findBySlug(slug);
-  } else if (type === "songs") {
-    post = await repositories.songs.findBySlug(slug);
-  } else {
+const find = (item: Addressable): Promise<Content | Tag | null> => {
+  switch (item.kind) {
+    case "article":
+      return repositories.articles.findBySlug(item.slug);
+    case "song":
+      return repositories.songs.findBySlug(item.slug);
+    case "postList":
+      return repositories.postLists.findBySlug(item.slug);
+    case "album":
+      return repositories.albums.findBySlug(item.slug);
+    case "tag":
+      return repositories.tags.findBySlug(item.slug);
+    default:
+      return item.kind satisfies never;
+  }
+};
+
+// 本文の形式（.md・.txt）へのリンクも、その記事として表す
+async function internalPreview(path: string): Promise<LinkPreview> {
+  const url = new URL(path, ORIGIN);
+  const address = addressOf(url.pathname);
+  if (!address) {
     return { status: "noPreview" };
   }
-  if (!post) {
+  const found = await find(address.item);
+  if (!found) {
     return { status: "notFound" };
   }
   const data = await repositories.siteSettings.get();
@@ -48,10 +62,10 @@ async function internalPreview(url: string): Promise<LinkPreview> {
     status: "found",
     metadata: {
       metadata: {
-        website: absUrl.href,
-        title: post.title,
-        description: describe(post),
-        banner: new URL(ogImageHref(post), ORIGIN).href,
+        website: url.href,
+        title: found.kind === "tag" ? `#${found.name}` : found.title,
+        description: found.kind === "tag" ? undefined : describe(found),
+        banner: hasOgImage(found) ? new URL(ogImageHref(found), ORIGIN).href : undefined,
         themeColor: undefined,
       },
       favicons: [data.favicon],

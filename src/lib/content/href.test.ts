@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vitest";
-import { absoluteUrlOf, hasRawFormats, hrefIn, hrefOf, pageHref, rawHref, searchHref } from "./href";
+import { absoluteUrlOf, addressOf, hasRawFormats, hrefIn, hrefOf, pageHref, rawFormats, rawHref, searchHref, sitePathOf, type Addressable } from "./href";
+import type { Kind } from "./types";
 
 describe("hrefOf", () => {
   test("種類ごとの区切りの下に slug を置く", () => {
@@ -41,5 +42,52 @@ describe("rawHref", () => {
     expect(hasRawFormats({ kind: "article", slug: "a" })).toBe(true);
     expect(hasRawFormats({ kind: "song", slug: "s" })).toBe(false);
     expect(rawHref({ kind: "article", slug: "a" }, "md")).toBe("/articles/a.md");
+  });
+});
+
+describe("addressOf", () => {
+  const kinds = ["article", "song", "postList", "album", "tag"] as const satisfies Kind[];
+
+  test("hrefOf で作ったパスから元に戻る", () => {
+    for (const kind of kinds) {
+      const item: Addressable = { kind, slug: "a-b" };
+      expect(addressOf(hrefOf(item))).toEqual({ item });
+    }
+  });
+
+  test("URL がエンコードした slug も元に戻る", () => {
+    const item: Addressable = { kind: "article", slug: "日本 語" };
+    expect(addressOf(new URL(hrefOf(item), "https://example.com").pathname)).toEqual({ item });
+  });
+
+  test("rawHref で作ったパスから、記事と形式に戻る", () => {
+    const item = { kind: "article", slug: "a" } as const;
+    for (const format of rawFormats) {
+      expect(addressOf(rawHref(item, format))).toEqual({ item, format });
+    }
+  });
+
+  test("本文の形式を持たない種類では、拡張子も slug の一部", () => {
+    expect(addressOf("/songs/s.md")).toEqual({ item: { kind: "song", slug: "s.md" } });
+  });
+
+  test("項目を指さないパスは null", () => {
+    for (const path of ["/", "/articles", "/articles/", "/articles/page/2", "/search", "/unknown/a", "/articles/%E3"]) {
+      expect(addressOf(path)).toBeNull();
+    }
+  });
+});
+
+describe("sitePathOf", () => {
+  const origin = "https://example.com";
+
+  test("サイト内の URL はパス・クエリ・フラグメントにする", () => {
+    expect(sitePathOf("https://example.com/articles/a?list=l#h", origin)).toBe("/articles/a?list=l#h");
+    expect(sitePathOf("/articles/a", origin)).toBe("/articles/a");
+  });
+
+  test("別の origin は null", () => {
+    expect(sitePathOf("https://example.org/articles/a", origin)).toBeNull();
+    expect(sitePathOf("http://example.com/articles/a", origin)).toBeNull();
   });
 });
