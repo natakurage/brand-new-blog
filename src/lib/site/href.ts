@@ -1,4 +1,13 @@
-import type { Addressable, ContentKind, Kind } from "@/lib/model/types";
+import {
+  isKindIn,
+  itemKinds,
+  workKinds,
+  type Addressable,
+  type ContentKind,
+  type ItemKind,
+  type Kind,
+  type WorkKind,
+} from "@/lib/model/types";
 
 const segments = {
   article: "articles",
@@ -32,14 +41,10 @@ export const rawFormats = ["md", "txt"] as const;
 
 export type RawFormat = typeof rawFormats[number];
 
-// 本文をそのままの形式でも配っている種類（app/api/raw と next.config の rewrites）
-export const rawKinds = ["article", "song"] as const;
+// 本文を持つもの（ItemKind）は、本文をそのままの形式でも配る（app/api/raw と next.config の rewrites）
+export type RawAddressable = Addressable & { kind: ItemKind };
 
-export type RawKind = typeof rawKinds[number];
-
-export type RawAddressable = Addressable & { kind: RawKind };
-
-export const hasRawFormats = (item: Addressable): item is RawAddressable => (rawKinds as readonly Kind[]).includes(item.kind);
+export const hasRawFormats = (item: Addressable): item is RawAddressable => isKindIn(itemKinds, item.kind);
 
 export const rawHref = (item: RawAddressable, format: RawFormat): string => {
   return `${hrefOf(item)}.${format}`;
@@ -69,12 +74,10 @@ export const sitePathOf = (href: string, origin: string): string | null => {
   return url.origin === new URL(origin).origin ? url.pathname + url.search + url.hash : null;
 };
 
-// opengraph-image.tsx を置いている種類だけ
-const ogImageKinds = ["article", "song", "album"] as const;
+// 作品（WorkKind）には、それぞれの OG 画像がある（opengraph-image.tsx）
+type OgImageAddressable = Addressable & { kind: WorkKind };
 
-type OgImageAddressable = Addressable & { kind: typeof ogImageKinds[number] };
-
-export const hasOgImage = (item: Addressable): item is OgImageAddressable => (ogImageKinds as readonly Kind[]).includes(item.kind);
+export const hasOgImage = (item: Addressable): item is OgImageAddressable => isKindIn(workKinds, item.kind);
 
 export const ogImageHref = (item: OgImageAddressable): string => {
   return `${hrefOf(item)}/opengraph-image`;

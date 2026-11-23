@@ -1,7 +1,7 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
-import type { ArticleListQuery, PageRequest, ReadContext, Repositories } from "@/lib/model/repository";
-import type { Addressable, ArticleMeta, Kind } from "@/lib/model/types";
+import type { ArticleListQuery, PageRequest, ReadContext, Repositories, SlugLookup } from "@/lib/model/repository";
+import type { Addressable, ArticleMeta, Content, Kind, Tag } from "@/lib/model/types";
 import { containingTag, documentTag, documentsIn, kindTag, siteSettingsTag, taggedTag, tagsFor, type Taggable } from "./cacheTags";
 import { source } from "./source";
 import { isPreview } from "./preview";
@@ -209,4 +209,15 @@ export const repositories: SiteRepositories = {
   },
   tags: { findBySlug: findTag, allSlugs: allTagSlugs, tagged: taggedItems, taggedAddresses },
   siteSettings: { get: getSiteSettings },
+};
+
+type SiteSlugLookup<T> = { [M in keyof SlugLookup<T>]: WithoutContext<SlugLookup<T>[M]> };
+
+// 種類から、その種類を slug で引くリポジトリを選ぶ
+export const slugLookups: { [K in Kind]: SiteSlugLookup<Extract<Content | Tag, { kind: K }>> } = {
+  article: repositories.articles,
+  song: repositories.songs,
+  postList: repositories.postLists,
+  album: repositories.albums,
+  tag: repositories.tags,
 };

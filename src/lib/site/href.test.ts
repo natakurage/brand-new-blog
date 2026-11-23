@@ -8,11 +8,10 @@ import {
   pageHref,
   rawFormats,
   rawHref,
-  rawKinds,
   searchHref,
   sitePathOf,
 } from "./href";
-import type { Addressable, Kind } from "@/lib/model/types";
+import { itemKinds, type Addressable, type Kind } from "@/lib/model/types";
 
 describe("hrefOf", () => {
   test("種類ごとの区切りの下に slug を置く", () => {
@@ -75,7 +74,7 @@ describe("addressOf", () => {
   });
 
   test("rawHref で作ったパスから、項目と形式に戻る", () => {
-    for (const kind of rawKinds) {
+    for (const kind of itemKinds) {
       const item = { kind, slug: "a" };
       for (const format of rawFormats) {
         expect(addressOf(rawHref(item, format))).toEqual({ item, format });

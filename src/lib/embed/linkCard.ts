@@ -1,7 +1,6 @@
 import { load } from "cheerio";
 import { cacheLife } from "next/cache";
-import type { Addressable, Content, Tag } from "@/lib/model/types";
-import { repositories } from "@/lib/data/repositories";
+import { repositories, slugLookups } from "@/lib/data/repositories";
 import { ORIGIN } from "@/lib/config";
 import { describe } from "@/lib/model/summary";
 import { addressOf, hasOgImage, ogImageHref } from "@/lib/site/href";
@@ -29,23 +28,6 @@ export async function fetchLinkPreview(url: string): Promise<LinkPreview> {
   return url.startsWith("/") ? internalPreview(url) : externalPreview(url);
 }
 
-const find = (item: Addressable): Promise<Content | Tag | null> => {
-  switch (item.kind) {
-    case "article":
-      return repositories.articles.findBySlug(item.slug);
-    case "song":
-      return repositories.songs.findBySlug(item.slug);
-    case "postList":
-      return repositories.postLists.findBySlug(item.slug);
-    case "album":
-      return repositories.albums.findBySlug(item.slug);
-    case "tag":
-      return repositories.tags.findBySlug(item.slug);
-    default:
-      return item.kind satisfies never;
-  }
-};
-
 // 本文の形式（.md・.txt）へのリンクも、その項目として表す
 async function internalPreview(path: string): Promise<LinkPreview> {
   const url = new URL(path, ORIGIN);
@@ -53,7 +35,7 @@ async function internalPreview(path: string): Promise<LinkPreview> {
   if (!address) {
     return { status: "noPreview" };
   }
-  const found = await find(address.item);
+  const found = await slugLookups[address.item.kind].findBySlug(address.item.slug);
   if (!found) {
     return { status: "notFound" };
   }

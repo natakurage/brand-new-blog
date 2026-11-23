@@ -119,6 +119,13 @@ export type ContentSummary = ItemSummary | CollectionSummary;
 export type ItemKind = ItemSummary["kind"];
 export type CollectionKind = CollectionSummary["kind"];
 export type ContentKind = ContentSummary["kind"];
+export type WorkKind = Extract<ContentSummary, WorkBase>["kind"];
+
+// 種類だけから判定するための、型の写し。型との過不足は types.test.ts で確かめる
+export const itemKinds = ["article", "song"] as const satisfies readonly ItemKind[];
+export const workKinds = ["article", "song", "album"] as const satisfies readonly WorkKind[];
+
+export const isKindIn = <K extends Kind>(kinds: readonly K[], kind: Kind): kind is K => (kinds as readonly Kind[]).includes(kind);
 
 // 本文を持ち、抜粋と分量があるもの（記事・曲）
 export const hasDigest = <T extends ContentBase>(value: T): value is Extract<T, Digest> => "excerpt" in value;

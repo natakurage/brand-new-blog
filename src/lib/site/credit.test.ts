@@ -1,16 +1,15 @@
 import { describe, expect, test } from "vitest";
-import { getSongCreditText } from "./credit";
+import { creditTextOf } from "./credit";
 import { createCalendar } from "./date";
 import { song } from "@/lib/model/fixtures";
 
 const calendar = createCalendar({ locale: "ja-JP", timeZone: "Asia/Tokyo" });
 
-describe("getSongCreditText", () => {
+describe("creditTextOf", () => {
   test("クレジットの行は分解せず、そのまま並べる", () => {
-    const text = getSongCreditText(
+    const text = creditTextOf(
       { ...song("s"), artist: ["A", "B"], credit: ["作曲:C", "作曲:D", "MV:https://example.com/mv", "Special Thanks"], content: "" },
-      "https://example.com",
-      calendar,
+      { author: "著者", origin: "https://example.com", calendar },
     );
     expect(text).toBe([
       "- タイトル: 曲 s",
