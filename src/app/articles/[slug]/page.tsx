@@ -123,7 +123,8 @@ export default async function ArticlePage(props: PageProps<"/articles/[slug]">) 
                 alt={post.title}
                 width={800}
                 height={400}
-                priority
+                loading="eager"
+                fetchPriority="high"
                 className="w-full h-auto mb-20"
               />
             )
