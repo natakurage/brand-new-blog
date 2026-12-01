@@ -110,7 +110,7 @@ export default async function ArticlePage(props: PageProps<"/articles/[slug]">) 
   return (
     <>
       <JsonLD post={post} />
-      <main className="space-y-5">
+      <div className="space-y-5">
         {
           contentWarnings.map((warningContent, index) => (
             <ContentWarning key={index} warningContent={warningContent} />
@@ -170,7 +170,7 @@ export default async function ArticlePage(props: PageProps<"/articles/[slug]">) 
           {data.showNewPosts && <NewArticles post={post} />}
           {data.recommendedPosts.length > 0 && <RecommendedArticles post={post} slugs={data.recommendedPosts} />}
         </aside>
-      </main>
+      </div>
     </>
   );
 }

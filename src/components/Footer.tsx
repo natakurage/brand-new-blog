@@ -37,7 +37,7 @@ export async function Footer() {
   const [data, year] = await Promise.all([repositories.siteSettings.get(), currentYear()]);
   return (
     <footer className="footer md:footer-horizontal bg-neutral text-neutral-content p-10">
-      <aside>
+      <div>
         <div className="flex flex-wrap gap-4">
           <AvatarIcon
             donate={data.donate}
@@ -53,9 +53,9 @@ export async function Footer() {
         <p className="justify-self-center text-center">
           Copyright © {year} {data.copyright}
         </p>
-      </aside>
-      <nav>
-        <h6 className="footer-title">Pages</h6>
+      </div>
+      <nav aria-labelledby="footer-pages">
+        <h6 id="footer-pages" className="footer-title">Pages</h6>
         {
           data.footerPages.map(({ name, href }) => (
             <Link key={name} href={href} className="link link-hover">
@@ -64,8 +64,8 @@ export async function Footer() {
           ))
         }
       </nav>
-      <nav>
-        <h6 className="footer-title">Social</h6>
+      <nav aria-labelledby="footer-social">
+        <h6 id="footer-social" className="footer-title">Social</h6>
         <div className="flex flex-wrap justify-center gap-4">
           {
             data.socials.map(({ name, href }) => (

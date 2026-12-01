@@ -29,7 +29,7 @@ export function NavBar({
   const mounted = useMounted();
 
   return (
-    <div className="navbar sticky top-0 z-50 backdrop-blur-lg">
+    <header className="navbar sticky top-0 z-50 backdrop-blur-lg">
       <div className="flex-1">
         <Link href="/" className="btn btn-ghost text-xl font-mono">
           {topLogo && (
@@ -64,6 +64,7 @@ export function NavBar({
           </div>
           <div className="drawer-side">
             <label htmlFor="my-drawer" aria-label="メニューを閉じる" className="drawer-overlay"></label>
+            <nav aria-label="メニュー" className="h-full">
             <ul className="menu p-4 overflow-y-auto w-80 bg-base-100 text-base-content bg-opacity-100 h-full">
               {
                 navbarPages.map(({ name, href }) => (
@@ -84,9 +85,10 @@ export function NavBar({
                 </Link>
               </li>
             </ul>
+            </nav>
           </div>
         </div>
       </div>
-    </div>
+    </header>
   );
 }

@@ -50,7 +50,7 @@ export default async function RootLayout({
           <div className="flex justify-center gap-10 md:mx-4 my-8">
             <div className="max-w-2xl p-3 w-full">
               {preview && <PreviewWarning />}
-              {children}
+              <main>{children}</main>
               {preview && <PreviewTools />}
             </div>
             { data.useSidebar && <SideBar pages={data.navbarPages} /> }

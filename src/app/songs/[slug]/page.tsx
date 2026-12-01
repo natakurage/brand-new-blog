@@ -171,7 +171,7 @@ export default async function SongPage(props: PageProps<"/songs/[slug]">) {
   return (
     <>
       <JsonLD song={song} />
-      <main className="space-y-5">
+      <div className="space-y-5">
         <article className="space-y-5">
           <header className="space-y-5">
             <h1 className="text-4xl font-bold">{song.title}</h1>
@@ -245,7 +245,7 @@ export default async function SongPage(props: PageProps<"/songs/[slug]">) {
             />
           </footer>
         </article>
-      </main>
+      </div>
     </>
   );
 }

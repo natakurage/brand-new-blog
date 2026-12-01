@@ -8,10 +8,10 @@ export async function generateMetadata() {
 
 export default function NotFound() {
   return (
-    <main className="space-y-4">
+    <div className="space-y-4">
       <h1 className="text-3xl font-bold">ページが見つかりません</h1>
       <p>お探しのページは、移動または削除された可能性があります。</p>
       <Link href="/" className="link">トップページへ</Link>
-    </main>
+    </div>
   );
 }

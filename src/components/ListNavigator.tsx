@@ -4,12 +4,14 @@ import Link from "@/components/Link";
 import type { ListNavigation } from "@/lib/site/navigation";
 import { listParam } from "@/lib/site/href";
 import { useSearchParams } from "next/navigation";
+import { useId } from "react";
 import { MdNavigateBefore, MdNavigateNext } from "react-icons/md";
 import { truncate } from "@/lib/model/excerpt";
 
 // 項目を含むリストすべての前後をページに埋め込んでおき、どのリストの中で見ているかはブラウザでクエリから選ぶ（ページを静的に保つため）
 export default function ListNavigator({ navigations }: { navigations: ListNavigation[] }) {
   const listSlug = useSearchParams().get(listParam);
+  const headingId = useId();
   const navigation = navigations.find((n) => n.slug === listSlug);
   if (!navigation) {
     return null;
@@ -17,8 +19,8 @@ export default function ListNavigator({ navigations }: { navigations: ListNaviga
   const { title, href, prev, next } = navigation;
 
   return (
-    <nav>
-      <h2 className="text-sm text-center text-base-content">
+    <nav aria-labelledby={headingId}>
+      <h2 id={headingId} className="text-sm text-center text-base-content">
         <Link href={href} className="link link-hover">
           {title}
         </Link>
