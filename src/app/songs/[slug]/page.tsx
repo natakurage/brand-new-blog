@@ -110,7 +110,7 @@ function DownloadLinkTable({ urls }: { urls: string[] }) {
             </td>
             <td>
             {
-              format.sig_url ? <>[<Link href={format.sig_url} className="text-sm text-primary">
+              format.sig_url ? <>[<Link href={format.sig_url} className="text-sm text-primary-text">
                 Signature
               </Link>]</> : "Missing"
             }
@@ -185,7 +185,7 @@ export default async function SongPage(props: PageProps<"/songs/[slug]">) {
           <ul>
             {
               other_urls.map((url) => (
-                <li key={url} className="text-sm text-primary flex flex-row">
+                <li key={url} className="text-sm text-primary-text flex flex-row">
                   <FaExternalLinkAlt />
                   <Link href={url}>
                     {url}
@@ -222,7 +222,7 @@ export default async function SongPage(props: PageProps<"/songs/[slug]">) {
           {
             song.lyrics && <section className="space-y-2">
               <h2 className="text-2xl font-bold">Lyrics</h2>
-                <div className="prose dark:prose-invert! wrap-break-word">
+                <div className="prose wrap-break-word">
                   <Markdown>
                     {lyrics}
                   </Markdown>

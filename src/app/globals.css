@@ -2,7 +2,10 @@
 
 @plugin "@tailwindcss/typography";
 
-@plugin "daisyui";
+/* 既定の light・dark を入れると、その selector の詳細度が自前の同名テーマに勝つ */
+@plugin "daisyui" {
+  themes: false;
+}
 @plugin "daisyui/theme" {
   name: "light";
   default: true;
@@ -11,6 +14,8 @@
   --color-secondary: #382E38;
   --color-accent: #02DEE5;
   --color-neutral: #1A3752;
+  /* 主色は白地の文字には明るすぎる（3.6:1）ので、文字に使うときだけ AA に届くまで暗くする */
+  --primary-text: color-mix(in oklch, var(--color-primary), black 12%);
 };
 @plugin "daisyui/theme" {
   name: "dark";
@@ -26,9 +31,14 @@
   --color-primary-content: color-mix(in oklch, var(--color-primary), black 75%);
   --color-secondary-content: color-mix(in oklch, var(--color-secondary), white 75%);
   --color-accent-content: color-mix(in oklch, var(--color-accent), black 75%);
-  --color-neutral-content: color-mix(in oklch, var(--color-neutral), white 75%);
-  --color-base-content: color-mix(in oklch, var(--color-base-100), white 75%);
+  --color-neutral-content: color-mix(in oklch, var(--color-neutral), white 88%);
+  --color-base-content: color-mix(in oklch, var(--color-base-100), white 88%);
+  --primary-text: var(--color-primary);
 };
+
+@theme inline {
+  --color-primary-text: var(--primary-text);
+}
 
 :root {
   color-scheme: light;

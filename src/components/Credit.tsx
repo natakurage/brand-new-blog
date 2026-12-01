@@ -68,7 +68,7 @@ function LicenseNotice({ license, ...rest }: LicenseNoticeProps) {
       );
     case "custom":
       return (
-        <div className="prose dark:prose-invert! wrap-break-word">
+        <div className="prose wrap-break-word">
           <Markdown>{license.text}</Markdown>
         </div>
       );
@@ -94,7 +94,7 @@ export default function Credit({ workType, title, author, artists, additionalInf
         <li>作成年: {year}</li>
       </ul>
       <h6 className="font-bold">URL</h6>
-      <p><Link href={url} className="text-primary">{url}</Link></p>
+      <p><Link href={url} className="text-primary-text">{url}</Link></p>
       <h6 className="font-bold">License</h6>
       <LicenseNotice
         workType={workType}

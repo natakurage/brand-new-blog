@@ -25,7 +25,7 @@ function isElementOfType<T extends ElementType>(node: React.ReactNode, tagName: 
 export default function ArticleBody({ content, className }: { content: string, className?: string }) {
   const tocResult: TocItem[] = [];
   return (
-    <div className={`prose max-w-none dark:prose-invert! wrap-break-word ${className}`}>
+    <div className={`prose max-w-none wrap-break-word ${className}`}>
       <Markdown
         remarkPlugins={[remarkGfm, remarkMath, [remarkFlexibleToc, { tocRef: tocResult }]]}
         rehypePlugins={[rehypeSlug, rehypeKatex]}
