@@ -116,8 +116,9 @@ export default function ArticleBody({ content, className }: { content: string, c
               </figure>
             );
           },
-          h2: ({ children, ...props }) => {
-            if (tocResult.length > 0 && children?.toString().trim() === TOC_STRING) {
+          h2: ({ node, children, ...props }) => {
+            const text = node?.children.length === 1 && node.children[0].type === "text" ? node.children[0].value : null;
+            if (tocResult.length > 0 && text?.trim() === TOC_STRING) {
               return (
                 <details className="collapse collapse-arrow bg-base-200">
                   <summary className="collapse-title text-xl font-medium">目次</summary>
