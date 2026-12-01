@@ -18,7 +18,6 @@ export async function GET() {
     language: "ja",
     generator: data.siteName,
     feedLinks: { rss: new URL(rssPath, ORIGIN).href },
-    // 内容が最後に変わった時刻
     updated: posts.length > 0 ? new Date(Math.max(...posts.map((post) => post.updatedAt.getTime()))) : undefined,
   });
 

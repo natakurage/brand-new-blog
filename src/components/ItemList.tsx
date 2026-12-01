@@ -16,7 +16,6 @@ interface ItemListProps {
   // 項目をリスト・アルバムの中で見せるときの、そのリスト・アルバム
   context?: Addressable;
   showDate?: boolean;
-  // 種類の違うものを混ぜて並べるときに、種類を示す
   showKind?: boolean;
   showLength?: boolean;
   hrefFor: (page: number) => string;

@@ -11,7 +11,6 @@ const articleProjection = /* groq */ `{ ..., "tags": tags[${refHasSlug}]->, "ima
 const songProjection = /* groq */ `{ ..., "tags": tags[${refHasSlug}]-> }`;
 const postListProjection = /* groq */ `{ ..., "tags": tags[${refHasSlug}]->, "posts": posts[${refHasSlug}]->${articleProjection} }`;
 const albumProjection = /* groq */ `{ ..., "tags": tags[${refHasSlug}]->, "tracks": tracks[${refHasSlug}]->${songProjection} }`;
-// 識別子だけ。一覧の全件を本文なしで取るときに使う
 const addressProjection = /* groq */ `{ _type, "slug": slug.current }`;
 const collectionSummaryProjection = /* groq */ `{ ..., "tags": tags[${refHasSlug}]-> }`;
 

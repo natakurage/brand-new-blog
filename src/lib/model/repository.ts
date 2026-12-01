@@ -70,7 +70,7 @@ export interface AlbumRepository extends SlugLookup<Album>, PagedList<AlbumSumma
 }
 
 export interface TagRepository extends SlugLookup<Tag> {
-  // そのタグが付いたもの（記事・曲・リスト・アルバム）を、新しい順に混ぜて返す
+  // 種類を問わず、新しい順に混ぜて返す
   tagged(tagSlug: string, page: PageRequest, ctx: ReadContext): Promise<Page<ContentSummary>>;
   taggedAddresses(tagSlug: string, ctx: ReadContext): Promise<Addressable[]>;
 }

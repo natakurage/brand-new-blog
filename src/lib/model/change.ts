@@ -7,7 +7,6 @@ export type Change =
   | { target: "content"; kind: Kind; slugs: string[]; membershipChanged: boolean; items: Addressable[] }
   | { target: "siteSettings" };
 
-// CMS からの変更通知を読んだ結果
 export type ChangeNotification =
   | { status: "accepted"; change: Change }
   | { status: "unauthorized" }

@@ -37,7 +37,6 @@ export default function ListExporter(
 ) {
   const modalRef = useRef<HTMLDialogElement>(null);
   const [scope, setScope] = useState<Scope>("page");
-  // 全項目が表示中の項目より多いときだけ、範囲を選べる
   const canChooseScope = !!allItems && allItems.length > pageItems.length;
   const items = canChooseScope && scope === "all" ? allItems : pageItems;
   const scopes: Record<Scope, string> = {
@@ -51,7 +50,6 @@ export default function ListExporter(
     setCopied(false);
   }, 3000);
 
-  // 形式を選べるのは本文の形式を持つ種類だけ。ほかは通常の URL のまま書き出す
   const canChooseFormat = items.some(hasRawFormats);
   const urlOf = (item: Addressable): string => (
     format !== "normal" && hasRawFormats(item) ? new URL(rawHref(item, format), origin).href : absoluteUrlOf(item, origin)

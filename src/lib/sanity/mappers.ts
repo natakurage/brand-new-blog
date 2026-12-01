@@ -159,7 +159,6 @@ export const toAddress = ({ _type, slug }: { _type: string; slug: string }): Add
   return { kind, slug };
 };
 
-// 型を問わず取ってきた文書を要約に翻訳する。変換を持たない型の文書が来たら例外にする
 export const toContentSummary = (entry: SanityEntryOf[ContentKind]): ContentSummary => {
   switch (entry._type) {
     case "blogPost":

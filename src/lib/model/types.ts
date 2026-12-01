@@ -2,7 +2,6 @@ import type { License } from "./license";
 
 export type Kind = ContentKind | Tag["kind"];
 
-// 種類と slug で、サイトの中の1つの項目を特定する
 export type Addressable = { kind: Kind; slug: string };
 
 export interface LinkItem {
@@ -146,15 +145,12 @@ export const isWorkKind = (kind: Kind): kind is WorkKind => kindTraits[kind].wor
 
 export const itemKinds = kinds.filter(isItemKind);
 
-// 本文を持ち、抜粋と分量があるもの（記事・曲）
 export const hasDigest = <T extends ContentBase>(value: T): value is Extract<T, Digest> => "excerpt" in value;
 
-// 作品として日付とライセンスを持つもの（記事・曲・アルバム）
 export const isWork = <T extends ContentBase>(value: T): value is Extract<T, WorkBase> => "createdAt" in value;
 
 type ItemKindIn<C extends CollectionKind> = Extract<PostList | Album, { kind: C }>["items"][number]["kind"];
 
-// リスト・アルバムに入る項目の種類
 export const itemKindIn: { [C in CollectionKind]: ItemKindIn<C> } = { postList: "article", album: "song" };
 
 export const isCollectionKind = (kind: Kind): kind is CollectionKind => Object.hasOwn(itemKindIn, kind);

@@ -98,7 +98,6 @@ export const hrefIn = (item: Addressable, collection: Addressable): string => {
 
 export const searchPath = "/search";
 
-// 検索語を渡すクエリパラメータの名前。検索欄のフォームの入力名にも使う
 export const searchQueryParam = "q";
 
 export const rssPath = "/rss";

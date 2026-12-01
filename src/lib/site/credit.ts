@@ -9,7 +9,7 @@ const field = (key: string, value: string): string => `${key}: ${value}`;
 
 const toList = (lines: string[]): string => lines.map((line) => `- ${line}`).join("\n");
 
-// 作り手の行だけが種類で違う。曲の credit は自由記述の行なので、ページの表示と同じくそのまま並べる
+// 曲の credit は自由記述の行なので、ページの表示と同じくそのまま並べる
 const creatorLines = (item: BlogPost | Song, author: string): string[] => {
   switch (item.kind) {
     case "article":

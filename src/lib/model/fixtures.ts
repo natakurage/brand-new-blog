@@ -1,6 +1,5 @@
 import type { Album, ArticleSummary, Digest, PostList, SongSummary, WorkBase } from "./types";
 
-// テスト用。中身を問わないフィールドは最小限の値で埋める
 
 const work = (): Omit<WorkBase, "title" | "slug"> => (
   { tags: [], createdAt: new Date(0), updatedAt: new Date(0), license: { kind: "unspecified" } }

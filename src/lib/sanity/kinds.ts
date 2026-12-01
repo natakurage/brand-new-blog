@@ -2,7 +2,6 @@ import type { Kind } from "@/lib/model/types";
 import type { Tag as SanityTag } from "../../../@types/sanity/sanity.types";
 import type { SanityBlogPostResolved, SanityMusicAlbumResolved, SanityPostListResolved, SanitySongResolved } from "./types";
 
-// ドメインの種類ごとの、参照を解決した Sanity の文書の型
 export type SanityEntryOf = {
   article: SanityBlogPostResolved;
   song: SanitySongResolved;

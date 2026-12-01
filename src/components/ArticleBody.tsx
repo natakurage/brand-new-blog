@@ -48,7 +48,6 @@ export default function ArticleBody({ content, className }: { content: string, c
             );
           },
           p: ({ node, children, ...props }) => {
-            // 単独の<a>を含む<p>の場合
             const child = node?.children[0];
             if (node?.children.length === 1 && isElement(child, "a")) {
               const href = child.properties?.href?.toString();
@@ -67,7 +66,7 @@ export default function ArticleBody({ content, className }: { content: string, c
               return <a>{content}</a>;
             }
             const childrenContainsImg = node?.children.some((child => isElement(child, "img")));
-            // 画像が含まれている場合<p>で囲まない
+            // 画像は <figure> で描くが、<figure> は <p> の中に置けない
             if (childrenContainsImg) {
               return <>{children}</>;
             };
