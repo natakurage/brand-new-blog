@@ -7,7 +7,8 @@ import { sanityTypeOf } from "./kinds";
 const hasSlug = /* groq */ `defined(slug.current)`;
 const refHasSlug = /* groq */ `defined(@->slug.current)`;
 
-const articleProjection = /* groq */ `{ ..., "tags": tags[${refHasSlug}]->, "image": image.asset->url }`;
+const imageAssetProjection = /* groq */ `{ url, "width": metadata.dimensions.width, "height": metadata.dimensions.height }`;
+const articleProjection = /* groq */ `{ ..., "tags": tags[${refHasSlug}]->, "image": image.asset->${imageAssetProjection} }`;
 const songProjection = /* groq */ `{ ..., "tags": tags[${refHasSlug}]-> }`;
 const postListProjection = /* groq */ `{ ..., "tags": tags[${refHasSlug}]->, "posts": posts[${refHasSlug}]->${articleProjection} }`;
 const albumProjection = /* groq */ `{ ..., "tags": tags[${refHasSlug}]->, "tracks": tracks[${refHasSlug}]->${songProjection} }`;
@@ -85,7 +86,7 @@ export const taggedListQuery = defineQuery(`{
   "items": *[${taggedFilter}] | order(_createdAt desc) [$start...$end]{
     ...,
     "tags": tags[${refHasSlug}]->,
-    _type == "${sanityTypeOf.article}" => { "image": image.asset->url }
+    _type == "${sanityTypeOf.article}" => { "image": image.asset->${imageAssetProjection} }
   },
   "total": count(*[${taggedFilter}])
 }`);
@@ -93,7 +94,7 @@ export const taggedListQuery = defineQuery(`{
 export const siteSettingsQuery = defineQuery(`*[_type == "globalSettings"][0]{
   ...,
   "avatar": avatar.asset->url,
-  "topLogo": topLogo.asset->url,
+  "topLogo": topLogo.asset->${imageAssetProjection},
   "banner": banner.asset->url,
   "favicon": favicon.asset->url,
   "appleTouchIcon": appleTouchIcon.asset->url

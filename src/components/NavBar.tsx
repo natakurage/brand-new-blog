@@ -9,6 +9,7 @@ import Image from "next/image";
 import { useTheme } from "next-themes";
 import { useMounted } from "@/app/hooks/useMounted";
 import { rssPath } from "@/lib/site/href";
+import type { ImageAsset } from "@/lib/model/types";
 
 export function NavBar({
   topLogo,
@@ -17,7 +18,7 @@ export function NavBar({
   navbarPages,
   isDevelopment
 }: {
-  topLogo?: string;
+  topLogo?: ImageAsset;
   siteName: string;
   useSidebar: boolean;
   navbarPages: { name: string; href: string }[];
@@ -32,7 +33,7 @@ export function NavBar({
       <div className="flex-1">
         <Link href="/" className="btn btn-ghost text-xl font-mono">
           {topLogo && (
-            <Image src={topLogo} alt="site logo" width={48} height={48} />
+            <Image src={topLogo.url} alt="site logo" width={topLogo.width} height={topLogo.height} sizes="48px" className="w-12 h-auto" />
           )}
           <span className="hidden sm:block">{siteName}</span>
           {isDevelopment && <span className="badge badge-accent ml-2">DEV MODE</span>}

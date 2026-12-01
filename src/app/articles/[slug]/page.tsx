@@ -21,6 +21,7 @@ import StructuredData from "@/components/StructuredData";
 import { licenseUrl } from "@/lib/model/license";
 import Image from "next/image";
 import { CALENDAR, ORIGIN } from "@/lib/config";
+import { contentImageSizes } from "@/lib/site/imageSizes";
 import { pageMetadata, rawAlternates } from "@/lib/site/metadata";
 import { absoluteUrlOf, hrefOf, ogImageHref, rawHref } from "@/lib/site/href";
 import { describe } from "@/lib/model/excerpt";
@@ -119,10 +120,11 @@ export default async function ArticlePage(props: PageProps<"/articles/[slug]">) 
           {
             post.mainImage && (
               <Image
-                src={post.mainImage}
+                src={post.mainImage.url}
                 alt={post.title}
-                width={800}
-                height={400}
+                width={post.mainImage.width}
+                height={post.mainImage.height}
+                sizes={contentImageSizes}
                 loading="eager"
                 fetchPriority="high"
                 className="w-full h-auto mb-20"

@@ -4,6 +4,12 @@ export type Kind = ContentKind | Tag["kind"];
 
 export type Addressable = { kind: Kind; slug: string };
 
+export interface ImageAsset {
+  url: string;
+  width: number;
+  height: number;
+}
+
 export interface LinkItem {
   href: string;
   name: string;
@@ -36,7 +42,7 @@ export interface GlobalSettings {
   navbarPages: LinkItem[];
   footerPages: LinkItem[];
   avatar?: string;
-  topLogo?: string;
+  topLogo?: ImageAsset;
   banner?: string;
   favicon: string;
   appleTouchIcon: string;
@@ -58,7 +64,7 @@ export interface WorkBase extends ContentBase {
 
 export interface ArticleMeta extends WorkBase {
   kind: "article";
-  mainImage?: string;
+  mainImage?: ImageAsset;
 }
 
 export interface BlogPost extends ArticleMeta, Digest {

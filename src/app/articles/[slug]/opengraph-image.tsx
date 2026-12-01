@@ -17,5 +17,5 @@ export default async function Image(props: { params: Promise<{ slug: string }> }
   if (!item) {
     notFound();
   }
-  return renderOgImage({ title: item.title, background: item.mainImage });
+  return renderOgImage({ title: item.title, background: item.mainImage?.url });
 }

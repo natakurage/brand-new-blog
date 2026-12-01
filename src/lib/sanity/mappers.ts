@@ -10,6 +10,7 @@ import type {
   ContentKind,
   ContentSummary,
   GlobalSettings,
+  ImageAsset,
   LinkItem,
   PostList,
   PostListMeta,
@@ -24,6 +25,7 @@ import { digestOf } from "@/lib/model/excerpt";
 import type {
   SanityBlogPostResolved,
   SanityGlobalSettingsResolved,
+  SanityImageAssetResolved,
   SanityLinkListResolved,
   SanityMusicAlbumResolved,
   SanityPostListResolved,
@@ -63,11 +65,16 @@ export const toLicense = (licenseSelect?: CcLicenseId, license?: string): Licens
   }
 };
 
+// 寸法が分からない画像は、縦横比を保って表示できないので、ないものとして扱う
+const toImageAsset = (asset?: SanityImageAssetResolved): ImageAsset | undefined => (
+  asset?.url && asset.width && asset.height ? { url: asset.url, width: asset.width, height: asset.height } : undefined
+);
+
 const toArticleMeta = (entry: SanityBlogPostResolved): ArticleMeta => ({
   kind: "article",
   title: entry.title ?? "Untitled Article",
   slug: slugOf(entry),
-  mainImage: entry.image,
+  mainImage: toImageAsset(entry.image),
   description: entry.description,
   createdAt: new Date(entry._createdAt),
   updatedAt: new Date(entry._updatedAt),
@@ -213,7 +220,7 @@ export const toSiteSettings = (gs: SanityGlobalSettingsResolved, linkLists: Sani
     navbarPages: toLinkItems(linkList(linkListIds.navbarPages)),
     footerPages: toLinkItems(linkList(linkListIds.footerPages)),
     avatar: gs.avatar,
-    topLogo: gs.topLogo,
+    topLogo: toImageAsset(gs.topLogo),
     banner: gs.banner,
     favicon: gs.favicon,
     appleTouchIcon: gs.appleTouchIcon,

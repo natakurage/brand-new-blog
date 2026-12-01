@@ -11,8 +11,10 @@ import type {
 
 export type ResolveReferences<T, R extends { [K in keyof T]?: unknown }> = Omit<T, keyof R> & R;
 
+export type SanityImageAssetResolved = { url: string | null; width: number | null; height: number | null } | null;
+
 export type SanityBlogPostResolved = ResolveReferences<
-  SanityBlogPost, { tags?: (SanityTag | null)[], image?: string; }
+  SanityBlogPost, { tags?: (SanityTag | null)[], image?: SanityImageAssetResolved; }
 >;
 
 export type SanitySongResolved = ResolveReferences<
@@ -39,7 +41,7 @@ export type SanityGlobalSettingsResolved = ResolveReferences<
   SanityGlobalSettings,
   {
     avatar: string;
-    topLogo: string;
+    topLogo?: SanityImageAssetResolved;
     banner: string;
     favicon: string;
     appleTouchIcon: string;

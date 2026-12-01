@@ -20,11 +20,12 @@ import {
 import type { Tweet } from "react-tweet/api";
 import { fetchTweet, tweetIdOf } from "@/lib/embed/tweet";
 import { LinkOnlyCard } from "./EmbedCard";
+import { contentImageSizes } from "@/lib/site/imageSizes";
 
 // 画像を自サイトの画像最適化を通して配り、閲覧者のブラウザが X に通信しないようにする
 const components: TwitterComponents = {
   AvatarImg: ({ alt, ...props }) => <Image alt={alt} {...props} />,
-  MediaImg: ({ alt, ...props }) => <Image alt={alt} {...props} fill sizes="(max-width: 672px) 100vw, 672px" />,
+  MediaImg: ({ alt, ...props }) => <Image alt={alt} {...props} fill sizes={contentImageSizes} />,
 };
 
 export default function TweetEmbed({ url }: { url: string }) {
