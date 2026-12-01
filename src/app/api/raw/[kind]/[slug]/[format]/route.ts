@@ -2,7 +2,7 @@ import * as v from "valibot";
 import { parseParams, SlugParam } from "@/lib/site/params";
 import { notFound } from "next/navigation";
 import { isPreview } from "@/lib/data/preview";
-import { repositories, slugLookups } from "@/lib/data/repositories";
+import { repositories } from "@/lib/data/repositories";
 import { CALENDAR, ORIGIN } from "@/lib/config";
 import { itemKinds } from "@/lib/model/types";
 import { rawFormats, type RawFormat } from "@/lib/site/href";
@@ -20,7 +20,7 @@ const contentTypes: Record<RawFormat, string> = {
 };
 
 export async function generateStaticParams() {
-  const slugsByKind = await Promise.all(itemKinds.map(async (kind) => ({ kind, slugs: await slugLookups[kind].allSlugs() })));
+  const slugsByKind = await Promise.all(itemKinds.map(async (kind) => ({ kind, slugs: await repositories[kind].allSlugs() })));
   return slugsByKind.flatMap(({ kind, slugs }) =>
     slugs.flatMap((slug) => rawFormats.map((format) => ({ kind, slug, format })))
   );
@@ -34,7 +34,7 @@ export async function GET(
 
   const [data, item, preview] = await Promise.all([
     repositories.siteSettings.get(),
-    slugLookups[kind].findBySlug(slug),
+    repositories[kind].findBySlug(slug),
     isPreview(),
   ]);
 

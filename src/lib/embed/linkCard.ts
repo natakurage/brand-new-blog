@@ -1,6 +1,6 @@
 import { load } from "cheerio";
 import { cacheLife } from "next/cache";
-import { repositories, slugLookups } from "@/lib/data/repositories";
+import { repositories } from "@/lib/data/repositories";
 import { ORIGIN } from "@/lib/config";
 import { describe } from "@/lib/model/summary";
 import { addressOf, hasOgImage, ogImageHref } from "@/lib/site/href";
@@ -35,7 +35,7 @@ async function internalPreview(path: string): Promise<LinkPreview> {
   if (!address) {
     return { status: "noPreview" };
   }
-  const found = await slugLookups[address.item.kind].findBySlug(address.item.slug);
+  const found = await repositories[address.item.kind].findBySlug(address.item.slug);
   if (!found) {
     return { status: "notFound" };
   }

@@ -27,7 +27,7 @@ export default async function SongsPage(props: PageProps<"/songs/page/[page]">) 
   const data = await repositories.siteSettings.get();
   const pageNum = params.page;
   const request = { page: pageNum, size: data.itemsPerPage };
-  const { items: songs, total } = await repositories.songs.list(request);
+  const { items: songs, total } = await repositories.song.list(request);
   if (!hasPage(total, request)) {
     notFound();
   }
@@ -38,7 +38,7 @@ export default async function SongsPage(props: PageProps<"/songs/page/[page]">) 
       page={pageNum}
       total={total}
       limit={data.itemsPerPage}
-      allItems={await repositories.songs.addresses()}
+      allItems={await repositories.song.addresses()}
     />
   );
 }

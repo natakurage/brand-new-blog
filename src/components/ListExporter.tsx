@@ -5,13 +5,16 @@ import { MdClose, MdContentCopy } from "react-icons/md";
 import { PiExport } from "react-icons/pi";
 import useTimeout from "@/app/hooks/useTimeout";
 import { absoluteUrlOf, hasRawFormats, rawHref } from "@/lib/site/href";
-import type { Addressable } from "@/lib/model/types";
+import { kindsLabel } from "@/lib/site/labels";
+import { itemKinds, type Addressable } from "@/lib/model/types";
 
 const formats = {
   normal: "通常",
   txt: "プレーンテキスト(.txt)",
   md: "Markdown(.md)",
 } as const;
+
+const rawKindsLabel = kindsLabel(itemKinds);
 
 const separators = {
   newline: "改行(\\n)",
@@ -48,7 +51,7 @@ export default function ListExporter(
     setCopied(false);
   }, 3000);
 
-  // 形式を選べるのは本文の形式を持つ種類（記事・曲）だけ。ほかは通常の URL のまま書き出す
+  // 形式を選べるのは本文の形式を持つ種類だけ。ほかは通常の URL のまま書き出す
   const canChooseFormat = items.some(hasRawFormats);
   const urlOf = (item: Addressable): string => (
     format !== "normal" && hasRawFormats(item) ? new URL(rawHref(item, format), origin).href : absoluteUrlOf(item, origin)
@@ -104,8 +107,8 @@ export default function ListExporter(
             }
             {
               canChooseFormat && <>
-                <h3 className="font-bold">記事・曲のフォーマット</h3>
-                <p className="text-sm text-base-content/70">記事・曲以外は通常のURLで書き出します。</p>
+                <h3 className="font-bold">{rawKindsLabel}のフォーマット</h3>
+                <p className="text-sm text-base-content/70">{rawKindsLabel}以外は通常のURLで書き出します。</p>
                 <div className="flex flex-wrap gap-2">
                   {
                     (["normal", "txt", "md"] as const).map((f) => (

@@ -27,7 +27,7 @@ export default async function ArticlesPage(props: PageProps<"/articles/page/[pag
   const data = await repositories.siteSettings.get();
   const pageNum = params.page;
   const request = { page: pageNum, size: data.itemsPerPage };
-  const { items: posts, total } = await repositories.articles.list({ page: request });
+  const { items: posts, total } = await repositories.article.list({ page: request });
   if (!hasPage(total, request)) {
     notFound();
   }
@@ -38,7 +38,7 @@ export default async function ArticlesPage(props: PageProps<"/articles/page/[pag
       page={pageNum}
       total={total}
       limit={data.itemsPerPage}
-      allItems={await repositories.articles.addresses()}
+      allItems={await repositories.article.addresses()}
     />
   );
 }

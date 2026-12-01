@@ -1,7 +1,6 @@
 import {
-  isKindIn,
-  itemKinds,
-  workKinds,
+  isItemKind,
+  isWorkKind,
   type Addressable,
   type ContentKind,
   type ItemKind,
@@ -44,7 +43,7 @@ export type RawFormat = typeof rawFormats[number];
 // 本文を持つもの（ItemKind）は、本文をそのままの形式でも配る（app/api/raw と next.config の rewrites）
 export type RawAddressable = Addressable & { kind: ItemKind };
 
-export const hasRawFormats = (item: Addressable): item is RawAddressable => isKindIn(itemKinds, item.kind);
+export const hasRawFormats = (item: Addressable): item is RawAddressable => isItemKind(item.kind);
 
 export const rawHref = (item: RawAddressable, format: RawFormat): string => {
   return `${hrefOf(item)}.${format}`;
@@ -77,7 +76,7 @@ export const sitePathOf = (href: string, origin: string): string | null => {
 // 作品（WorkKind）には、それぞれの OG 画像がある（opengraph-image.tsx）
 type OgImageAddressable = Addressable & { kind: WorkKind };
 
-export const hasOgImage = (item: Addressable): item is OgImageAddressable => isKindIn(workKinds, item.kind);
+export const hasOgImage = (item: Addressable): item is OgImageAddressable => isWorkKind(item.kind);
 
 export const ogImageHref = (item: OgImageAddressable): string => {
   return `${hrefOf(item)}/opengraph-image`;

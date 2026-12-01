@@ -8,10 +8,10 @@ import { createSanityTagRepository } from "./tag";
 import { createSanitySiteSettingsRepository } from "./siteSettings";
 
 export const createSanityRepositories = (clientFor: ClientFor): Repositories => ({
-  articles: createSanityArticleRepository(clientFor),
-  songs: createSanitySongRepository(clientFor),
-  postLists: createSanityPostListRepository(clientFor),
-  albums: createSanityAlbumRepository(clientFor),
-  tags: createSanityTagRepository(clientFor),
+  article: createSanityArticleRepository(clientFor),
+  song: createSanitySongRepository(clientFor),
+  postList: createSanityPostListRepository(clientFor),
+  album: createSanityAlbumRepository(clientFor),
+  tag: createSanityTagRepository(clientFor),
   siteSettings: createSanitySiteSettingsRepository(clientFor),
 });

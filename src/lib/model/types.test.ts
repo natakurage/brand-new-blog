@@ -1,5 +1,5 @@
-import { describe, expect, expectTypeOf, test } from "vitest";
-import { hasDigest, isCollectionKind, isKindIn, isWork, itemKindIn, itemKinds, workKinds, type ItemKind, type WorkKind } from "./types";
+import { describe, expect, test } from "vitest";
+import { hasDigest, isCollectionKind, isItemKind, isWork, isWorkKind, itemKindIn } from "./types";
 import { album, article, postList, song } from "./fixtures";
 
 describe("リスト・アルバムと項目の関係", () => {
@@ -23,16 +23,11 @@ describe("型の階層による判定", () => {
   });
 });
 
-describe("種類の写し", () => {
+describe("種類による判定", () => {
   const values = [article("a"), song("s"), postList("l", []), album("al", [])];
 
-  test("型と過不足なく一致する", () => {
-    expectTypeOf<(typeof itemKinds)[number]>().toEqualTypeOf<ItemKind>();
-    expectTypeOf<(typeof workKinds)[number]>().toEqualTypeOf<WorkKind>();
-  });
-
-  test("種類による判定は、型の階層による判定と一致する", () => {
-    expect(values.map((v) => isKindIn(itemKinds, v.kind))).toEqual(values.map(hasDigest));
-    expect(values.map((v) => isKindIn(workKinds, v.kind))).toEqual(values.map(isWork));
+  test("値の形による判定と一致する", () => {
+    expect(values.map((v) => isItemKind(v.kind))).toEqual(values.map(hasDigest));
+    expect(values.map((v) => isWorkKind(v.kind))).toEqual(values.map(isWork));
   });
 });

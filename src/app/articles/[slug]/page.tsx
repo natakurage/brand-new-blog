@@ -34,7 +34,7 @@ export async function generateMetadata(props: PageProps<"/articles/[slug]">) {
   const params = parseParams(SlugParams, await props.params);
   const data = await repositories.siteSettings.get();
   const { slug } = params;
-  const post = await repositories.articles.findBySlug(slug);
+  const post = await repositories.article.findBySlug(slug);
   if (!post) {
     notFound();
   }
@@ -62,7 +62,7 @@ export async function generateMetadata(props: PageProps<"/articles/[slug]">) {
 }
 
 export async function generateStaticParams() {
-  const slugs = await repositories.articles.allSlugs();
+  const slugs = await repositories.article.allSlugs();
   return slugs.map((slug) => ({ slug }));
 }
 
@@ -97,7 +97,7 @@ export default async function ArticlePage(props: PageProps<"/articles/[slug]">) 
   const params = parseParams(SlugParams, await props.params);
   const data = await repositories.siteSettings.get();
   const { slug } = params;
-  const post = await repositories.articles.findBySlug(slug);
+  const post = await repositories.article.findBySlug(slug);
   if (!post) {
     notFound();
   }
@@ -109,10 +109,10 @@ export default async function ArticlePage(props: PageProps<"/articles/[slug]">) 
     { items: recommendedPosts },
     navigations,
   ] = await Promise.all([
-    repositories.articles.related(post, 6),
-    repositories.articles.list({ page: firstSix, exclude: [post.slug] }),
-    repositories.articles.list({ page: firstSix, slugs: data.recommendedPosts }),
-    navigationsFor(post.slug, repositories.postLists),
+    repositories.article.related(post, 6),
+    repositories.article.list({ page: firstSix, exclude: [post.slug] }),
+    repositories.article.list({ page: firstSix, slugs: data.recommendedPosts }),
+    navigationsFor(post.slug, repositories.postList),
   ]);
 
   const shareInfo = getShareInfo(post, data.siteName, ORIGIN);

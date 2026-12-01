@@ -27,7 +27,7 @@ export default async function AlbumsPage(props: PageProps<"/albums/page/[page]">
   const data = await repositories.siteSettings.get();
   const pageNum = params.page;
   const request = { page: pageNum, size: data.itemsPerPage };
-  const { items, total } = await repositories.albums.list(request);
+  const { items, total } = await repositories.album.list(request);
   if (!hasPage(total, request)) {
     notFound();
   }

@@ -39,7 +39,7 @@ async function JsonLD() {
 export default async function Home() {
   const pageNum = 1;
   const data = await repositories.siteSettings.get();
-  const { items: posts, total } = await repositories.articles.list(
+  const { items: posts, total } = await repositories.article.list(
     { page: { page: pageNum, size: data.itemsPerPage } },
   );
   return (

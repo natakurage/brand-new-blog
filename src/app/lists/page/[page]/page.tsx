@@ -27,7 +27,7 @@ export default async function ListsPage(props: PageProps<"/lists/page/[page]">) 
   const data = await repositories.siteSettings.get();
   const pageNum = params.page;
   const request = { page: pageNum, size: data.itemsPerPage };
-  const { items, total } = await repositories.postLists.list(request);
+  const { items, total } = await repositories.postList.list(request);
   if (!hasPage(total, request)) {
     notFound();
   }

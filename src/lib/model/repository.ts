@@ -6,7 +6,9 @@ import type {
   ArticleSummary,
   BlogPost,
   ContentSummary,
+  EntryOf,
   GlobalSettings,
+  Kind,
   PostList,
   PostListSummary,
   Song,
@@ -77,11 +79,13 @@ export interface SiteSettingsRepository {
   get(): Promise<GlobalSettings>;
 }
 
-export interface Repositories {
-  articles: ArticleRepository;
-  songs: SongRepository;
-  postLists: PostListRepository;
-  albums: AlbumRepository;
-  tags: TagRepository;
+type SlugLookups = { [K in Kind]: SlugLookup<EntryOf<K>> };
+
+export interface Repositories extends SlugLookups {
+  article: ArticleRepository;
+  song: SongRepository;
+  postList: PostListRepository;
+  album: AlbumRepository;
+  tag: TagRepository;
   siteSettings: SiteSettingsRepository;
 }

@@ -37,13 +37,13 @@ export async function generateMetadata(props: PageProps<"/songs/[slug]">) {
   const params = parseParams(SlugParams, await props.params);
   const data = await repositories.siteSettings.get();
   const { slug } = params;
-  const song = await repositories.songs.findBySlug(slug);
+  const song = await repositories.song.findBySlug(slug);
   if (!song) {
     notFound();
   }
   const title = song.title + " - " + data.siteName;
   const description = describe(song) || data.description;
-  const albums = await placementsFor(song.slug, repositories.albums);
+  const albums = await placementsFor(song.slug, repositories.album);
   const metadata = pageMetadata(data, hrefOf(song), {
     type: "music.song",
     title: title,
@@ -126,7 +126,7 @@ function DownloadLinkTable({ urls }: { urls: string[] }) {
 }
 
 export async function generateStaticParams() {
-  const slugs = await repositories.songs.allSlugs();
+  const slugs = await repositories.song.allSlugs();
   return slugs.map((slug) => ({ slug }));
 }
 
@@ -155,8 +155,8 @@ export default async function SongPage(props: PageProps<"/songs/[slug]">) {
   const { slug } = params;
   const [data, song, navigations] = await Promise.all([
     repositories.siteSettings.get(),
-    repositories.songs.findBySlug(slug),
-    navigationsFor(slug, repositories.albums),
+    repositories.song.findBySlug(slug),
+    navigationsFor(slug, repositories.album),
   ]);
   if (!song) {
     notFound();

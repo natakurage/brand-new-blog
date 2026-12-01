@@ -7,13 +7,13 @@ export const size = ogImageSize;
 export const contentType = "image/png";
 
 export async function generateStaticParams() {
-  const slugs = await repositories.albums.allSlugs();
+  const slugs = await repositories.album.allSlugs();
   return slugs.map((slug) => ({ slug }));
 }
 
 export default async function Image(props: { params: Promise<{ slug: string }> }) {
   const { slug } = parseParams(SlugParams, await props.params);
-  const item = await repositories.albums.findBySlug(slug);
+  const item = await repositories.album.findBySlug(slug);
   if (!item) {
     notFound();
   }

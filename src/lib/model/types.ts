@@ -101,6 +101,8 @@ export interface Album extends AlbumMeta {
 
 export type Content = BlogPost | Song | PostList | Album;
 
+export type EntryOf<K extends Kind> = Extract<Content | Tag, { kind: K }>;
+
 export interface Digest {
   excerpt: string;
   length: number;
@@ -121,11 +123,28 @@ export type CollectionKind = CollectionSummary["kind"];
 export type ContentKind = ContentSummary["kind"];
 export type WorkKind = Extract<ContentSummary, WorkBase>["kind"];
 
-// 種類だけから判定するための、型の写し。型との過不足は types.test.ts で確かめる
-export const itemKinds = ["article", "song"] as const satisfies readonly ItemKind[];
-export const workKinds = ["article", "song", "album"] as const satisfies readonly WorkKind[];
+type TraitsOf<K extends Kind> = {
+  content: K extends ContentKind ? true : false;
+  item: K extends ItemKind ? true : false;
+  work: K extends WorkKind ? true : false;
+};
 
-export const isKindIn = <K extends Kind>(kinds: readonly K[], kind: Kind): kind is K => (kinds as readonly Kind[]).includes(kind);
+// 型は実行時に消えるので、種類だけから性質を判定するための表を置く
+const kindTraits: { [K in Kind]: TraitsOf<K> } = {
+  article: { content: true, item: true, work: true },
+  song: { content: true, item: true, work: true },
+  postList: { content: true, item: false, work: false },
+  album: { content: true, item: false, work: true },
+  tag: { content: false, item: false, work: false },
+};
+
+export const kinds = Object.keys(kindTraits) as Kind[];
+
+export const isContentKind = (kind: Kind): kind is ContentKind => kindTraits[kind].content;
+export const isItemKind = (kind: Kind): kind is ItemKind => kindTraits[kind].item;
+export const isWorkKind = (kind: Kind): kind is WorkKind => kindTraits[kind].work;
+
+export const itemKinds = kinds.filter(isItemKind);
 
 // 本文を持ち、抜粋と分量があるもの（記事・曲）
 export const hasDigest = <T extends ContentBase>(value: T): value is Extract<T, Digest> => "excerpt" in value;

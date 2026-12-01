@@ -1,35 +1,11 @@
 import type { MetadataRoute } from "next";
 import { repositories } from "@/lib/data/repositories";
 import { ORIGIN } from "@/lib/config";
+import { isCollectionKind, isContentKind, kinds, type Kind } from "@/lib/model/types";
 import { hrefOf, indexHref, pageHref } from "@/lib/site/href";
 import { pageCount } from "@/lib/site/pagination";
 
 type SitemapEntry = MetadataRoute.Sitemap[number];
-
-const firstItem = { page: 1, size: 1 };
-
-const collections = [
-	{
-		basePath: indexHref("article"),
-		priority: 0.7,
-		count: () => repositories.articles.list({ page: firstItem }).then((page) => page.total),
-	},
-	{
-		basePath: indexHref("song"),
-		priority: 0.7,
-		count: () => repositories.songs.list(firstItem).then((page) => page.total),
-	},
-	{
-		basePath: indexHref("album"),
-		priority: 0.7,
-		count: () => repositories.albums.list(firstItem).then((page) => page.total),
-	},
-	{
-		basePath: indexHref("postList"),
-		priority: 0.7,
-		count: () => repositories.postLists.list(firstItem).then((page) => page.total),
-	},
-];
 
 function toAbsoluteUrl(path: string) {
 	return new URL(path, ORIGIN).href;
@@ -52,28 +28,24 @@ function buildPageEntries(basePath: string, totalItems: number, itemsPerPage: nu
 	}));
 }
 
+async function detailEntries(kind: Kind, slugs: string[], itemsPerPage: number): Promise<MetadataRoute.Sitemap> {
+	if (isCollectionKind(kind)) {
+		const collections = await Promise.all(slugs.map((slug) => repositories[kind].findBySlug(slug)));
+		return collections.flatMap((collection) => collection ? buildPageEntries(hrefOf(collection), collection.items.length, itemsPerPage, 0.7) : []);
+	}
+	const priority = isContentKind(kind) ? 0.7 : 0.6;
+	return slugs.map((slug) => buildEntry(hrefOf({ kind, slug }), priority));
+}
+
+// 一覧のページには、その種類の公開済みのものがすべて並ぶので、件数は slug の数と同じ
+async function entriesOf(kind: Kind, itemsPerPage: number): Promise<MetadataRoute.Sitemap> {
+	const slugs = await repositories[kind].allSlugs();
+	const index = isContentKind(kind) ? buildPageEntries(indexHref(kind), slugs.length, itemsPerPage, 0.7) : [];
+	return [...index, ...await detailEntries(kind, slugs, itemsPerPage)];
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 	const data = await repositories.siteSettings.get();
-	const [tagSlugs, collectionTotals, articleSlugs, songSlugs, albumSlugs, listSlugs] = await Promise.all([
-		repositories.tags.allSlugs(),
-		Promise.all(collections.map((section) => section.count())),
-		repositories.articles.allSlugs(),
-		repositories.songs.allSlugs(),
-		repositories.albums.allSlugs(),
-		repositories.postLists.allSlugs(),
-	]);
-	const [albumDetails, listDetails] = await Promise.all([
-		Promise.all(albumSlugs.map((slug) => repositories.albums.findBySlug(slug))),
-		Promise.all(listSlugs.map((slug) => repositories.postLists.findBySlug(slug))),
-	]);
-
-	return [
-		buildEntry("/", 1, "daily"),
-		...collections.flatMap((section, index) => buildPageEntries(section.basePath, collectionTotals[index], data.itemsPerPage, section.priority)),
-		...articleSlugs.map((slug) => buildEntry(hrefOf({ slug, kind: "article" }), 0.7)),
-		...songSlugs.map((slug) => buildEntry(hrefOf({ slug, kind: "song" }), 0.7)),
-		...albumDetails.flatMap((album) => album ? buildPageEntries(hrefOf(album), album.items.length, data.itemsPerPage, 0.7) : []),
-		...listDetails.flatMap((list) => list ? buildPageEntries(hrefOf(list), list.items.length, data.itemsPerPage, 0.7) : []),
-		...tagSlugs.map((slug) => buildEntry(hrefOf({ slug, kind: "tag" }), 0.6)),
-	];
+	const entries = await Promise.all(kinds.map((kind) => entriesOf(kind, data.itemsPerPage)));
+	return [buildEntry("/", 1, "daily"), ...entries.flat()];
 }

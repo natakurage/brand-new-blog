@@ -14,7 +14,7 @@ export const ensureStatic = "navigation";
 export const instant = false;
 
 const getList = cache((slug: string) => (
-  repositories.postLists.findBySlug(slug)
+  repositories.postList.findBySlug(slug)
 ));
 
 export async function generateMetadata(props: PageProps<"/lists/[slug]/page/[page]">) {
@@ -35,7 +35,7 @@ export async function generateMetadata(props: PageProps<"/lists/[slug]/page/[pag
 }
 
 export async function generateStaticParams() {
-  const slugs = await repositories.postLists.allSlugs();
+  const slugs = await repositories.postList.allSlugs();
   return slugs.map((slug) => ({ slug, page: "1" }));
 }
 

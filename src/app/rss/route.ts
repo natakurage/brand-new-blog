@@ -6,7 +6,7 @@ import { describe, toPlainText } from "@/lib/model/summary";
 
 export async function GET() {
   const data = await repositories.siteSettings.get();
-  const { items: posts } = await repositories.articles.list(
+  const { items: posts } = await repositories.article.list(
     { page: { page: 1, size: data.itemsPerPage } },
   );
 

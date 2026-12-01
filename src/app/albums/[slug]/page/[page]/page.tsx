@@ -19,7 +19,7 @@ export const ensureStatic = "navigation";
 export const instant = false;
 
 const getAlbum = cache((slug: string) => (
-  repositories.albums.findBySlug(slug)
+  repositories.album.findBySlug(slug)
 ));
 
 export async function generateMetadata(props: PageProps<"/albums/[slug]/page/[page]">) {
@@ -46,7 +46,7 @@ export async function generateMetadata(props: PageProps<"/albums/[slug]/page/[pa
 }
 
 export async function generateStaticParams() {
-  const slugs = await repositories.albums.allSlugs();
+  const slugs = await repositories.album.allSlugs();
   return slugs.map((slug) => ({ slug, page: "1" }));
 }
 

@@ -11,7 +11,7 @@ import {
   searchHref,
   sitePathOf,
 } from "./href";
-import { itemKinds, type Addressable, type Kind } from "@/lib/model/types";
+import { itemKinds, kinds, type Addressable } from "@/lib/model/types";
 
 describe("hrefOf", () => {
   test("種類ごとの区切りの下に slug を置く", () => {
@@ -59,8 +59,6 @@ describe("rawHref", () => {
 });
 
 describe("addressOf", () => {
-  const kinds = ["article", "song", "postList", "album", "tag"] as const satisfies Kind[];
-
   test("hrefOf で作ったパスから元に戻る", () => {
     for (const kind of kinds) {
       const item: Addressable = { kind, slug: "a-b" };
