@@ -79,6 +79,8 @@ export interface TagRepository extends SlugLookup<Tag> {
 export interface ImageRepository {
   // 本文の Markdown のように URL だけで現れる画像の寸法を調べる。調べられなければ null
   assetOf(url: string): Promise<ImageAsset | null>;
+  // 幅が width 以下に縮めた画像の URL。縮められなければ元の URL
+  urlFor(url: string, width: number): Promise<string>;
 }
 
 export interface SiteSettingsRepository {

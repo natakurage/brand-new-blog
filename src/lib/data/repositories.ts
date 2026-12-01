@@ -133,6 +133,12 @@ async function imageAssetOf(url: string) {
   return source.images.assetOf(url);
 }
 
+async function imageUrlFor(url: string, width: number) {
+  "use cache";
+  cacheLife("days");
+  return source.images.urlFor(url, width);
+}
+
 async function getSiteSettings() {
   "use cache";
   tagWith([siteSettingsTag]);
@@ -167,6 +173,6 @@ export const repositories: SiteRepositories = {
     containing: albumsContaining,
   },
   tag: { ...slugLookupOf("tag"), tagged: taggedItems, taggedAddresses },
-  images: { assetOf: imageAssetOf },
+  images: { assetOf: imageAssetOf, urlFor: imageUrlFor },
   siteSettings: { get: getSiteSettings },
 };
