@@ -5,7 +5,7 @@ import { isPreview } from "@/lib/data/preview";
 import { repositories } from "@/lib/data/repositories";
 import { CALENDAR, ORIGIN } from "@/lib/config";
 import { itemKinds } from "@/lib/model/types";
-import { rawFormats, type RawFormat } from "@/lib/site/href";
+import { absoluteUrlOf, rawFormats, type RawFormat } from "@/lib/site/href";
 import { rawTextOf } from "@/lib/site/rawText";
 
 const RawParams = v.strictObject({
@@ -43,5 +43,7 @@ export async function GET(
   }
 
   const text = rawTextOf(item, format, { author: data.author, origin: ORIGIN, calendar: CALENDAR, preview });
-  return new Response(text, { status: 200, headers: { "Content-Type": contentTypes[format] } });
+  // HTML でないので <link rel="canonical"> を書けない。元のページが正規の URL であることを HTTP のヘッダーで伝える
+  const headers = { "Content-Type": contentTypes[format], Link: `<${absoluteUrlOf(item, ORIGIN)}>; rel="canonical"` };
+  return new Response(text, { status: 200, headers });
 }
