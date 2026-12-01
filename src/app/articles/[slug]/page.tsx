@@ -7,7 +7,7 @@ import { repositories } from "@/lib/data/repositories";
 import { isPreview } from "@/lib/data/preview";
 import { Suspense } from "react";
 import type { WithContext, BlogPosting } from "schema-dts";
-import { RelatedPosts } from "@/components/RelatedPosts";
+import { NewArticles, RecommendedArticles, RelatedArticles } from "@/components/ArticleSuggestions";
 import ListNavigator from "@/components/ListNavigator";
 import { navigationsFor } from "@/lib/site/navigation";
 import ShareButtons from "@/components/ShareButtons";
@@ -102,18 +102,7 @@ export default async function ArticlePage(props: PageProps<"/articles/[slug]">) 
     notFound();
   }
 
-  const firstSix = { page: 1, size: 6 };
-  const [
-    relatedPosts,
-    { items: newPosts },
-    { items: recommendedPosts },
-    navigations,
-  ] = await Promise.all([
-    repositories.article.related(post, 6),
-    repositories.article.list({ page: firstSix, exclude: [post.slug] }),
-    repositories.article.list({ page: firstSix, slugs: data.recommendedPosts }),
-    navigationsFor(post.slug, repositories.postList),
-  ]);
+  const navigations = await navigationsFor(post.slug, repositories.postList);
 
   const shareInfo = getShareInfo(post, data.siteName, ORIGIN);
 
@@ -176,24 +165,9 @@ export default async function ArticlePage(props: PageProps<"/articles/[slug]">) 
           </footer>
         </article>
         <aside className="space-y-4" aria-label="こちらもおすすめ">
-        {
-          data.showRelatedPosts && relatedPosts.length > 0 && <section>
-            <h2 className="text-2xl font-bold">関連記事</h2>
-            <RelatedPosts posts={relatedPosts} />
-          </section>
-        }
-        {
-          data.showNewPosts && newPosts.length > 0 && <section>
-            <h2 className="text-2xl font-bold">新着記事</h2>
-            <RelatedPosts posts={newPosts} />
-          </section>
-        }
-        {
-          recommendedPosts.length > 0 && <section>
-            <h2 className="text-2xl font-bold">おすすめ記事</h2>
-            <RelatedPosts posts={recommendedPosts} />
-          </section>
-        }
+          {data.showRelatedPosts && <RelatedArticles post={post} />}
+          {data.showNewPosts && <NewArticles post={post} />}
+          {data.recommendedPosts.length > 0 && <RecommendedArticles post={post} slugs={data.recommendedPosts} />}
         </aside>
       </main>
     </>
