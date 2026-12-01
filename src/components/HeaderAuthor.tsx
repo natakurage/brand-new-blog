@@ -15,7 +15,7 @@ export default function HeaderAuthor({ author, avatar, donate, donateURL, classN
         donate={donate}
         donateURL={donateURL}
         avatar={avatar}
-        className="w-10"
+        size={40}
       />
       <span className="">{author}</span>
     </div>

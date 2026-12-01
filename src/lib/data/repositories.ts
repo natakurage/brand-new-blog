@@ -127,6 +127,12 @@ async function taggedAddresses(tagSlug: string) {
   return source.tag.taggedAddresses(tagSlug, await readContext());
 }
 
+async function imageAssetOf(url: string) {
+  "use cache";
+  cacheLife("days");
+  return source.images.assetOf(url);
+}
+
 async function getSiteSettings() {
   "use cache";
   tagWith([siteSettingsTag]);
@@ -161,5 +167,6 @@ export const repositories: SiteRepositories = {
     containing: albumsContaining,
   },
   tag: { ...slugLookupOf("tag"), tagged: taggedItems, taggedAddresses },
+  images: { assetOf: imageAssetOf },
   siteSettings: { get: getSiteSettings },
 };

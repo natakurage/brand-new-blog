@@ -43,7 +43,7 @@ export async function Footer() {
             donate={data.donate}
             donateURL={data.donateUrl}
             avatar={data.avatar}
-            className="w-20"
+            size={80}
           />
           <div className="max-w-md">
             <div className="font-bold">{data.author}</div>

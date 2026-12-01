@@ -11,8 +11,10 @@ import { ElementType, isValidElement, ReactElement, ComponentProps, Children } f
 import Image from "next/image";
 import { isElement } from "hast-util-is-element";
 import LinkProcessor from "./LinkProcessor";
+import { repositories } from "@/lib/data/repositories";
 import "katex/dist/katex.min.css";
 import CopyCodeButton from "./CopyCodeButton";
+import { contentImageSizes } from "@/lib/site/imageSizes";
 
 const TOC_STRING = "_toc";
 
@@ -33,15 +35,8 @@ export default function ArticleBody({ content, className }: { content: string, c
               return <span>Invalid image</span>;
             }
             return (
-              <figure className="relative">
-                <Image
-                  key={src}
-                  src={src}
-                  alt={alt || "Article image"}
-                  fill
-                  sizes="100%"
-                  className="object-contain relative! w-auto! mx-auto"
-                />
+              <figure>
+                <BodyImage key={src} src={src} alt={alt || "Article image"} />
                 {
                   title && <figcaption className="italic text-center">{title}</figcaption>
                 }
@@ -145,4 +140,13 @@ export default function ArticleBody({ content, className }: { content: string, c
       </Markdown>
     </div>
   );
+}
+async function BodyImage({ src, alt }: { src: string; alt: string }) {
+  const asset = await repositories.images.assetOf(src);
+  if (!asset) {
+    // 寸法の分からない画像は next/image で扱えない（外部の画像は remotePatterns にもない）ので、そのまま元の大きさで出す
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img src={src} alt={alt} className="mx-auto" />;
+  }
+  return <Image src={asset.url} alt={alt} width={asset.width} height={asset.height} sizes={contentImageSizes} className="mx-auto" />;
 }

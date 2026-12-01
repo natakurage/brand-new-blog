@@ -8,6 +8,7 @@ import type {
   ContentSummary,
   EntryOf,
   GlobalSettings,
+  ImageAsset,
   Kind,
   PostList,
   PostListSummary,
@@ -75,6 +76,11 @@ export interface TagRepository extends SlugLookup<Tag> {
   taggedAddresses(tagSlug: string, ctx: ReadContext): Promise<Addressable[]>;
 }
 
+export interface ImageRepository {
+  // 本文の Markdown のように URL だけで現れる画像の寸法を調べる。調べられなければ null
+  assetOf(url: string): Promise<ImageAsset | null>;
+}
+
 export interface SiteSettingsRepository {
   get(): Promise<GlobalSettings>;
 }
@@ -87,5 +93,6 @@ export interface Repositories extends SlugLookups {
   postList: PostListRepository;
   album: AlbumRepository;
   tag: TagRepository;
+  images: ImageRepository;
   siteSettings: SiteSettingsRepository;
 }
