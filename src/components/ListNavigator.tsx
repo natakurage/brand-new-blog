@@ -5,10 +5,7 @@ import type { ListNavigation } from "@/lib/site/navigation";
 import { listParam } from "@/lib/site/href";
 import { useSearchParams } from "next/navigation";
 import { MdNavigateBefore, MdNavigateNext } from "react-icons/md";
-
-const withEllipsis = (str: string, len: number) => (
-  str.length > len ? str.substring(0, len - 3) + "..." : str
-);
+import { truncate } from "@/lib/model/excerpt";
 
 // 項目を含むリストすべての前後をページに埋め込んでおき、どのリストの中で見ているかはブラウザでクエリから選ぶ（ページを静的に保つため）
 export default function ListNavigator({ navigations }: { navigations: ListNavigation[] }) {
@@ -33,7 +30,7 @@ export default function ListNavigator({ navigations }: { navigations: ListNaviga
             href={prev.href}
           >
             <MdNavigateBefore size={24} />
-            <span className="flex-1">{withEllipsis(prev.title, 20)}</span>
+            <span className="flex-1">{truncate(prev.title, 20)}</span>
           </Link>
           :
           <button className="join-item invisible flex-1 flex-nowrap" />
@@ -43,7 +40,7 @@ export default function ListNavigator({ navigations }: { navigations: ListNaviga
           className="join-item btn flex-1 flex-nowrap"
           href={next.href}
         >
-          <span className="flex-1">{withEllipsis(next.title, 20)}</span>
+          <span className="flex-1">{truncate(next.title, 20)}</span>
           <MdNavigateNext size={24} />
         </Link>
         :

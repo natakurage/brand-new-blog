@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { describe as describeItem, digestOf } from "./excerpt";
+import { describe as describeItem, digestOf, truncate } from "./excerpt";
 import { article, postList } from "./fixtures";
 
 describe("digestOf", () => {
@@ -24,6 +24,17 @@ describe("digestOf", () => {
     expect(digestOf("").readingMinutes).toBe(0);
     expect(digestOf("あ".repeat(500)).readingMinutes).toBe(1);
     expect(digestOf("あ".repeat(501)).readingMinutes).toBe(2);
+  });
+});
+
+describe("truncate", () => {
+  test("指定した文字数を超えたときだけ切り詰めて … を付ける", () => {
+    expect(truncate("あいう", 3)).toBe("あいう");
+    expect(truncate("あいうえ", 3)).toBe("あいう…");
+  });
+
+  test("結合文字や絵文字の連なりの途中で切らない", () => {
+    expect(truncate("あ👨‍👩‍👧い", 2)).toBe("あ👨‍👩‍👧…");
   });
 });
 
