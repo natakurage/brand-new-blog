@@ -1,4 +1,4 @@
-import SiteLink from "@/components/SiteLink";
+import Link from "@/components/Link";
 import SearchBar from "@/components/SearchBar";
 import { MdRssFeed } from "react-icons/md";
 import { LinkItem } from "@/lib/model/types";
@@ -11,15 +11,15 @@ export default function SideBar({ pages }: { pages?: LinkItem[] }) {
       {
           pages?.map(({ name, href }) => (
             <li key={name}>
-              <SiteLink href={href}>{name}</SiteLink>
+              <Link href={href}>{name}</Link>
             </li>
           ))
         }
         <li><SearchBar /></li>
         <li className="flex flex-row">
-          <a href={rssPath}>
+          <Link href={rssPath}>
             <MdRssFeed size={24} />
-          </a>
+          </Link>
         </li>
       </ul>
     </aside>

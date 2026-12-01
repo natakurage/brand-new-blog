@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { FaBluesky, FaLine, FaXTwitter } from "react-icons/fa6";
 import CopyButton from "@/components/CopyButton";
 import { SiMisskey, SiHatenabookmark } from "react-icons/si";
@@ -71,7 +71,6 @@ export default async function ShareButtons(
           <Link
             href={button.url.toString()}
             aria-label={`Share to ${button.name}`}
-            target="_blank"
             className={`btn ${button.className} w-full`}
           >
             {button.icon}

@@ -5,10 +5,13 @@ import {
   hasRawFormats,
   hrefIn,
   hrefOf,
+  isExternalHref,
   pageHref,
   rawFormats,
   rawHref,
+  rssPath,
   searchHref,
+  sitePagePathOf,
   sitePathOf,
 } from "./href";
 import { itemKinds, kinds, type Addressable } from "@/lib/model/types";
@@ -102,5 +105,45 @@ describe("sitePathOf", () => {
   test("別の origin は null", () => {
     expect(sitePathOf("https://example.org/articles/a", origin)).toBeNull();
     expect(sitePathOf("http://example.com/articles/a", origin)).toBeNull();
+  });
+});
+
+describe("isExternalHref", () => {
+  const origin = "https://example.com";
+
+  test("別の origin の Web ページだけが外部", () => {
+    expect(isExternalHref("https://example.org/a", origin)).toBe(true);
+    expect(isExternalHref("//example.org/a", origin)).toBe(true);
+    expect(isExternalHref("http://example.com/a", origin)).toBe(true);
+    expect(isExternalHref("https://example.com/a", origin)).toBe(false);
+    expect(isExternalHref("/a", origin)).toBe(false);
+    expect(isExternalHref("#h", origin)).toBe(false);
+    expect(isExternalHref("mailto:a@example.com", origin)).toBe(false);
+  });
+});
+
+describe("sitePagePathOf", () => {
+  const origin = "https://example.com";
+
+  test("サイト内のページは、そのパスにする", () => {
+    expect(sitePagePathOf("https://example.com/articles/a?list=l#h", origin)).toBe("/articles/a?list=l#h");
+    expect(sitePagePathOf("/", origin)).toBe("/");
+    expect(sitePagePathOf("/articles", origin)).toBe("/articles");
+  });
+
+  test("ページでない場所は null", () => {
+    expect(sitePagePathOf(rssPath, origin)).toBeNull();
+    expect(sitePagePathOf("/articles/a.md", origin)).toBeNull();
+    expect(sitePagePathOf("https://example.com/songs/s.txt", origin)).toBeNull();
+    expect(sitePagePathOf("/api/preview", origin)).toBeNull();
+    expect(sitePagePathOf("/articles/a/opengraph-image", origin)).toBeNull();
+  });
+
+  test("外部と、今のページからの相対の href は null", () => {
+    expect(sitePagePathOf("https://example.org/", origin)).toBeNull();
+    expect(sitePagePathOf("//example.org/", origin)).toBeNull();
+    expect(sitePagePathOf("#", origin)).toBeNull();
+    expect(sitePagePathOf("articles/a", origin)).toBeNull();
+    expect(sitePagePathOf("mailto:a@example.com", origin)).toBeNull();
   });
 });

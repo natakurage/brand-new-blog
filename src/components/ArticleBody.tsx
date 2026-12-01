@@ -1,3 +1,4 @@
+import Link from "@/components/Link";
 import Markdown from "react-markdown";
 import rehypeKatex from "rehype-katex";
 import rehypeSlug from "rehype-slug";
@@ -63,7 +64,7 @@ export default function ArticleBody({ content, className }: { content: string, c
               if (href != null) {
                 return <LinkProcessor href={href}>{content}</LinkProcessor>;
               }
-              return <a>{content}</a>;
+              return <>{content}</>;
             }
             const childrenContainsImg = node?.children.some((child => isElement(child, "img")));
             // 画像は <figure> で描くが、<figure> は <p> の中に置けない
@@ -128,7 +129,7 @@ export default function ArticleBody({ content, className }: { content: string, c
                   <ul className="collapse-content list-none list-inside">
                     {tocResult.map((item, index) => (
                       <li key={index} className={`toc-item toc-depth-${item.depth}`}>
-                        <a href={item.href}>{item.value}</a>
+                        <Link href={item.href}>{item.value}</Link>
                       </li>
                     ))}
                   </ul>

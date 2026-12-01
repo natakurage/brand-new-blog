@@ -1,7 +1,7 @@
+import Link from "@/components/Link";
 import Markdown from "react-markdown";
 import type { CcLicenseId, License } from "@/lib/model/license";
 import { ccLicenses } from "@/lib/model/license";
-import Link from "next/link";
 import Image from "next/image";
 import CopyLicenseButton from "./CopyLicenseButton";
 
@@ -42,8 +42,6 @@ function CCLicenseNotice({ workType, title, creator, url, year, id }: CCLicenseN
       この{workType}は
       <Link
         href={ccLicenses[id].deedUrl}
-        target="_blank"
-        rel="noopener noreferrer"
         className="underline text-base-content"
       >
         {id}

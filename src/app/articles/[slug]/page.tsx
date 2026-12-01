@@ -1,3 +1,4 @@
+import Link from "@/components/Link";
 import { parseParams, SlugParams } from "@/lib/site/params";
 import { notFound } from "next/navigation";
 import { BlogPost } from "@/lib/model/types";
@@ -19,7 +20,6 @@ import ContentWarning from "@/components/ContentWarning";
 import StructuredData from "@/components/StructuredData";
 import { licenseUrl } from "@/lib/model/license";
 import Image from "next/image";
-import Link from "next/link";
 import { CALENDAR, ORIGIN } from "@/lib/config";
 import { pageMetadata, rawAlternates } from "@/lib/site/metadata";
 import { absoluteUrlOf, hrefOf, ogImageHref, rawHref } from "@/lib/site/href";

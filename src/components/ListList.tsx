@@ -1,6 +1,6 @@
+import Link from "@/components/Link";
 import type { CollectionSummary } from "@/lib/model/types";
 import { pageCount } from "@/lib/site/pagination";
-import SiteLink from "./SiteLink";
 import Paginator from "./Paginator";
 import { hrefOf } from "@/lib/site/href";
 
@@ -29,7 +29,7 @@ export default function ListList(
                 {list.title}
               </h2>
               {list.description && <p>{list.description.replace(/[#\[\]\(\)\n]/g, ' ').slice(0, 100)}...</p>}
-              <SiteLink href={hrefOf(list)} className="absolute w-full h-full top-0 left-0 z-1" />
+              <Link href={hrefOf(list)} className="absolute w-full h-full top-0 left-0 z-1" />
             </article>
           </li>
         ))}

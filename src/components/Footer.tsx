@@ -1,6 +1,5 @@
+import Link from "@/components/Link";
 import { repositories } from "@/lib/data/repositories";
-import Link from "next/link";
-import SiteLink from "./SiteLink";
 import { FaXTwitter, FaGithub, FaBluesky, FaYoutube, FaKey } from "react-icons/fa6";
 import { IoIosGlobe } from "react-icons/io";
 import AvatarIcon from "./AvatarIcon";
@@ -22,8 +21,6 @@ function SocialIcon({ site, href }: { site: string; href: string }) {
     icons.has(site) && <Link
       href={href}
       aria-label={site}
-      target="_blank"
-      rel="noopener noreferrer"
     >
       {icons.get(site)}
     </Link>
@@ -61,9 +58,9 @@ export async function Footer() {
         <h6 className="footer-title">Pages</h6>
         {
           data.footerPages.map(({ name, href }) => (
-            <SiteLink key={name} href={href} className="link link-hover">
+            <Link key={name} href={href} className="link link-hover">
               {name}
-            </SiteLink>
+            </Link>
           ))
         }
       </nav>

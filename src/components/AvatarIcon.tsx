@@ -1,5 +1,5 @@
+import Link from "@/components/Link";
 import Image from "next/image";
-import Link from "next/link";
 
 export default function AvatarIcon({ donate, donateURL, avatar, className }: {
   donate?: string;
@@ -23,8 +23,6 @@ export default function AvatarIcon({ donate, donateURL, avatar, className }: {
             donateURL ? (
               <Link
                 href={donateURL}
-                target="_blank"
-                rel="noopener noreferrer"
               >
                 {avatarImage}
               </Link>

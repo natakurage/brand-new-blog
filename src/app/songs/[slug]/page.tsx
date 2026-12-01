@@ -1,8 +1,8 @@
+import Link from "@/components/Link";
 import { parseParams, SlugParams } from "@/lib/site/params";
 import { notFound } from "next/navigation";
 import Markdown from "react-markdown";
 import { MdMusicNote, MdDownload } from "react-icons/md";
-import Link from "next/link";
 import StructuredData from "@/components/StructuredData";
 import { Song } from "@/lib/model/types";
 import { getShareInfo } from "@/lib/site/share";
@@ -87,7 +87,7 @@ function DownloadLinkTable({ urls }: { urls: string[] }) {
       "url": flac_url,
       "sig_url": flac_sig_url
     }
-  ].filter(format => format.url);
+  ].flatMap(({ url, ...format }) => url ? [{ ...format, url }] : []);
 
   return (
     <table className="table w-full text-center bg-base-100 text-base-content rounded-box border border-base-300">
@@ -106,15 +106,15 @@ function DownloadLinkTable({ urls }: { urls: string[] }) {
               {format.name}
             </td>
             <td className="p-0">
-              <a href={format.url} target="_blank" rel="noopener noreferrer" className="btn btn-accent w-full">
+              <Link href={format.url} className="btn btn-accent w-full">
                 <MdDownload size={32} />
-              </a>
+              </Link>
             </td>
             <td>
             {
-              format.sig_url ? <>[<a href={format.sig_url} target="_blank" rel="noopener noreferrer" className="text-sm text-primary">
+              format.sig_url ? <>[<Link href={format.sig_url} className="text-sm text-primary">
                 Signature
-              </a>]</> : "Missing"
+              </Link>]</> : "Missing"
             }
             </td>
           </tr>
@@ -189,7 +189,7 @@ export default async function SongPage(props: PageProps<"/songs/[slug]">) {
               other_urls.map((url) => (
                 <li key={url} className="text-sm text-primary flex flex-row">
                   <FaExternalLinkAlt />
-                  <Link href={url} target="_blank" rel="noopener noreferrer">
+                  <Link href={url}>
                     {url}
                   </Link>
                 </li>

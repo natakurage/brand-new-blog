@@ -1,4 +1,4 @@
-import SiteLink from "./SiteLink";
+import Link from "@/components/Link";
 import { MdFirstPage, MdLastPage } from "react-icons/md";
 
 interface PaginatorProps {
@@ -15,12 +15,12 @@ export default function Paginator({ hrefFor, page, maxPages, numPages = 5 } : Pa
   return (
     <div className="join flex justify-center">
       {
-        page !== 1 && <SiteLink
+        page !== 1 && <Link
           className="join-item btn"
           href={hrefFor(1)}
         >
           <MdFirstPage size={24} />
-        </SiteLink>
+        </Link>
       }
       {
         Array.from({ length: numPages }).map((_, i) => {
@@ -28,22 +28,22 @@ export default function Paginator({ hrefFor, page, maxPages, numPages = 5 } : Pa
           if (current <= 0 || current > maxPages) return null;
           const href = hrefFor(current);
 
-          return <SiteLink
+          return <Link
             key={current}
             className={current === page ? "join-item btn btn-active" : "join-item btn"}
             href={href}
           >
             {current}
-          </SiteLink>;
+          </Link>;
         })
       }
       {
-        page !== maxPages && <SiteLink
+        page !== maxPages && <Link
         className="join-item btn"
         href={hrefFor(maxPages)}
       >
         <MdLastPage size={24} />
-      </SiteLink>
+      </Link>
       }
     </div>
   );

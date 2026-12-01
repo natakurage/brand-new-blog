@@ -1,5 +1,5 @@
+import Link from "@/components/Link";
 import { repositories } from "@/lib/data/repositories";
-import Link from "next/link";
 import { MdWarning } from "react-icons/md";
 import { draftMode } from "next/headers";
 
@@ -24,8 +24,6 @@ export default async function PreviewWarning() {
               <Link
                 href={data.contactUrl}
                 className="link underline"
-                target="_blank"
-                rel="noopener noreferrer"
               >
                 こちら
               </Link>

@@ -1,6 +1,6 @@
+import Link from "@/components/Link";
 import { hrefOf } from "@/lib/site/href";
 import { Tag } from "@/lib/model/types";
-import SiteLink from "./SiteLink";
 
 export default function TagList({ tags, className }: { tags: Tag[], className?: string }) {
   return (
@@ -8,9 +8,9 @@ export default function TagList({ tags, className }: { tags: Tag[], className?: 
     {
       tags.map((tag) => (
         <li key={tag.slug} className="inline">
-          <SiteLink href={hrefOf(tag)} className="badge badge-neutral link link-hover">
+          <Link href={hrefOf(tag)} className="badge badge-neutral link link-hover">
             # {tag.name}
-          </SiteLink>
+          </Link>
         </li>
       ))
     }

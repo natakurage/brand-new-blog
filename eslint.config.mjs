@@ -15,6 +15,10 @@ const domain = {
   group: ["next", "next/*", "react", "react/*", "react-dom", "server-only", "@/*", "../*"],
   message: "モデル（lib/model/）はフレームワークにも他の層にも依存しない",
 };
+const nextLink = {
+  group: ["next/link"],
+  message: "リンクは components/Link を使う",
+};
 const restrict = (...patterns) => ({ "no-restricted-imports": ["error", { patterns }] });
 
 export default defineConfig([
@@ -26,7 +30,16 @@ export default defineConfig([
   },
   {
     files: ["src/**"],
-    rules: restrict(sanity, source),
+    rules: restrict(sanity, source, nextLink),
+  },
+  {
+    files: ["src/**/*.tsx"],
+    rules: { "react/forbid-elements": ["error", { forbid: [{ element: "a", message: "リンクは components/Link を使う" }] }] },
+  },
+  {
+    // リンクの使い分けを決める唯一の場所
+    files: ["src/components/Link.tsx"],
+    rules: { ...restrict(sanity, source), "react/forbid-elements": "off" },
   },
   {
     files: ["src/lib/model/**"],

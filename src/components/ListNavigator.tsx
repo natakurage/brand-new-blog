@@ -1,8 +1,8 @@
 "use client";
 
+import Link from "@/components/Link";
 import type { ListNavigation } from "@/lib/site/navigation";
 import { listParam } from "@/lib/site/href";
-import SiteLink from "./SiteLink";
 import { useSearchParams } from "next/navigation";
 import { MdNavigateBefore, MdNavigateNext } from "react-icons/md";
 
@@ -22,30 +22,30 @@ export default function ListNavigator({ navigations }: { navigations: ListNaviga
   return (
     <nav>
       <h2 className="text-sm text-center text-base-content">
-        <SiteLink href={href} className="link link-hover">
+        <Link href={href} className="link link-hover">
           {title}
-        </SiteLink>
+        </Link>
       </h2>
       <div className="join flex justify-center flex-wrap">
         {
-          prev ? <SiteLink
+          prev ? <Link
             className="join-item btn flex-1 flex-nowrap"
             href={prev.href}
           >
             <MdNavigateBefore size={24} />
             <span className="flex-1">{withEllipsis(prev.title, 20)}</span>
-          </SiteLink>
+          </Link>
           :
           <button className="join-item invisible flex-1 flex-nowrap" />
         }
         {
-          next ? <SiteLink
+          next ? <Link
           className="join-item btn flex-1 flex-nowrap"
           href={next.href}
         >
           <span className="flex-1">{withEllipsis(next.title, 20)}</span>
           <MdNavigateNext size={24} />
-        </SiteLink>
+        </Link>
         :
         <button className="join-item invisible flex-1 flex-nowrap" />
         }

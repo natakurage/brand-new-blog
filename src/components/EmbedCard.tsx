@@ -1,5 +1,5 @@
+import Link from "@/components/Link";
 import { fetchLinkPreview, type LinkCardData } from "@/lib/embed/linkCard";
-import SiteLink from "./SiteLink";
 import { Suspense } from "react";
 
 // サイト内のページは / で始まるパスで、外部のページは絶対 URL で受け取る
@@ -25,8 +25,6 @@ async function EmbedCardInner({ url }: { url: string }) {
 }
 
 function PreviewCard({ url, meta }: { url: string; meta: LinkCardData }) {
-  const isInternal = url.startsWith("/");
-
   return (
     <div
       className="card glass card-side card-compact bg-base-100 shadow-xl my-5 not-prose"
@@ -55,11 +53,9 @@ function PreviewCard({ url, meta }: { url: string; meta: LinkCardData }) {
           <span>{new URL(meta.metadata.website).host}</span>
         </div>
       </div>
-      <SiteLink
+      <Link
         href={url}
         className="absolute w-full h-full top-0 left-0"
-        target={isInternal ? undefined :"_blank"}
-        rel={isInternal ? undefined : "noopener noreferrer"}
       />
     </div>
   );
@@ -70,14 +66,12 @@ export function LinkOnlyCard({ url, notice }: { url: string; notice?: string }) 
     <div className="card glass card-compact bg-base-100 shadow-xl my-5 not-prose">
       <div className="card-body">
         {notice && <p className="text-warning">{notice}</p>}
-        <SiteLink
+        <Link
           href={url}
           className="link break-all"
-          target={url.startsWith("/") ? undefined : "_blank"}
-          rel={url.startsWith("/") ? undefined : "noopener noreferrer"}
         >
           {url}
-        </SiteLink>
+        </Link>
       </div>
     </div>
   );

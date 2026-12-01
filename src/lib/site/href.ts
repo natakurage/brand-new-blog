@@ -78,8 +78,10 @@ type OgImageAddressable = Addressable & { kind: WorkKind };
 
 export const hasOgImage = (item: Addressable): item is OgImageAddressable => isWorkKind(item.kind);
 
+const ogImageSegment = "opengraph-image";
+
 export const ogImageHref = (item: OgImageAddressable): string => {
-  return `${hrefOf(item)}/opengraph-image`;
+  return `${hrefOf(item)}/${ogImageSegment}`;
 };
 
 export const absoluteUrlOf = (item: Addressable, origin: string): string => {
@@ -104,8 +106,43 @@ export const rssPath = "/rss";
 
 export const sitemapPath = "/sitemap.xml";
 
+export const robotsPath = "/robots.txt";
+
+export const faviconPath = "/favicon.ico";
+
+// 別のサイトの Web ページ。mailto: などや、今のページからの相対の href は含まない
+export const isExternalHref = (href: string, origin: string): boolean => {
+  if (!URL.canParse(href, origin)) {
+    return false;
+  }
+  const url = new URL(href, origin);
+  return (url.protocol === "http:" || url.protocol === "https:") && url.origin !== new URL(origin).origin;
+};
+
+// サイトが定義した、ページでない場所。ルートハンドラやメタデータのファイルを足したら、ここにも足す
+const nonPagePaths = new Set<string>([rssPath, sitemapPath, robotsPath, faviconPath]);
+const apiPathPrefix = "/api/";
+
+// サイト内のページを指すなら、そのパス（クエリ・フラグメントを含む）を返す。
+// "#" や "foo" のような相対の href は今のページからの相対なので、サイト内のパスとしては扱わない
+export const sitePagePathOf = (href: string, origin: string): string | null => {
+  if (!href.startsWith("/") && !URL.canParse(href)) {
+    return null;
+  }
+  const path = sitePathOf(href, origin);
+  if (path === null) {
+    return null;
+  }
+  const { pathname } = new URL(path, origin);
+  const isPage = !nonPagePaths.has(pathname)
+    && !pathname.startsWith(apiPathPrefix)
+    && pathname.split("/").at(-1) !== ogImageSegment
+    && !addressOf(pathname)?.format;
+  return isPage ? path : null;
+};
+
 // サイト全体の OG 画像（app/opengraph-image.tsx）
-export const siteOgImagePath = "/opengraph-image";
+export const siteOgImagePath = `/${ogImageSegment}`;
 
 export const searchHref = (q: string, n: number): string => {
   const params = new URLSearchParams({ [searchQueryParam]: q });

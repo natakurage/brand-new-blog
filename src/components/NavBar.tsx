@@ -1,6 +1,6 @@
 "use client";
 
-import SiteLink from "./SiteLink";
+import Link from "@/components/Link";
 import { GiHamburgerMenu } from "react-icons/gi";
 import SearchBar from "./SearchBar";
 import { useState } from "react";
@@ -30,13 +30,13 @@ export function NavBar({
   return (
     <div className="navbar sticky top-0 z-50 backdrop-blur-lg">
       <div className="flex-1">
-        <SiteLink href="/" className="btn btn-ghost text-xl font-mono">
+        <Link href="/" className="btn btn-ghost text-xl font-mono">
           {topLogo && (
             <Image src={topLogo} alt="site logo" width={48} height={48} />
           )}
           <span className="hidden sm:block">{siteName}</span>
           {isDevelopment && <span className="badge badge-accent ml-2">DEV MODE</span>}
-        </SiteLink>
+        </Link>
       </div>
       {
         mounted &&
@@ -47,9 +47,9 @@ export function NavBar({
             { theme === "system" && <MdComputer size={24} /> }
           </div>
           <ul tabIndex={0} className="dropdown-content menu bg-base-100 rounded-box z-1 w-52 p-2 shadow">
-            <li><a onClick={() => setTheme("light")}>Light</a></li>
-            <li><a onClick={() => setTheme("dark")}>Dark</a></li>
-            <li><a onClick={() => setTheme("system")}>System Default</a></li>
+            <li><button type="button" onClick={() => setTheme("light")}>Light</button></li>
+            <li><button type="button" onClick={() => setTheme("dark")}>Dark</button></li>
+            <li><button type="button" onClick={() => setTheme("system")}>System Default</button></li>
           </ul>
         </div>
       }
@@ -67,20 +67,20 @@ export function NavBar({
               {
                 navbarPages.map(({ name, href }) => (
                   <li key={name}>
-                    <SiteLink
+                    <Link
                       href={href}
                       onClick={() => setOpen(false)}
                     >
                       {name}
-                    </SiteLink>
+                    </Link>
                   </li>
                 ))
               }
               <li><SearchBar onSubmit={() => setOpen(false)} /></li>
               <li className="flex flex-row">
-                <a href={rssPath}>
+                <Link href={rssPath}>
                   <MdRssFeed size={24} />
-                </a>
+                </Link>
               </li>
             </ul>
           </div>

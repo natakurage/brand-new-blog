@@ -1,3 +1,4 @@
+import Link from "@/components/Link";
 import EmbedCard from "./EmbedCard";
 import TweetEmbed from "./TweetEmbed";
 import { YouTubePlayer } from "./YoutubePlayer";
@@ -41,7 +42,7 @@ export default function LinkProcessor({ href, children }: { href: string, childr
     // 絶対 URL と / で始まるパスだけをカードにする
     url = href.startsWith("/") ? new URL(href, ORIGIN) : new URL(href);
   } catch {
-    return <a href={href}>{children}</a>;
+    return <Link href={href}>{children}</Link>;
   }
   // サイト内のカードはパスで扱い、クライアント側の遷移にする
   const sitePath = sitePathOf(url.href, ORIGIN);
