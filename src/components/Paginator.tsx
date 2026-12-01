@@ -13,7 +13,7 @@ export default function Paginator({ hrefFor, page, maxPages, numPages = 5 } : Pa
     return null;
   }
   return (
-    <div className="join flex justify-center">
+    <nav aria-label="パジネーション" className="join flex justify-center">
       {
         page !== 1 && <Link
           className="join-item btn"
@@ -33,6 +33,7 @@ export default function Paginator({ hrefFor, page, maxPages, numPages = 5 } : Pa
             key={current}
             className={current === page ? "join-item btn btn-active" : "join-item btn"}
             href={href}
+            aria-current={current === page ? "page" : undefined}
           >
             {current}
           </Link>;
@@ -47,6 +48,6 @@ export default function Paginator({ hrefFor, page, maxPages, numPages = 5 } : Pa
         <MdLastPage size={24} />
       </Link>
       }
-    </div>
+    </nav>
   );
 }
