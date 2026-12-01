@@ -2,8 +2,9 @@
 
 import type { CcLicenseId } from "@/lib/model/license";
 import { ccLicenses } from "@/lib/model/license";
-import { useState } from "react";
 import { MdContentCopy } from "react-icons/md";
+import useClipboard from "@/app/hooks/useClipboard";
+import CopyNoticeToast from "./CopyNoticeToast";
 
 interface LicenseInfo {
   workType: string;
@@ -24,30 +25,19 @@ export default function CopyLicenseButton({
   className
 }: LicenseInfo & { className?: string }
 ) {
-  const [copied, setCopied] = useState(false);
+  const { copy, notice } = useClipboard();
 
   const modifiedTitle = title.replace(/「(.*?)」/g, '『$1』');
   const textToCopy = `${creator}による${workType}「${modifiedTitle}」(${year})は、${id} (${ccLicenses[id].deedUrl})のもとで提供されています。${url}`;
 
-  const handleClick = () => {
-    navigator.clipboard.writeText(textToCopy);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 3000);
-  };
 
   return (
     <>
-    {
-      copied && <div className="toast toast-bottom toast-end z-50 max-w-sm text-wrap">
-        <div className="alert alert-success">
-          <span className="font-bold">ライセンス情報をコピーしました！</span>
-        </div>
-      </div>
-    }
+      <CopyNoticeToast notice={notice} />
       <button
         aria-label="Copy text"
         className={className}
-        onClick={handleClick}
+        onClick={() => copy(textToCopy, "ライセンス情報をコピーしました！")}
       >
         <MdContentCopy size={24} />
       </button>

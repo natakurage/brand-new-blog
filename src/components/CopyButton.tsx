@@ -1,34 +1,21 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useRef } from "react";
 import { MdContentCopy } from "react-icons/md";
-import useTimeout from "@/app/hooks/useTimeout";
-
-type CopyMessageType = "URLをコピーしました!" | "全文をコピーしました!";
+import useClipboard from "@/app/hooks/useClipboard";
+import CopyNoticeToast from "./CopyNoticeToast";
 
 // 全文は fullTextHref から取得する。本文をページのデータに重ねて持たないため
 export default function CopyButton({ url, fullTextHref, className }: { url: string, fullTextHref?: string, className?: string }) {
   const popoverRef = useRef<HTMLUListElement | null>(null);
-  const [copied, setCopied] = useState(false);
-  const [copyMessage, setCopyMessage] = useState<CopyMessageType | null>();
-  const { set: setButtonDisappear } = useTimeout(() => {
-    setCopied(false);
-  }, 3000);
-
-  const notify = (message: CopyMessageType) => {
-    setCopied(true);
-    setCopyMessage(message);
-    setButtonDisappear();
-  };
+  const { copy, notice } = useClipboard();
 
   const copyUrl = () => {
     closePopover();
-    navigator.clipboard.writeText(url);
-    notify("URLをコピーしました!");
+    copy(url, "URLをコピーしました!");
   };
 
-  // Safari はクリックから時間がたった書き込みを拒むので、取得を待たずに Promise のまま ClipboardItem に渡す
-  const copyFullText = async (href: string) => {
+  const copyFullText = (href: string) => {
     closePopover();
     const text = fetch(href).then(async (response) => {
       if (!response.ok) {
@@ -36,8 +23,7 @@ export default function CopyButton({ url, fullTextHref, className }: { url: stri
       }
       return new Blob([await response.text()], { type: "text/plain" });
     });
-    await navigator.clipboard.write([new ClipboardItem({ "text/plain": text })]);
-    notify("全文をコピーしました!");
+    copy(text, "全文をコピーしました!");
   };
 
   const closePopover = () => {
@@ -48,13 +34,7 @@ export default function CopyButton({ url, fullTextHref, className }: { url: stri
 
   return (
     <>
-    {
-      copied && <div className="toast toast-bottom toast-end z-50 max-w-sm text-wrap">
-        <div className="alert alert-success">
-          <span className="font-bold">{copyMessage}</span>
-        </div>
-      </div>
-    }
+      <CopyNoticeToast notice={notice} />
       <button
         aria-label="Copy text"
         popoverTarget="copy-popover"

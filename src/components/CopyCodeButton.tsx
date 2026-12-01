@@ -1,34 +1,23 @@
 "use client";
 
-import { useState } from "react";
 import { MdContentCopy } from "react-icons/md";
+import useClipboard from "@/app/hooks/useClipboard";
+import CopyNoticeToast from "./CopyNoticeToast";
 
 export default function CopyCodeButton({
   code,
   className
 }: { code: string, className?: string }
 ) {
-  const [copied, setCopied] = useState(false);
-
-  const handleClick = () => {
-    navigator.clipboard.writeText(code);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 3000);
-  };
+  const { copy, notice } = useClipboard();
 
   return (
     <>
-    {
-      copied && <div className="toast toast-bottom toast-end z-50 max-w-sm text-wrap">
-        <div className="alert alert-success">
-          <span className="font-bold">コピーしました！</span>
-        </div>
-      </div>
-    }
+      <CopyNoticeToast notice={notice} />
       <button
         aria-label="Copy text"
         className={className}
-        onClick={handleClick}
+        onClick={() => copy(code, "コピーしました！")}
       >
         <MdContentCopy size={24} />
       </button>

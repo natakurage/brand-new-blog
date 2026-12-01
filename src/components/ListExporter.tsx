@@ -3,7 +3,8 @@
 import { useRef, useState } from "react";
 import { MdClose, MdContentCopy } from "react-icons/md";
 import { PiExport } from "react-icons/pi";
-import useTimeout from "@/app/hooks/useTimeout";
+import useClipboard from "@/app/hooks/useClipboard";
+import CopyNoticeToast from "./CopyNoticeToast";
 import { absoluteUrlOf, hasRawFormats, rawHref } from "@/lib/site/href";
 import { kindsLabel } from "@/lib/site/labels";
 import { itemKinds, type Addressable } from "@/lib/model/types";
@@ -45,10 +46,7 @@ export default function ListExporter(
   };
   const [format, setFormat] = useState<Format>("normal");
   const [separator, setSeparator] = useState<Separator>("newline");
-  const [copied, setCopied] = useState(false);
-  const { set: setButtonDisappear } = useTimeout(() => {
-    setCopied(false);
-  }, 3000);
+  const { copy, notice } = useClipboard();
 
   const canChooseFormat = items.some(hasRawFormats);
   const urlOf = (item: Addressable): string => (
@@ -59,20 +57,12 @@ export default function ListExporter(
 
   const handleCopy = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
-    navigator.clipboard.writeText(exportedContent());
-    setCopied(true);
-    setButtonDisappear();
+    copy(exportedContent(), "URLをコピーしました!");
   };
 
   return (
     <>
-      {
-        copied && <div className="toast toast-bottom toast-end z-50 max-w-sm text-wrap">
-          <div className="alert alert-success">
-            <span className="font-bold">URLをコピーしました!</span>
-          </div>
-        </div>
-      }
+      <CopyNoticeToast notice={notice} />
       <dialog ref={modalRef} className="modal">
         <div className="modal-box">
           <form method="dialog">
