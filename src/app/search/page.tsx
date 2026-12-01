@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import * as v from "valibot";
 import ItemList from "@/components/ItemList";
+import SearchForm from "@/components/SearchForm";
 import { repositories } from "@/lib/data/repositories";
 import { PageNumber, parseSearchParams } from "@/lib/site/params";
 import { searchHref, searchQueryParam } from "@/lib/site/href";
@@ -44,6 +45,7 @@ async function SearchResults(props: Pick<PageProps<"/search">, "searchParams">) 
     return (
       <div className="space-y-4">
         <h1 className="text-3xl font-bold">検索</h1>
+        <SearchForm />
         <p className="my-4">検索語を入力してください。</p>
       </div>
     );
@@ -53,6 +55,7 @@ async function SearchResults(props: Pick<PageProps<"/search">, "searchParams">) 
   return (
     <div className="space-y-4">
       <h1 className="text-3xl font-bold">&ldquo;{q}&rdquo;の検索結果</h1>
+      <SearchForm q={q} />
       {
         posts.length === 0
           ? <p className="my-4">記事が見つかりません。</p>
