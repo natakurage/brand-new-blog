@@ -7,6 +7,7 @@ import { hrefIn, hrefOf } from "@/lib/site/href";
 import { kindLabels } from "@/lib/site/labels";
 import type { Addressable } from "@/lib/model/types";
 import { CALENDAR } from "@/lib/config";
+import { describe } from "@/lib/model/excerpt";
 
 export default function ListItem(
   { item, context, showLength = true, showDate = true, showKind = false }:
@@ -20,7 +21,7 @@ export default function ListItem(
       <h2 className="text-xl font-bold">
         {item.title}
       </h2>
-      <p>{digest ? digest.excerpt : item.description}</p>
+      <p>{digest ? digest.excerpt : describe(item)}</p>
       <TagList tags={item.tags} />
       <div className="flex flex-row gap-4 mt-2 justify-end text-sm text-base-content/70">
       {

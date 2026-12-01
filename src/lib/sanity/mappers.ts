@@ -20,7 +20,7 @@ import type {
   Tag,
 } from "@/lib/model/types";
 import type { CcLicenseId, License } from "@/lib/model/license";
-import { digestOf } from "@/lib/model/summary";
+import { digestOf } from "@/lib/model/excerpt";
 import type {
   SanityBlogPostResolved,
   SanityGlobalSettingsResolved,

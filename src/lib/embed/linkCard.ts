@@ -2,7 +2,7 @@ import { load } from "cheerio";
 import { cacheLife } from "next/cache";
 import { repositories } from "@/lib/data/repositories";
 import { ORIGIN } from "@/lib/config";
-import { describe } from "@/lib/model/summary";
+import { describe } from "@/lib/model/excerpt";
 import { addressOf, hasOgImage, ogImageHref } from "@/lib/site/href";
 
 export interface LinkCardData {

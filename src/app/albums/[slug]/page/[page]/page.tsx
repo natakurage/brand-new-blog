@@ -11,7 +11,7 @@ import { ORIGIN } from "@/lib/config";
 import { absoluteUrlOf, hrefOf, ogImageHref, pageHref } from "@/lib/site/href";
 import { hasPage, pageOf } from "@/lib/site/pagination";
 import { pageMetadata } from "@/lib/site/metadata";
-import { digestOf } from "@/lib/model/summary";
+import { describe } from "@/lib/model/excerpt";
 
 export const ensureStatic = "navigation";
 export const instant = false;
@@ -29,7 +29,7 @@ export async function generateMetadata(props: PageProps<"/albums/[slug]/page/[pa
     notFound();
   }
   const title = `アルバム “${album.title}” - ${data.siteName}` + (params.page === 1 ? "" : `: Page ${params.page}`);
-  const description = album.description ? digestOf(album.description).excerpt : data.description;
+  const description = describe(album) || data.description;
   return {
     title,
     description,

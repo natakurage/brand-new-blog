@@ -1,5 +1,5 @@
 import type { BlogPost, Song } from "@/lib/model/types";
-import { toPlainText } from "@/lib/model/summary";
+import { toPlainText } from "@/lib/model/excerpt";
 import { creditTextOf, type CreditContext } from "./credit";
 import type { RawFormat } from "./href";
 

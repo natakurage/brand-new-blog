@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import { hrefOf, pageHref } from "@/lib/site/href";
 import { hasPage, pageOf } from "@/lib/site/pagination";
 import { pageMetadata } from "@/lib/site/metadata";
-import { digestOf } from "@/lib/model/summary";
+import { describe } from "@/lib/model/excerpt";
 
 export const ensureStatic = "navigation";
 export const instant = false;
@@ -24,7 +24,7 @@ export async function generateMetadata(props: PageProps<"/lists/[slug]/page/[pag
     notFound();
   }
   const title = `記事リスト “${list.title}” - ${data.siteName}` + (params.page === 1 ? "" : `: Page ${params.page}`);
-  const description = list.description ? digestOf(list.description).excerpt : data.description;
+  const description = describe(list) || data.description;
   return {
     title,
     description,

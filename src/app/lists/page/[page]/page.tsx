@@ -1,4 +1,4 @@
-import ListList from "@/components/ListList";
+import ItemList from "@/components/ItemList";
 import { parseParams, PageParams } from "@/lib/site/params";
 import { repositories } from "@/lib/data/repositories";
 import { indexHref, pageHref } from "@/lib/site/href";
@@ -32,7 +32,7 @@ export default async function ListsPage(props: PageProps<"/lists/page/[page]">) 
   return (
     <div className="space-y-4">
       <h1 className="text-3xl font-bold">リスト一覧</h1>
-      <ListList hrefFor={(n) => pageHref(indexHref("postList"), n)} lists={items} total={total} page={pageNum} limit={data.itemsPerPage} />
+      <ItemList hrefFor={(n) => pageHref(indexHref("postList"), n)} items={items} total={total} page={pageNum} limit={data.itemsPerPage} />
     </div>
   );
 }

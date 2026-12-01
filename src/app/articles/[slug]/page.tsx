@@ -23,7 +23,7 @@ import Image from "next/image";
 import { CALENDAR, ORIGIN } from "@/lib/config";
 import { pageMetadata, rawAlternates } from "@/lib/site/metadata";
 import { absoluteUrlOf, hrefOf, ogImageHref, rawHref } from "@/lib/site/href";
-import { describe } from "@/lib/model/summary";
+import { describe } from "@/lib/model/excerpt";
 
 export const ensureStatic = "navigation";
 export const instant = false;

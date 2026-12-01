@@ -2,7 +2,7 @@ import { Feed } from "feed";
 import { repositories } from "@/lib/data/repositories";
 import { ORIGIN } from "@/lib/config";
 import { absoluteUrlOf, rssPath } from "@/lib/site/href";
-import { describe, toPlainText } from "@/lib/model/summary";
+import { describe, toPlainText } from "@/lib/model/excerpt";
 
 export async function GET() {
   const data = await repositories.siteSettings.get();

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { describe as describeItem, digestOf } from "./summary";
+import { describe as describeItem, digestOf } from "./excerpt";
 import { article, postList } from "./fixtures";
 
 describe("digestOf", () => {
@@ -32,5 +32,10 @@ describe("describe", () => {
     expect(describeItem({ ...article("a"), description: "説明", excerpt: "抜粋" })).toBe("説明");
     expect(describeItem({ ...article("a"), description: "", excerpt: "抜粋" })).toBe("抜粋");
     expect(describeItem(postList("l", []))).toBe("");
+  });
+
+  test("リスト・アルバムの説明は、Markdown を除いた抜粋にする", () => {
+    expect(describeItem({ ...postList("l", []), description: "[リンク](https://example.com)" })).toBe("リンク");
+    expect(describeItem({ ...postList("l", []), description: "あ".repeat(101) })).toBe(`${"あ".repeat(100)}…`);
   });
 });
