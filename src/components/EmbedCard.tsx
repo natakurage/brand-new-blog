@@ -35,28 +35,26 @@ function PreviewCard({ url, meta }: { url: string; meta: LinkCardData }) {
         // eslint-disable-next-line @next/next/no-img-element
         meta.metadata.banner && <img
           src={meta.metadata.banner}
-          alt={meta.metadata.title}
+          alt=""
           className="h-full aspect-[1.91/1] object-cover"
         />
       }
       </figure>
       <div className="card-body flex-1">
-        <h2 className="card-title line-clamp-2">{meta.metadata.title}</h2>
+        <h2 className="card-title line-clamp-2">
+          <Link href={url} className="after:absolute after:inset-0">{meta.metadata.title}</Link>
+        </h2>
         <p className="line-clamp-1 min-h-5">{meta.metadata.description}</p>
         <div className="flex gap-1 justify-end">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={meta.favicons[0]}
-            alt={meta.metadata.title}
+            alt=""
             className="w-4 h-4 my-auto"
           />
           <span>{new URL(meta.metadata.website).host}</span>
         </div>
       </div>
-      <Link
-        href={url}
-        className="absolute w-full h-full top-0 left-0"
-      />
     </div>
   );
 }

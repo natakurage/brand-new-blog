@@ -17,7 +17,7 @@ export default function SideBar({ pages }: { pages?: LinkItem[] }) {
         }
         <li><SearchBar /></li>
         <li className="flex flex-row">
-          <Link href={rssPath}>
+          <Link href={rssPath} aria-label="RSS フィード">
             <MdRssFeed size={24} />
           </Link>
         </li>

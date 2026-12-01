@@ -25,6 +25,7 @@ export default function SearchBar({ onSubmit }: { onSubmit?: () => void }) {
         <input
           type="text"
           name={searchQueryParam}
+          aria-label="サイト内を検索"
           className="grow w-full overflow-x-auto"
           placeholder="Search"
         />

@@ -42,7 +42,7 @@ export function NavBar({
       {
         mounted &&
         <div className="dropdown dropdown-end">
-          <div tabIndex={0} role="button" className="btn">
+          <div tabIndex={0} role="button" className="btn" aria-label="テーマを切り替える">
             { theme === "light" && <MdLightMode size={24} /> }
             { theme === "dark" && <MdDarkMode size={24} /> }
             { theme === "system" && <MdComputer size={24} /> }
@@ -58,12 +58,12 @@ export function NavBar({
         <div className="drawer drawer-end">
           <input id="my-drawer" type="checkbox" checked={open} onChange={(e) => setOpen(e.target.checked)} className="drawer-toggle" />
           <div className="drawer-content">
-            <label htmlFor="my-drawer" className="btn btn-square btn-ghost">
+            <label htmlFor="my-drawer" className="btn btn-square btn-ghost" aria-label="メニューを開く">
               <GiHamburgerMenu size={24} />
             </label>
           </div>
           <div className="drawer-side">
-            <label htmlFor="my-drawer" aria-label="close sidebar" className="drawer-overlay"></label>
+            <label htmlFor="my-drawer" aria-label="メニューを閉じる" className="drawer-overlay"></label>
             <ul className="menu p-4 overflow-y-auto w-80 bg-base-100 text-base-content bg-opacity-100 h-full">
               {
                 navbarPages.map(({ name, href }) => (
@@ -79,7 +79,7 @@ export function NavBar({
               }
               <li><SearchBar onSubmit={() => setOpen(false)} /></li>
               <li className="flex flex-row">
-                <Link href={rssPath}>
+                <Link href={rssPath} aria-label="RSS フィード">
                   <MdRssFeed size={24} />
                 </Link>
               </li>

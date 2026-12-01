@@ -104,7 +104,7 @@ function DownloadLinkTable({ urls }: { urls: string[] }) {
               {format.name}
             </td>
             <td className="p-0">
-              <Link href={format.url} className="btn btn-accent w-full">
+              <Link href={format.url} aria-label={`${format.name} をダウンロード`} className="btn btn-accent w-full">
                 <MdDownload size={32} />
               </Link>
             </td>

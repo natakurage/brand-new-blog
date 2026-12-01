@@ -11,7 +11,7 @@ export default function AvatarIcon({ donate, donateURL, avatar, size }: {
   const avatarImage = avatar ? (
     <Image
       src={avatar}
-      alt="avatar icon"
+      alt=""
       fill
       sizes={`${size}px`}
     />
@@ -24,6 +24,7 @@ export default function AvatarIcon({ donate, donateURL, avatar, size }: {
             donateURL ? (
               <Link
                 href={donateURL}
+                aria-label={donate || "支援する"}
                 className="absolute inset-0"
               >
                 {avatarImage}

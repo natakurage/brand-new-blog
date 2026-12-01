@@ -18,6 +18,7 @@ export default function Paginator({ hrefFor, page, maxPages, numPages = 5 } : Pa
         page !== 1 && <Link
           className="join-item btn"
           href={hrefFor(1)}
+          aria-label="最初のページ"
         >
           <MdFirstPage size={24} />
         </Link>
@@ -41,6 +42,7 @@ export default function Paginator({ hrefFor, page, maxPages, numPages = 5 } : Pa
         page !== maxPages && <Link
         className="join-item btn"
         href={hrefFor(maxPages)}
+        aria-label="最後のページ"
       >
         <MdLastPage size={24} />
       </Link>

@@ -70,7 +70,7 @@ export default async function ShareButtons(
         <li key={button.name} className="flex-1">
           <Link
             href={button.url.toString()}
-            aria-label={`Share to ${button.name}`}
+            aria-label={`${button.name}で共有`}
             className={`btn ${button.className} w-full`}
           >
             {button.icon}

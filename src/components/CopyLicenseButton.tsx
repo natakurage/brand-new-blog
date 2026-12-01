@@ -35,7 +35,7 @@ export default function CopyLicenseButton({
     <>
       <CopyNoticeToast notice={notice} />
       <button
-        aria-label="Copy text"
+        aria-label="ライセンス情報をコピー"
         className={className}
         onClick={() => copy(textToCopy, "ライセンス情報をコピーしました！")}
       >

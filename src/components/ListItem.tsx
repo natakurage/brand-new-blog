@@ -19,7 +19,10 @@ export default function ListItem(
     <article className="relative p-4 shadow-lg hover:bg-base-content/20 hover:shadow-xl rounded-lg wrap-break-word">
       {showKind && <span className="badge badge-sm badge-outline mb-1">{kindLabels[item.kind]}</span>}
       <h2 className="text-xl font-bold">
-        {item.title}
+        {/* 見出しの文字をリンクにし、押せる範囲を疑似要素でカード全体に広げる。タイトルを読み上げるのは1回だけになる */}
+        <Link href={context ? hrefIn(item, context) : hrefOf(item)} className="after:absolute after:inset-0 after:z-1">
+          {item.title}
+        </Link>
       </h2>
       <p>{digest ? digest.excerpt : describe(item)}</p>
       <TagList tags={item.tags} />
@@ -43,7 +46,6 @@ export default function ListItem(
         </div>
       }
       </div>
-      <Link href={context ? hrefIn(item, context) : hrefOf(item)} className="absolute w-full h-full top-0 left-0 z-1" />
     </article>
   );
 }

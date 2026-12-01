@@ -36,7 +36,7 @@ export default function CopyButton({ url, fullTextHref, className }: { url: stri
     <>
       <CopyNoticeToast notice={notice} />
       <button
-        aria-label="Copy text"
+        aria-label="コピー"
         popoverTarget="copy-popover"
         className={className}
         style={{ anchorName: "--anchor-1"}}

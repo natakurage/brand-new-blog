@@ -15,7 +15,7 @@ export default function CopyCodeButton({
     <>
       <CopyNoticeToast notice={notice} />
       <button
-        aria-label="Copy text"
+        aria-label="コードをコピー"
         className={className}
         onClick={() => copy(code, "コピーしました！")}
       >
