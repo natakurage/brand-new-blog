@@ -1,9 +1,9 @@
-import { load } from "cheerio";
 import { cacheLife } from "next/cache";
 import { repositories } from "@/lib/data/repositories";
 import { ORIGIN } from "@/lib/config";
 import { describe } from "@/lib/model/excerpt";
 import { addressOf, hasOgImage, ogImageHref } from "@/lib/site/href";
+import { pageMetadataOf } from "./pageMetadata";
 
 export interface LinkCardData {
   metadata: {
@@ -68,29 +68,11 @@ async function externalPreview(url: string): Promise<LinkPreview> {
     return { status: "notFound" };
   }
   cacheLife("weeks");
-  if (!response.headers.get("content-type")?.includes("text/html")) {
+  const contentType = response.headers.get("content-type") ?? "";
+  if (!contentType.includes("text/html")) {
     return { status: "noPreview" };
   }
-  const $ = load(await response.text());
-  const favicons = Array.from($("link[rel='icon'],link[rel='shortcut icon'],link[rel='apple-touch-icon']"))
-    .map((favicon) => resolveUrl(favicon.attribs.href, url))
-    .filter((href) => href !== undefined);
-  if (favicons.length === 0) {
-    favicons.push(new URL("favicon.ico", new URL(url).origin).href);
-  }
-  return {
-    status: "found",
-    metadata: {
-      metadata: {
-        website: url,
-        title: $("title").text(),
-        description: $("meta[name='description']").attr("content"),
-        banner: resolveUrl($("meta[property='og:image']").attr("content"), url),
-        themeColor: safeColor($("meta[name='theme-color']").attr("content")),
-      },
-      favicons,
-    },
-  };
+  return { status: "found", metadata: pageMetadataOf(Buffer.from(await response.arrayBuffer()), contentType, url) };
 }
 
 const fetchPage = async (url: string): Promise<Response | null> => {
@@ -98,24 +80,5 @@ const fetchPage = async (url: string): Promise<Response | null> => {
     return await fetch(url, { signal: AbortSignal.timeout(5000) });
   } catch {
     return null;
-  }
-};
-
-// 外部のサイトが書いた値を style に入れるので、色の形をしたものだけを通す（";" などで別の CSS を足されないように）
-const colorPattern = /^(#[0-9a-f]{3,8}|(rgb|rgba|hsl|hsla)\([0-9.,%\s/]+\))$/i;
-
-const safeColor = (value: string | undefined): string | undefined => {
-  const color = value?.trim();
-  return color && colorPattern.test(color) ? color : undefined;
-};
-
-const resolveUrl = (href: string | undefined, base: string): string | undefined => {
-  if (!href) {
-    return undefined;
-  }
-  try {
-    return new URL(href, base).href;
-  } catch {
-    return undefined;
   }
 };
