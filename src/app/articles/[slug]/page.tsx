@@ -137,7 +137,7 @@ export default async function ArticlePage(props: PageProps<"/articles/[slug]">) 
             <TagList tags={post.tags} />
             <div className="text-sm flex flex-wrap">
               <HeaderAuthor author={data.author} avatar={data.avatar} donate={data.donate} donateURL={data.donateUrl} className="me-auto" />
-              <HeaderTime item={post} createdAt={post.createdAt} updatedAt={post.updatedAt} length={post.length} readingMinutes={post.readingMinutes} className="ms-auto" />
+              <HeaderTime item={post} updatedAt={post.updatedAt} className="ms-auto" />
             </div>
           </header>
           <ArticleBody content={post.content} className="my-12 sm:my-24" />

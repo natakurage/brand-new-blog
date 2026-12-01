@@ -3,15 +3,12 @@ import { MdUpdate } from "react-icons/md";
 import { FaRegHourglass, FaRulerHorizontal, FaScrewdriverWrench } from "react-icons/fa6";
 import { cacheLife, cacheTag } from "next/cache";
 import { CALENDAR } from "@/lib/config";
-import type { Addressable } from "@/lib/model/types";
+import type { Addressable, Digest, WorkBase } from "@/lib/model/types";
 import { documentTag } from "@/lib/data/cacheTags";
 
 interface HeaderTimeProps {
-  item: Addressable;
-  createdAt?: Date;
+  item: Addressable & WorkBase & Digest;
   updatedAt?: Date;
-  length: number;
-  readingMinutes: number;
   className?: string;
 }
 
@@ -31,30 +28,24 @@ async function BuiltAt({ item }: { item: Addressable }) {
   );
 }
 
-export default function HeaderTime({ item, createdAt, updatedAt, length, readingMinutes, className }: HeaderTimeProps) {
+export default function HeaderTime({ item, updatedAt, className }: HeaderTimeProps) {
   return (
       <div className={`text-base-content/70 space-y-2 ${className}`}>
       <div className="flex flex-row flex-wrap gap-2 justify-end">
-      {
-        createdAt && <span className="flex flex-row gap-1 tooltip" data-tip="Length">
+        <span className="flex flex-row gap-1 tooltip" data-tip="Length">
           <FaRulerHorizontal className="my-auto" />
-          {length}文字
+          {item.length}文字
         </span>
-      }
-      {
-        createdAt && <span className="flex flex-row gap-1 tooltip" data-tip="Reading Time">
+        <span className="flex flex-row gap-1 tooltip" data-tip="Reading Time">
           <FaRegHourglass className="my-auto" />
-          {readingMinutes}分で読めます
+          {item.readingMinutes}分で読めます
         </span>
-      }
       </div>
       <div className="flex flex-row flex-wrap gap-2 justify-end">
-      {
-        createdAt && <span className="flex flex-row gap-1 tooltip" data-tip="Published">
+        <span className="flex flex-row gap-1 tooltip" data-tip="Published">
           <MdAccessTime className="my-auto" />
-          <time dateTime={createdAt.toISOString()}>{CALENDAR.date(createdAt)}</time>
+          <time dateTime={item.createdAt.toISOString()}>{CALENDAR.date(item.createdAt)}</time>
         </span>
-      }
       {
         updatedAt && <span className="flex flex-row gap-1 tooltip" data-tip="Updated">
           <MdUpdate className="my-auto" />

@@ -178,7 +178,7 @@ export default async function SongPage(props: PageProps<"/songs/[slug]">) {
             <div>by {song.artist.join(", ")}</div>
             <TagList tags={song.tags} />
             <div className="text-sm flex flex-wrap">
-              <HeaderTime item={song} createdAt={song.createdAt} length={song.length} readingMinutes={song.readingMinutes} className="ms-auto" />
+              <HeaderTime item={song} className="ms-auto" />
             </div>
           </header>
           { youtube_url && <YouTubePlayer vid={getYouTubeId(youtube_url) || ""} /> }
