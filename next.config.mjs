@@ -45,6 +45,13 @@ const pageRewrites = [
     }
 ];
 
+// CSP は付けない。CMS の入力は信頼でき、本文や外部の埋め込みから script が入る経路もないので、防げるものに比べて許可の管理の手間が大きい
+const securityHeaders = [
+    { key: "X-Content-Type-Options", value: "nosniff" },
+    { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+    { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), browsing-topics=()" },
+];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
     cacheComponents: true,
@@ -59,6 +66,9 @@ const nextConfig = {
                 hostname: "pbs.twimg.com"
             }
         ]
+    },
+    async headers() {
+        return [{ source: "/:path*", headers: securityHeaders }];
     },
     async redirects() {
         return pageRewrites.map(({ source, destination }) => ({
