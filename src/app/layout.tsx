@@ -8,7 +8,7 @@ import { isPreview } from "@/lib/data/preview";
 import PreviewWarning from "@/components/PreviewWarning";
 import SideBar from "@/components/SideBar";
 import { ORIGIN } from "@/lib/config";
-import { siteOpenGraph } from "@/lib/site/metadata";
+import { siteAlternateTypes, siteOpenGraph } from "@/lib/site/metadata";
 import { PreviewTools } from "@/lib/data/source";
 
 export async function generateMetadata() {
@@ -20,6 +20,7 @@ export async function generateMetadata() {
       icon: data.favicon,
       apple: data.appleTouchIcon
     },
+    alternates: { types: siteAlternateTypes },
     openGraph: siteOpenGraph(data)
   };
 }

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import SiteLink from "@/components/SiteLink";
 import SearchBar from "@/components/SearchBar";
 import { MdRssFeed } from "react-icons/md";
@@ -18,9 +17,9 @@ export default function SideBar({ pages }: { pages?: LinkItem[] }) {
         }
         <li><SearchBar /></li>
         <li className="flex flex-row">
-          <Link href={rssPath}>
+          <a href={rssPath}>
             <MdRssFeed size={24} />
-          </Link>
+          </a>
         </li>
       </ul>
     </aside>

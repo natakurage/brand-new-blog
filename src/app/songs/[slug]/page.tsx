@@ -55,7 +55,7 @@ export async function generateMetadata(props: PageProps<"/songs/[slug]">) {
     ...metadata,
     title: (await isPreview() ? "(プレビュー)" : "") + title,
     description: description,
-    alternates: { ...metadata.alternates, types: rawAlternates(song) },
+    alternates: { ...metadata.alternates, types: { ...metadata.alternates.types, ...rawAlternates(song) } },
   };
 }
 

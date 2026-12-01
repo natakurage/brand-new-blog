@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { GlobalSettings } from "@/lib/model/types";
-import { rawFormats, rawHref, type RawAddressable, type RawFormat } from "./href";
+import { rawFormats, rawHref, rssPath, type RawAddressable, type RawFormat } from "./href";
 
 type OpenGraph = NonNullable<Metadata["openGraph"]>;
 
@@ -15,9 +15,12 @@ export const siteOpenGraph = (settings: GlobalSettings) => ({
 // ページの openGraph は layout のものを丸ごと置き換えるので、サイト共通の値から組み立てる。
 // og:url は OGP での正規の URL なので canonical と同じにする。path は metadataBase からの相対
 export const pageMetadata = (settings: GlobalSettings, path: string, openGraph?: OpenGraph) => ({
-  alternates: { canonical: path },
+  alternates: { canonical: path, types: siteAlternateTypes },
   openGraph: { ...siteOpenGraph(settings), url: path, ...openGraph },
 }) satisfies Metadata;
+
+// フィードの自動検出。ページの alternates は layout のものを丸ごと置き換えるので、どのページにも付ける
+export const siteAlternateTypes = { "application/rss+xml": rssPath };
 
 const mediaTypes: Record<RawFormat, string> = { md: "text/markdown", txt: "text/plain" };
 

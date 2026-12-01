@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import SiteLink from "./SiteLink";
 import { GiHamburgerMenu } from "react-icons/gi";
 import SearchBar from "./SearchBar";
@@ -79,9 +78,9 @@ export function NavBar({
               }
               <li><SearchBar onSubmit={() => setOpen(false)} /></li>
               <li className="flex flex-row">
-                <Link href={rssPath}>
+                <a href={rssPath}>
                   <MdRssFeed size={24} />
-                </Link>
+                </a>
               </li>
             </ul>
           </div>

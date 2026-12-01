@@ -102,6 +102,8 @@ export const searchQueryParam = "q";
 
 export const rssPath = "/rss";
 
+export const sitemapPath = "/sitemap.xml";
+
 // サイト全体の OG 画像（app/opengraph-image.tsx）
 export const siteOgImagePath = "/opengraph-image";
 

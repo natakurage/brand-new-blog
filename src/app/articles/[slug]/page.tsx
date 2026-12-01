@@ -56,7 +56,7 @@ export async function generateMetadata(props: PageProps<"/articles/[slug]">) {
     description: description,
     alternates: {
       ...metadata.alternates,
-      types: rawAlternates(post),
+      types: { ...metadata.alternates.types, ...rawAlternates(post) },
     },
   };
 }
