@@ -170,22 +170,42 @@ export default function VerticalViewer({ title, toolbar, end, children }: {
       const hidden = body.clientWidth - (next - offsetOf(body));
       body.style.clipPath = hidden > 0 ? `inset(0 0 0 ${hidden}px)` : "";
     };
-    const goToPage = (target: number) => {
+    // スクロールの smooth はブラウザの設定で切られることがあるので、行き先へ移してから、中身を前のページの位置から滑らせる。
+    // 隠す範囲は画面に対して固定なので、滑らせている間は外し、止まってから新しいページに合わせる
+    let slides: Animation[] = [];
+    const goToPage = (target: number, slide = false) => {
+      const previous = index;
       index = Math.min(starts.length - 1, Math.max(0, target));
+      const distance = starts[index] - offsetOf(body);
+      slides.forEach((animation) => animation.cancel());
+      slides = [];
       body.scrollTo({ left: -starts[index], behavior: "instant" });
-      hideNextPage();
       setPage({ index, count: starts.length });
+      if (!slide || index === previous || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        hideNextPage();
+        return;
+      }
+      body.style.clipPath = "";
+      const current = [...body.children].map((child) => child.animate(
+        [{ transform: `translateX(${-distance}px)` }, { transform: "none" }],
+        { duration: 300, easing: "ease-out" },
+      ));
+      slides = current;
+      Promise.all(current.map((animation) => animation.finished)).then(() => {
+        slides = [];
+        hideNextPage();
+      }, () => {});
     };
     const move = (direction: number) => {
       if (mode === "page") {
-        goToPage(index + direction);
+        goToPage(index + direction, true);
       } else {
         body.scrollBy({ left: -direction * body.clientWidth * 0.9, behavior: "smooth" });
       }
     };
     const jump = (toEnd: boolean) => {
       if (mode === "page") {
-        goToPage(toEnd ? starts.length - 1 : 0);
+        goToPage(toEnd ? starts.length - 1 : 0, true);
       } else {
         body.scrollTo({ left: toEnd ? body.clientWidth - body.scrollWidth : 0, behavior: "smooth" });
       }
@@ -265,6 +285,9 @@ export default function VerticalViewer({ title, toolbar, end, children }: {
     // Tab でページの外のリンクに移ったときなどは、ページの境目からずれる
     const onScroll = () => {
       if (mode === "page") {
+        if (slides.length > 0) {
+          return;
+        }
         index = pageIndexAt(starts, offsetOf(body));
         hideNextPage();
         setPage({ index, count: starts.length });
@@ -294,6 +317,7 @@ export default function VerticalViewer({ title, toolbar, end, children }: {
     body.addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("keydown", onKeyDown);
     return () => {
+      slides.forEach((animation) => animation.cancel());
       body.style.clipPath = "";
       resizeObserver.disconnect();
       body.removeEventListener("click", onClick);
