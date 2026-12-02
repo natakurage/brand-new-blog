@@ -54,6 +54,8 @@ const securityHeaders = [
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+    // 開発サーバーは localhost 以外のホスト名からの開発用ファイルの読み込みを止める。スマホなどから開くときのホスト名を、カンマ区切りで書く
+    allowedDevOrigins: (process.env.DEV_ALLOWED_ORIGINS ?? "").split(",").map((host) => host.trim()).filter(Boolean),
     cacheComponents: true,
     partialPrefetching: true,
     images: {
