@@ -74,10 +74,15 @@ export default function ArticleBody({ id, content, className, verticalReadable =
             };
             return <p {...props}>{children}</p>;
           },
+          // 横にはみ出すことがあるので、キーボードでもスクロールできるようにする
+          span: ({ node, ...props }) => {
+            const classNames = node?.properties.className;
+            return Array.isArray(classNames) && classNames.includes("katex-display") ? <span {...props} tabIndex={0} /> : <span {...props} />;
+          },
           pre: ({ children }) => {
             if (children == null) return null;
             if (!isElementOfType(children, "code")) {
-              return <pre>{children}</pre>;
+              return <pre tabIndex={0}>{children}</pre>;
             }
             const className = children.props.className;
             const codeContent = String(children.props.children).replace(/\n+$/, "");
@@ -91,7 +96,7 @@ export default function ArticleBody({ id, content, className, verticalReadable =
                     className="btn btn-ghost btn-sm opacity-50"
                   />
                 </div>
-                <SyntaxHighlighter language={language} style={dracula}>
+                <SyntaxHighlighter language={language} style={dracula} tabIndex={0}>
                   {codeContent}
                 </SyntaxHighlighter>
               </div>
