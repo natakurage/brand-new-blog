@@ -3,7 +3,7 @@ import { documentsIn, tagsFor, tagsToInvalidate } from "./cacheTags";
 import { article, postList } from "@/lib/model/fixtures";
 import type { Tag } from "@/lib/model/types";
 
-const tag: Tag = { kind: "tag", slug: "t", name: "タグ" };
+const tag: Tag = { kind: "tag", slug: "t", name: "タグ", readableVertically: false };
 
 describe("documentsIn", () => {
   test("リストは自身・タグ・項目とその項目のタグを含む", () => {

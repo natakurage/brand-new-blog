@@ -40,6 +40,10 @@
   --color-primary-text: var(--primary-text);
 }
 
+@theme {
+  --font-mincho: "YuMincho", "Yu Mincho", "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Noto Serif CJK JP", "Noto Serif JP", "Source Han Serif JP", serif;
+}
+
 :root {
   color-scheme: light;
 }

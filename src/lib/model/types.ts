@@ -20,6 +20,8 @@ export interface Tag {
   slug: string;
   name: string;
   contentWarning?: string;
+  // このタグの付いた内容は、縦書きでも読めるようにする
+  readableVertically: boolean;
 }
 
 export interface GlobalSettings {
@@ -152,6 +154,8 @@ export const isWorkKind = (kind: Kind): kind is WorkKind => kindTraits[kind].wor
 export const contentKinds = kinds.filter(isContentKind);
 
 export const itemKinds = kinds.filter(isItemKind);
+
+export const isReadableVertically = (content: ContentBase): boolean => content.tags.some((tag) => tag.readableVertically);
 
 export const hasDigest = <T extends ContentBase>(value: T): value is Extract<T, Digest> => "excerpt" in value;
 

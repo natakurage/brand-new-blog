@@ -1,7 +1,8 @@
 import Link from "@/components/Link";
 import { parseParams, SlugParams } from "@/lib/site/params";
 import { notFound } from "next/navigation";
-import { BlogPost } from "@/lib/model/types";
+import { BlogPost, isReadableVertically } from "@/lib/model/types";
+import VerticalViewer from "@/components/VerticalViewer";
 import { getShareInfo } from "@/lib/site/share";
 import { repositories } from "@/lib/data/repositories";
 import { isPreview } from "@/lib/data/preview";
@@ -107,6 +108,8 @@ export default async function ArticlePage(props: PageProps<"/articles/[slug]">) 
 
   const contentWarnings = post.tags.map((tag) => tag.contentWarning).filter((cw): cw is string => !!cw);
 
+  const verticalReadable = isReadableVertically(post);
+
   return (
     <>
       <JsonLD post={post} />
@@ -140,7 +143,15 @@ export default async function ArticlePage(props: PageProps<"/articles/[slug]">) 
               <HeaderTime item={post} updatedAt={post.updatedAt} className="ms-auto" />
             </div>
           </header>
-          <ArticleBody content={post.content} className="my-12 sm:my-24" />
+          {
+            verticalReadable
+              ? (
+                <VerticalViewer title={post.title}>
+                  <ArticleBody content={post.content} verticalReadable className="my-12 sm:my-24" />
+                </VerticalViewer>
+              )
+              : <ArticleBody content={post.content} className="my-12 sm:my-24" />
+          }
           <footer className="space-y-5">
             <Suspense>
               <ListNavigator navigations={navigations} />

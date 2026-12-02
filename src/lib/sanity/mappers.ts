@@ -48,7 +48,8 @@ export const toTag = (tag: SanityTag): Tag => ({
   kind: "tag",
   slug: slugOf(tag),
   name: tag.name ?? "Unnamed Tag",
-  contentWarning: tag.contentWarning
+  contentWarning: tag.contentWarning,
+  readableVertically: tag.verticalReading ?? false,
 });
 
 export const toTags = (tags?: (SanityTag | null)[]): Tag[] => {

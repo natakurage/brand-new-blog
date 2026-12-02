@@ -15,6 +15,7 @@ import { repositories } from "@/lib/data/repositories";
 import "katex/dist/katex.min.css";
 import CopyCodeButton from "./CopyCodeButton";
 import { contentImageSizes } from "@/lib/site/imageSizes";
+import { rehypeTateChuYoko } from "@/lib/site/tateChuYoko";
 
 const TOC_STRING = "_toc";
 
@@ -22,13 +23,17 @@ function isElementOfType<T extends ElementType>(node: React.ReactNode, tagName: 
   return isValidElement(node) && node.type === tagName;
 }
 
-export default function ArticleBody({ content, className }: { content: string, className?: string }) {
+// verticalReadable なら、縦書きのための印（縦中横）を付ける
+export default function ArticleBody({ content, className, verticalReadable = false }: {
+  content: string;
+  className?: string;
+  verticalReadable?: boolean;
+}) {
   const tocResult: TocItem[] = [];
-  return (
-    <div className={`prose max-w-none wrap-break-word ${className}`}>
+  const body = (
       <Markdown
         remarkPlugins={[remarkGfm, remarkMath, [remarkFlexibleToc, { tocRef: tocResult }]]}
-        rehypePlugins={[rehypeSlug, rehypeKatex]}
+        rehypePlugins={verticalReadable ? [rehypeSlug, rehypeTateChuYoko, rehypeKatex] : [rehypeSlug, rehypeKatex]}
         components={{
           img: ({ src, alt, title }) => {
             if (typeof src !== "string") {
@@ -139,8 +144,8 @@ export default function ArticleBody({ content, className }: { content: string, c
       >
         {content}
       </Markdown>
-    </div>
   );
+  return <div className={`prose max-w-none wrap-break-word ${className}`}>{body}</div>;
 }
 async function BodyImage({ src, alt }: { src: string; alt: string }) {
   const asset = await repositories.images.assetOf(src);
