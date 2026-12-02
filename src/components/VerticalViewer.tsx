@@ -97,6 +97,20 @@ const reflectInUrl = (open: boolean) => {
   notify();
 };
 
+// 閉じているときは本文としてページの中にあるので、<dialog> の showModal は使えない。外側を inert にして同じ効果を得る
+const inertOutside = (element: HTMLElement): (() => void) => {
+  const made: HTMLElement[] = [];
+  for (let node = element; node.parentElement && node !== document.body; node = node.parentElement) {
+    for (const sibling of node.parentElement.children) {
+      if (sibling !== node && sibling instanceof HTMLElement && !sibling.inert) {
+        sibling.inert = true;
+        made.push(sibling);
+      }
+    }
+  }
+  return () => made.forEach((sibling) => { sibling.inert = false; });
+};
+
 // toolbar と end は開いている間だけ描く
 export default function VerticalViewer({ title, toolbar, end, children }: {
   title: string;
@@ -114,15 +128,18 @@ export default function VerticalViewer({ title, toolbar, end, children }: {
 
   useEffect(() => {
     const body = bodyRef.current;
-    if (!open || !body) {
+    const dialog = body?.parentElement;
+    if (!open || !body || !dialog) {
       return;
     }
     const root = document.documentElement;
     const openButton = openButtonRef.current;
     const previousOverflow = root.style.overflow;
     root.style.overflow = "hidden";
+    const restoreOutside = inertOutside(dialog);
     body.scrollLeft = 0;
-    body.focus({ preventScroll: true });
+    // 前のフォーカスがないとき（URL から開いた・隣の話へ移った・開いたボタンが inert で外れた）は、マウスで開いてもキーボードの操作とみなされて枠が出る
+    body.focus({ preventScroll: true, focusVisible: false });
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -133,6 +150,7 @@ export default function VerticalViewer({ title, toolbar, end, children }: {
     document.addEventListener("keydown", onKeyDown);
     return () => {
       root.style.overflow = previousOverflow;
+      restoreOutside();
       document.removeEventListener("keydown", onKeyDown);
       openButton?.focus({ preventScroll: true });
     };
