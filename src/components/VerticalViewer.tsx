@@ -1,28 +1,75 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { MdClose } from "react-icons/md";
+import { MdAutoStories, MdClose, MdViewColumn } from "react-icons/md";
+import { Box, pageIndexAt, pageStarts } from "@/lib/site/pageBreaks";
+
+type Mode = "scroll" | "page";
+
+const MODE_LABELS: Record<Mode, string> = { scroll: "スクロール", page: "ページめくり" };
+const MODE_ICONS: Record<Mode, React.ReactNode> = { scroll: <MdViewColumn size={18} />, page: <MdAutoStories size={18} /> };
+const MODE_KEY = "vertical-viewer-mode";
+
+// 保存を禁じたブラウザでは、localStorage に触れるだけで例外になる
+const loadMode = (): Mode => {
+  try {
+    return localStorage.getItem(MODE_KEY) === "page" ? "page" : "scroll";
+  } catch {
+    return "scroll";
+  }
+};
+
+const saveMode = (mode: Mode) => {
+  try {
+    localStorage.setItem(MODE_KEY, mode);
+  } catch {
+    // 保存できなくても、開いている間は選んだ読み方で読める
+  }
+};
 
 // vertical-rl では右端が始まりで、読み進めるほど scrollLeft が負に大きくなる
+const offsetOf = (element: HTMLElement): number => -element.scrollLeft;
+
 const progressOf = (element: HTMLElement): number => {
   const range = element.scrollWidth - element.clientWidth;
-  return range > 0 ? Math.min(100, Math.max(0, Math.round((-element.scrollLeft / range) * 100))) : 100;
+  return range > 0 ? Math.min(100, Math.max(0, Math.round((offsetOf(element) / range) * 100))) : 100;
+};
+
+const boxesOf = (scroller: HTMLElement): Box[] => {
+  const origin = scroller.getBoundingClientRect().right + offsetOf(scroller);
+  const rects: DOMRect[] = [];
+  const range = document.createRange();
+  const walker = document.createTreeWalker(scroller, NodeFilter.SHOW_TEXT);
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    range.selectNodeContents(node);
+    rects.push(...range.getClientRects());
+  }
+  for (const element of scroller.querySelectorAll("img, svg, video, audio, iframe, canvas")) {
+    rects.push(element.getBoundingClientRect());
+  }
+  return rects.filter((rect) => rect.width > 0).map((rect) => ({ start: origin - rect.right, end: origin - rect.left }));
 };
 
 // Tailwind v4 の inset-x・px は inline の向き（縦書きでは上下）に効くので、位置と内側の余白は物理的な向きで書く。
 // typography の余白は上下（物理的な向き）に付いているので、my-*（margin-block）で行を並べる向きの余白に置き換える
-const verticalBodyClass = [
-  "fixed left-0 right-0 top-12 bottom-0 [writing-mode:vertical-rl] overflow-x-auto overflow-y-hidden overscroll-contain",
-  "[padding:2rem_max(1.5rem,4vw)] font-mincho",
+const bodyClass = [
+  "fixed top-12 bottom-0 [writing-mode:vertical-rl] font-mincho",
   "[&>.prose]:m-0 [&>.prose]:max-h-[40em] [&>.prose]:text-lg [&>.prose]:leading-[1.9]",
   "[&_:is(p,ul,ol,blockquote,figure,pre,table)]:my-5 [&_:is(h2,h3,h4)]:[margin-block:2em_1em] [&_hr]:my-12",
   "[&_img]:max-h-full [&_img]:w-auto [&_.tcy]:[text-combine-upright:all]",
 ].join(" ");
 
-// 本文はサーバーで描いたものを受け取る。開いている間だけ、同じ本文を全画面の縦書きにする
+// スクロール式は端まで本文を流し、ページめくり式はページの外の行が見えないよう、左右の余白をスクロールの外に置く
+const modeClass: Record<Mode, string> = {
+  scroll: "left-0 right-0 [padding:2rem_max(1.5rem,4vw)] overflow-x-auto overflow-y-hidden overscroll-contain",
+  page: "[left:max(1.5rem,4vw)] [right:max(1.5rem,4vw)] [padding:2rem_0] overflow-hidden touch-pinch-zoom",
+};
+
 export default function VerticalViewer({ title, children }: { title: string; children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
+  const [mode, setMode] = useState<Mode>("scroll");
   const [progress, setProgress] = useState(0);
+  const [page, setPage] = useState({ index: 0, count: 1 });
   const bodyRef = useRef<HTMLDivElement>(null);
   const openButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -37,50 +84,182 @@ export default function VerticalViewer({ title, children }: { title: string; chi
     root.style.overflow = "hidden";
     body.scrollLeft = 0;
     body.focus({ preventScroll: true });
-    setProgress(progressOf(body));
 
-    // 後ろのページは動かないので、ホイールの縦の動きはすべて読み進める向きに変える
-    const onWheel = (event: WheelEvent) => {
-      if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) {
-        return;
-      }
-      event.preventDefault();
-      body.scrollLeft -= event.deltaY;
-    };
     const onKeyDown = (event: KeyboardEvent) => {
-      const page = body.clientWidth * 0.9;
-      const moves: Record<string, number> = {
-        ArrowLeft: page, ArrowDown: page, PageDown: page, " ": event.shiftKey ? -page : page,
-        ArrowRight: -page, ArrowUp: -page, PageUp: -page,
-      };
       if (event.key === "Escape") {
+        event.preventDefault();
         setOpen(false);
-      } else if (event.key === "Home" || event.key === "End") {
-        body.scrollTo({ left: event.key === "Home" ? 0 : body.clientWidth - body.scrollWidth, behavior: "smooth" });
-      } else if (event.key in moves) {
-        body.scrollBy({ left: -moves[event.key], behavior: "smooth" });
-      } else {
-        return;
       }
-      event.preventDefault();
     };
-    const onScroll = () => setProgress(progressOf(body));
-
-    body.addEventListener("wheel", onWheel, { passive: false });
-    body.addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("keydown", onKeyDown);
     return () => {
       root.style.overflow = previousOverflow;
-      body.removeEventListener("wheel", onWheel);
-      body.removeEventListener("scroll", onScroll);
       document.removeEventListener("keydown", onKeyDown);
       openButton?.focus({ preventScroll: true });
     };
   }, [open]);
 
+  useEffect(() => {
+    const body = bodyRef.current;
+    if (!open || !body) {
+      return;
+    }
+
+    let starts = [0];
+    let index = 0;
+    // 次のページの最初の行は、今のページの左端にも一部が入ってしまうので隠す
+    const hideNextPage = () => {
+      const next = starts[index + 1] ?? Infinity;
+      const hidden = body.clientWidth - (next - offsetOf(body));
+      body.style.clipPath = hidden > 0 ? `inset(0 0 0 ${hidden}px)` : "";
+    };
+    const goToPage = (target: number) => {
+      index = Math.min(starts.length - 1, Math.max(0, target));
+      body.scrollTo({ left: -starts[index], behavior: "instant" });
+      hideNextPage();
+      setPage({ index, count: starts.length });
+    };
+    const move = (direction: number) => {
+      if (mode === "page") {
+        goToPage(index + direction);
+      } else {
+        body.scrollBy({ left: -direction * body.clientWidth * 0.9, behavior: "smooth" });
+      }
+    };
+    const jump = (toEnd: boolean) => {
+      if (mode === "page") {
+        goToPage(toEnd ? starts.length - 1 : 0);
+      } else {
+        body.scrollTo({ left: toEnd ? body.clientWidth - body.scrollWidth : 0, behavior: "smooth" });
+      }
+    };
+
+    // ページめくり式では、トラックパッドが1回の操作で送る多くの wheel を、間が空くまで1回のめくりにまとめる
+    let lastWheel = -Infinity;
+    let turned = false;
+    const onWheel = (event: WheelEvent) => {
+      const vertical = Math.abs(event.deltaY) >= Math.abs(event.deltaX);
+      if (mode === "scroll") {
+        // 後ろのページは動かないので、縦の動きはすべて読み進める向きに変える
+        if (vertical) {
+          event.preventDefault();
+          body.scrollLeft -= event.deltaY;
+        }
+        return;
+      }
+      event.preventDefault();
+      if (event.timeStamp - lastWheel > 200) {
+        turned = false;
+      }
+      lastWheel = event.timeStamp;
+      const delta = vertical ? event.deltaY : -event.deltaX;
+      if (!turned && delta !== 0) {
+        turned = true;
+        move(Math.sign(delta));
+      }
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      // Space はボタンを押す操作なので奪わない
+      if (event.key === " " && (event.target as Element).closest("button")) {
+        return;
+      }
+      const directions: Record<string, number> = {
+        ArrowLeft: 1, ArrowDown: 1, PageDown: 1, " ": event.shiftKey ? -1 : 1,
+        ArrowRight: -1, ArrowUp: -1, PageUp: -1,
+      };
+      if (event.key === "Home" || event.key === "End") {
+        jump(event.key === "End");
+      } else if (event.key in directions) {
+        move(directions[event.key]);
+      } else {
+        return;
+      }
+      event.preventDefault();
+    };
+    // 本と同じく、左が次のページ
+    const onClick = (event: MouseEvent) => {
+      const interactive = (event.target as Element).closest("a, button, summary, audio, video, iframe");
+      if (interactive || !document.getSelection()?.isCollapsed) {
+        return;
+      }
+      const rect = body.getBoundingClientRect();
+      if (event.clientX < rect.left + rect.width / 3) {
+        move(1);
+      } else if (event.clientX > rect.right - rect.width / 3) {
+        move(-1);
+      }
+    };
+    let touchStart: { x: number; y: number } | null = null;
+    const onTouchStart = (event: TouchEvent) => {
+      touchStart = event.touches.length === 1 ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : null;
+    };
+    const onTouchEnd = (event: TouchEvent) => {
+      const touch = event.changedTouches[0];
+      if (!touchStart || !touch) {
+        return;
+      }
+      const dx = touch.clientX - touchStart.x;
+      const dy = touch.clientY - touchStart.y;
+      touchStart = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+        move(Math.sign(dx));
+      }
+    };
+    // Tab でページの外のリンクに移ったときなどは、ページの境目からずれる
+    const onScroll = () => {
+      if (mode === "page") {
+        index = pageIndexAt(starts, offsetOf(body));
+        hideNextPage();
+        setPage({ index, count: starts.length });
+      } else {
+        setProgress(progressOf(body));
+      }
+    };
+    // 画像の読み込みや画面の回転で、行の位置が変わる
+    const paginate = () => {
+      starts = pageStarts(boxesOf(body), body.clientWidth);
+      goToPage(pageIndexAt(starts, offsetOf(body)));
+    };
+
+    const resizeObserver = new ResizeObserver(paginate);
+    if (mode === "page") {
+      resizeObserver.observe(body);
+      if (body.firstElementChild) {
+        resizeObserver.observe(body.firstElementChild);
+      }
+      body.addEventListener("click", onClick);
+      body.addEventListener("touchstart", onTouchStart, { passive: true });
+      body.addEventListener("touchend", onTouchEnd, { passive: true });
+    } else {
+      setProgress(progressOf(body));
+    }
+    body.addEventListener("wheel", onWheel, { passive: false });
+    body.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      body.style.clipPath = "";
+      resizeObserver.disconnect();
+      body.removeEventListener("click", onClick);
+      body.removeEventListener("touchstart", onTouchStart);
+      body.removeEventListener("touchend", onTouchEnd);
+      body.removeEventListener("wheel", onWheel);
+      body.removeEventListener("scroll", onScroll);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open, mode]);
+
+  const openViewer = () => {
+    setMode(loadMode());
+    setOpen(true);
+  };
+  const changeMode = (next: Mode) => {
+    setMode(next);
+    saveMode(next);
+  };
+
   return (
     <>
-      <button ref={openButtonRef} type="button" className="btn btn-sm" onClick={() => setOpen(true)}>
+      <button ref={openButtonRef} type="button" className="btn btn-sm" onClick={openViewer}>
         縦書きで読む
       </button>
       <div
@@ -93,16 +272,39 @@ export default function VerticalViewer({ title, children }: { title: string; chi
         {
           open && (
             <div className="flex h-12 items-center gap-3 border-b border-base-300 px-3">
-              <p className="truncate text-sm font-bold">{title}</p>
-              <span className="ms-auto text-xs tabular-nums" aria-label="読んだ割合">{progress}%</span>
-              <button type="button" className="btn btn-ghost btn-sm btn-square" aria-label="縦書きを閉じる" onClick={() => setOpen(false)}>
+              <p className="min-w-0 truncate text-sm font-bold">{title}</p>
+              <div className="join ms-auto shrink-0" role="group" aria-label="読み方">
+                {
+                  (["scroll", "page"] as const).map((value) => (
+                    <button
+                      key={value}
+                      type="button"
+                      className={`join-item btn btn-sm btn-square ${mode === value ? "btn-primary" : ""}`}
+                      aria-label={MODE_LABELS[value]}
+                      title={MODE_LABELS[value]}
+                      aria-pressed={mode === value}
+                      onClick={() => changeMode(value)}
+                    >
+                      {MODE_ICONS[value]}
+                    </button>
+                  ))
+                }
+              </div>
+              {
+                mode === "page"
+                  ? <span className="shrink-0 text-xs tabular-nums" aria-label="ページ">{page.index + 1} / {page.count}</span>
+                  : <span className="shrink-0 text-xs tabular-nums" aria-label="読んだ割合">{progress}%</span>
+              }
+              <button type="button" className="btn btn-ghost btn-sm btn-square shrink-0" aria-label="縦書きを閉じる" onClick={() => setOpen(false)}>
                 <MdClose size={20} />
               </button>
             </div>
           )
         }
-        <div ref={bodyRef} tabIndex={open ? 0 : undefined} className={open ? verticalBodyClass : undefined}>
+        <div ref={bodyRef} tabIndex={open ? 0 : undefined} className={open ? `${bodyClass} ${modeClass[mode]}` : undefined}>
           {children}
+          {/* 最後のページも始まりを右端に合わせられるよう、1ページ分の空きを足す */}
+          {open && mode === "page" && <div aria-hidden className="w-full" />}
         </div>
       </div>
     </>
