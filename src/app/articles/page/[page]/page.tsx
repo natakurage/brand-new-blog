@@ -30,13 +30,16 @@ export default async function ArticlesPage(props: PageProps<"/articles/page/[pag
     notFound();
   }
   return (
-    <ItemList
-      hrefFor={(n) => pageHref(indexHref("article"), n)}
-      items={posts}
-      page={pageNum}
-      total={total}
-      limit={data.itemsPerPage}
-      allItems={await repositories.article.addresses()}
-    />
+    <div className="space-y-4">
+      <h1 className="text-3xl font-bold">記事一覧</h1>
+      <ItemList
+        hrefFor={(n) => pageHref(indexHref("article"), n)}
+        items={posts}
+        page={pageNum}
+        total={total}
+        limit={data.itemsPerPage}
+        allItems={await repositories.article.addresses()}
+      />
+    </div>
   );
 }

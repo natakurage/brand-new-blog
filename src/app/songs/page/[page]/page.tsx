@@ -30,13 +30,16 @@ export default async function SongsPage(props: PageProps<"/songs/page/[page]">) 
     notFound();
   }
   return (
-    <ItemList
-      hrefFor={(n) => pageHref(indexHref("song"), n)}
-      items={songs}
-      page={pageNum}
-      total={total}
-      limit={data.itemsPerPage}
-      allItems={await repositories.song.addresses()}
-    />
+    <div className="space-y-4">
+      <h1 className="text-3xl font-bold">曲一覧</h1>
+      <ItemList
+        hrefFor={(n) => pageHref(indexHref("song"), n)}
+        items={songs}
+        page={pageNum}
+        total={total}
+        limit={data.itemsPerPage}
+        allItems={await repositories.song.addresses()}
+      />
+    </div>
   );
 }

@@ -45,6 +45,8 @@ export default async function Home() {
   return (
     <>
       <JsonLD />
+      {/* サイト名はナビバーに見えているので、h1 は読み上げだけに出す */}
+      <h1 className="sr-only">{data.siteName}</h1>
       <ItemList hrefFor={(n) => pageHref(indexHref("article"), n)} items={posts} page={pageNum} total={total} limit={data.itemsPerPage} showCount={false} showExporter={false} />
     </>
   );
