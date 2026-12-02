@@ -14,8 +14,9 @@
   --color-secondary: #382E38;
   --color-accent: #02DEE5;
   --color-neutral: #1A3752;
-  /* 主色は白地の文字には明るすぎる（3.6:1）ので、文字に使うときだけ AA に届くまで暗くする */
+  /* 主色（3.6:1）と警告色（1.8:1）は白地の文字には明るすぎるので、文字に使うときだけ AA に届くまで暗くする */
   --primary-text: color-mix(in oklch, var(--color-primary), black 12%);
+  --warning-text: color-mix(in oklch, var(--color-warning), black 35%);
 };
 @plugin "daisyui/theme" {
   name: "dark";
@@ -34,10 +35,17 @@
   --color-neutral-content: color-mix(in oklch, var(--color-neutral), white 88%);
   --color-base-content: color-mix(in oklch, var(--color-base-100), white 88%);
   --primary-text: var(--color-primary);
+  --warning-text: var(--color-warning);
 };
 
 @theme inline {
   --color-primary-text: var(--primary-text);
+  --color-warning-text: var(--warning-text);
+}
+
+/* daisyUI は説明文を base-content の 50% にしていて、AA に届かない */
+.prose {
+  --tw-prose-captions: color-mix(in oklab, var(--color-base-content) 70%, #0000);
 }
 
 @theme {

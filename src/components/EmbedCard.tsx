@@ -63,7 +63,7 @@ export function LinkOnlyCard({ url, notice }: { url: string; notice?: string }) 
   return (
     <div className="card glass card-compact bg-base-100 shadow-xl my-5 not-prose">
       <div className="card-body">
-        {notice && <p className="text-warning">{notice}</p>}
+        {notice && <p className="text-warning-text">{notice}</p>}
         <Link
           href={url}
           className="link break-all"
