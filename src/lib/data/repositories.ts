@@ -105,6 +105,13 @@ async function albumsContaining(songSlug: string) {
   return items;
 }
 
+async function allTags() {
+  "use cache";
+  const tags = await source.tag.all(await readContext());
+  listed("tag", tags);
+  return tags;
+}
+
 async function taggedItems(tagSlug: string, page: PageRequest) {
   "use cache";
   const result = await source.tag.tagged(tagSlug, page, await readContext());
@@ -170,7 +177,7 @@ export const repositories: SiteRepositories = {
     list: listAlbums,
     containing: albumsContaining,
   },
-  tag: { ...slugLookupOf("tag"), tagged: taggedItems, taggedAddresses },
+  tag: { ...slugLookupOf("tag"), all: allTags, tagged: taggedItems, taggedAddresses },
   search: { search, addresses: searchAddresses },
   images: { assetOf: imageAssetOf, urlFor: imageUrlFor },
   siteSettings: { get: getSiteSettings },

@@ -77,6 +77,8 @@ export const albumSlugsQuery = defineQuery(`*[_type == "${sanityTypeOf.album}" &
 
 export const tagBySlugQuery = defineQuery(`*[_type == "${sanityTypeOf.tag}" && slug.current == $slug][0]`);
 
+export const allTagsQuery = defineQuery(`*[_type == "${sanityTypeOf.tag}" && ${hasSlug}] | order(_createdAt asc)`);
+
 export const tagSlugsQuery = defineQuery(`*[_type == "${sanityTypeOf.tag}" && ${hasSlug}].slug.current`);
 
 // タグを持つ文書の型は問わない（どの型の文書でも、そのタグを参照していれば含める）
@@ -100,11 +102,13 @@ export const linkListsQuery = defineQuery(`*[_type == "linkList" && id.current i
 
 export const taggedAddressesQuery = defineQuery(`*[${taggedFilter}] | order(_createdAt desc)${addressProjection}`);
 
-// $types は Sanity の型名の配列。$search が null なら語で絞らない
+// $types は Sanity の型名の配列。$search・$tags が null ならそれで絞らない
+// タグは参照を辿らずに references() で照らし合わせる。条件の中で -> を使うと、text::query の当たり方が変わって件数が減る
 const textMatch = (Object.entries(searchFieldsOf) as [ContentKind, string[]][])
   .map(([kind, fields]) => `(_type == "${sanityTypeOf[kind]}" && [${fields.join(", ")}] match text::query($search))`)
   .join(" || ");
-const searchFilter = /* groq */ `_type in $types && ${hasSlug} && ($search == null || ${textMatch})`;
+const searchFilter = /* groq */ `_type in $types && ${hasSlug} && ($search == null || ${textMatch})
+  && ($tags == null || references(*[_type == "${sanityTypeOf.tag}" && slug.current in $tags]._id))`;
 
 export const searchQuery = defineQuery(`{
   "items": *[${searchFilter}] | order(_createdAt desc) [$start...$end]${contentSummaryProjection},

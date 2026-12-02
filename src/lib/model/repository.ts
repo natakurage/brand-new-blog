@@ -33,10 +33,11 @@ export type PageRequest = { page: number; size: number };
 // preview が true なら下書きを含めて読む
 export type ReadContext = { preview: boolean };
 
-// text が空なら語で絞らない。kinds が空ならすべての種類を探す
+// 空の条件では絞らない。kinds はどれかの種類、tags（slug）はどれかのタグが付いているもの
 export type SearchQuery = {
   text: string;
   kinds: ContentKind[];
+  tags: string[];
 };
 
 export type ArticleListQuery = {
@@ -76,6 +77,7 @@ export interface AlbumRepository extends SlugLookup<Album>, PagedList<AlbumSumma
 }
 
 export interface TagRepository extends SlugLookup<Tag> {
+  all(ctx: ReadContext): Promise<Tag[]>;
   // 種類を問わず、新しい順に混ぜて返す
   tagged(tagSlug: string, page: PageRequest, ctx: ReadContext): Promise<Page<ContentSummary>>;
   taggedAddresses(tagSlug: string, ctx: ReadContext): Promise<Addressable[]>;

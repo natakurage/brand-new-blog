@@ -7,13 +7,13 @@ import { sliceOf, type ClientFor } from "../fetchOptions";
 import { textQueryOf } from "../search";
 
 // 構文の文字だけの検索語は語が残らず、そのまま渡すと全件に当たるので、照らし合わせずに空にする
-const paramsOf = ({ text, kinds }: SearchQuery): { search: string | null; types: string[] } | null => {
+const paramsOf = ({ text, kinds, tags }: SearchQuery): { search: string | null; types: string[]; tags: string[] | null } | null => {
   const search = text ? textQueryOf(text) : null;
   if (search === "") {
     return null;
   }
   const types = (kinds.length > 0 ? kinds : contentKinds).map((kind) => sanityTypeOf[kind]);
-  return { search, types };
+  return { search, types, tags: tags.length > 0 ? tags : null };
 };
 
 export const createSanitySearchRepository = (clientFor: ClientFor): SearchRepository => ({

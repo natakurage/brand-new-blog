@@ -4,11 +4,11 @@ import Form from "next/form";
 import { useTopLoader } from "nextjs-toploader";
 import { MdSearch } from "react-icons/md";
 import type { SearchQuery } from "@/lib/model/repository";
-import { contentKinds } from "@/lib/model/types";
+import { contentKinds, type Tag } from "@/lib/model/types";
 import { kindLabels } from "@/lib/site/labels";
-import { searchHref, searchKindParam, searchPath, searchQueryParam } from "@/lib/site/href";
+import { searchHref, searchKindParam, searchPath, searchQueryParam, searchTagParam } from "@/lib/site/href";
 
-export default function SearchForm({ query }: { query: SearchQuery }) {
+export default function SearchForm({ query, tags }: { query: SearchQuery; tags: Tag[] }) {
   const loader = useTopLoader();
   // 絞り込みは選んだときに反映する。JavaScript がなければ検索ボタンで送る
   const submitOnChange = (e: React.ChangeEvent<HTMLInputElement>) => e.currentTarget.form?.requestSubmit();
@@ -54,6 +54,27 @@ export default function SearchForm({ query }: { query: SearchQuery }) {
           }
         </div>
       </fieldset>
+      <details open={query.tags.length > 0}>
+        <summary className="text-sm cursor-pointer">タグ</summary>
+        <fieldset className="flex flex-wrap gap-x-4 gap-y-2 mt-2">
+          <legend className="sr-only">タグ</legend>
+          {
+            tags.map((tag) => (
+              <label key={tag.slug} className="flex items-center gap-2 cursor-pointer">
+                <input
+                  type="checkbox"
+                  name={searchTagParam}
+                  value={tag.slug}
+                  defaultChecked={query.tags.includes(tag.slug)}
+                  onChange={submitOnChange}
+                  className="checkbox checkbox-sm"
+                />
+                {tag.name}
+              </label>
+            ))
+          }
+        </fieldset>
+      </details>
     </Form>
   );
 }

@@ -2,7 +2,7 @@ import * as v from "valibot";
 import { notFound } from "next/navigation";
 import type { SearchQuery } from "@/lib/model/repository";
 import { contentKinds } from "@/lib/model/types";
-import { searchKindParam, searchQueryParam } from "./href";
+import { canonicalTags, searchKindParam, searchQueryParam, searchTagParam } from "./href";
 
 export const PageNumber = v.pipe(v.string(), v.regex(/^[1-9]\d*$/), v.transform(Number));
 
@@ -43,10 +43,12 @@ const SearchParams = v.object({
     v.pipe(OneOrMany, v.array(v.picklist(contentKinds)), v.transform((kinds) => contentKinds.filter((k) => kinds.includes(k)))),
     [],
   ),
+  // 存在しないタグの slug は、当たるものがないだけなので受け入れる
+  [searchTagParam]: v.optional(v.pipe(OneOrMany, v.array(SlugParam), v.transform(canonicalTags)), []),
   page: v.optional(PageNumber, "1"),
 });
 
 export const parseSearchQuery = (input: v.InferInput<typeof SearchParams>): { query: SearchQuery; page: number } => {
-  const { [searchQueryParam]: text, [searchKindParam]: kinds, page } = parseSearchParams(SearchParams, input);
-  return { query: { text, kinds }, page };
+  const { [searchQueryParam]: text, [searchKindParam]: kinds, [searchTagParam]: tags, page } = parseSearchParams(SearchParams, input);
+  return { query: { text, kinds, tags }, page };
 };

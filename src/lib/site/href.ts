@@ -102,9 +102,13 @@ export const hrefIn = (item: Addressable, collection: Addressable): string => {
 
 export const searchPath = "/search";
 
+export const canonicalTags = (tags: string[]): string[] => [...new Set(tags)].sort();
+
 export const searchQueryParam = "q";
 
 export const searchKindParam = "kind";
+
+export const searchTagParam = "tag";
 
 export const rssPath = "/rss";
 
@@ -148,14 +152,17 @@ export const sitePagePathOf = (href: string, origin: string): string | null => {
 // サイト全体の OG 画像（app/opengraph-image.tsx）
 export const siteOgImagePath = `/${ogImageSegment}`;
 
-// 同じ条件が同じ URL になるよう、種類は決まった順に並べる
-export const searchHref = ({ text, kinds }: SearchQuery, n: number): string => {
+// 同じ条件が同じ URL になるよう、種類とタグは決まった順に並べる
+export const searchHref = ({ text, kinds, tags }: SearchQuery, n: number): string => {
   const params = new URLSearchParams();
   if (text) {
     params.set(searchQueryParam, text);
   }
   for (const kind of contentKinds.filter((k) => kinds.includes(k))) {
     params.append(searchKindParam, kind);
+  }
+  for (const tag of canonicalTags(tags)) {
+    params.append(searchTagParam, tag);
   }
   if (n !== 1) {
     params.set("page", String(n));

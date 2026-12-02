@@ -33,7 +33,7 @@ describe("parseSearchParams", () => {
 
 describe("parseSearchQuery", () => {
   test("クエリがなければ、条件なしの1ページ目", () => {
-    expect(parseSearchQuery({})).toEqual({ query: { text: "", kinds: [] }, page: 1 });
+    expect(parseSearchQuery({})).toEqual({ query: { text: "", kinds: [], tags: [] }, page: 1 });
   });
 
   test("検索語は前後の空白を除く", () => {
@@ -45,7 +45,16 @@ describe("parseSearchQuery", () => {
     expect(parseSearchQuery({ kind: ["album", "article", "album"] }).query.kinds).toEqual(["article", "album"]);
   });
 
-  test("知らない種類やタグは notFound", () => {
+  test("タグは1つでも繰り返しでも配列にし、重複を除いて slug の順に並べる", () => {
+    expect(parseSearchQuery({ tag: "x" }).query.tags).toEqual(["x"]);
+    expect(parseSearchQuery({ tag: ["b", "a", "b"] }).query.tags).toEqual(["a", "b"]);
+  });
+
+  test("空のタグは notFound", () => {
+    expect(() => parseSearchQuery({ tag: "" })).toThrow("notFound");
+  });
+
+  test("知らない種類や、種類としてのタグは notFound", () => {
     expect(() => parseSearchQuery({ kind: "unknown" })).toThrow("notFound");
     expect(() => parseSearchQuery({ kind: "tag" })).toThrow("notFound");
   });
