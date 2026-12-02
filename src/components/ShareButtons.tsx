@@ -35,31 +35,31 @@ export default async function ShareButtons(
     {
       name: "X",
       url: xShareURL,
-      icon: <FaXTwitter size={24} />,
+      icon: <FaXTwitter size={24} aria-hidden />,
       className: "bg-black text-white"
     },
     {
       name: "Bluesky",
       url: bskyShareURL,
-      icon: <FaBluesky size={24} />,
+      icon: <FaBluesky size={24} aria-hidden />,
       className: "bg-[#0085FF] text-white"
     },
     {
       name: "Misskey",
       url: misskeyShareURL,
-      icon: <SiMisskey size={24} />,
+      icon: <SiMisskey size={24} aria-hidden />,
       className: "bg-[#B4E900] text-gray-700"
     },
     {
       name: "はてなブックマーク",
       url: hatenaShareURL,
-      icon: <SiHatenabookmark size={24} />,
+      icon: <SiHatenabookmark size={24} aria-hidden />,
       className: "bg-[#00A4FF] text-white"
     },
     {
       name: "LINE",
       url: lineShareURL,
-      icon: <FaLine size={24} />,
+      icon: <FaLine size={24} aria-hidden />,
       className: "bg-[#00B900] text-white"
     }
   ];
