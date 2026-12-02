@@ -15,7 +15,7 @@ export const song = (slug: string): SongSummary => ({
 });
 
 export const postList = (slug: string, items: ArticleSummary[]): PostList => ({
-  kind: "postList", slug, title: `リスト ${slug}`, tags: [], items,
+  kind: "postList", slug, title: `リスト ${slug}`, tags: [], items, displayReversed: false,
 });
 
 export const album = (slug: string, items: SongSummary[]): Album => ({

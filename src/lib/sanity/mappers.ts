@@ -129,10 +129,10 @@ const toPostListMeta = (entry: SanityPostListResolved): PostListMeta => ({
 });
 
 export const toPostList = (entry: SanityPostListResolved): PostList => {
-  const items = (entry.posts ?? []).filter((post) => post !== null).map(toArticleSummary);
   return {
     ...toPostListMeta(entry),
-    items: entry.inverted ? items.toReversed() : items,
+    items: (entry.posts ?? []).filter((post) => post !== null).map(toArticleSummary),
+    displayReversed: entry.inverted ?? false,
   };
 };
 

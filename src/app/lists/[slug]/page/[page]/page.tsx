@@ -7,7 +7,6 @@ import { hrefOf, pageHref } from "@/lib/site/href";
 import { hasPage, pageOf } from "@/lib/site/pagination";
 import { pageMetadata } from "@/lib/site/metadata";
 import { describe } from "@/lib/model/excerpt";
-
 export const ensureStatic = "navigation";
 export const instant = false;
 
@@ -47,7 +46,8 @@ export default async function ListsPage(props: PageProps<"/lists/[slug]/page/[pa
     notFound();
   }
   const request = { page: pageNum, size: data.itemsPerPage };
-  const { items: posts, total } = pageOf(list.items, request);
+  const items = list.displayReversed ? list.items.toReversed() : list.items;
+  const { items: posts, total } = pageOf(items, request);
   if (!hasPage(total, request)) {
     notFound();
   }
@@ -62,7 +62,7 @@ export default async function ListsPage(props: PageProps<"/lists/[slug]/page/[pa
         page={pageNum}
         limit={data.itemsPerPage}
         context={list}
-        allItems={list.items}
+        allItems={items}
       />
     </div>
   );

@@ -26,6 +26,10 @@ describe("navigationIn", () => {
     expect(navigationIn(repeated, "b")).toMatchObject({ prev: { title: "記事 a" }, next: { title: "記事 c" } });
   });
 
+  test("逆順に見せるリストでも、前後は読む順", () => {
+    expect(navigationIn({ ...list, displayReversed: true }, "b")).toMatchObject({ prev: { title: "記事 a" }, next: { title: "記事 c" } });
+  });
+
   test("含まれない項目には null", () => {
     expect(navigationIn(list, "x")).toBeNull();
   });

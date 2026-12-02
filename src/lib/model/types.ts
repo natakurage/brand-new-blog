@@ -92,7 +92,10 @@ export interface PostListMeta extends ContentBase {
 }
 
 export interface PostList extends PostListMeta {
+  // 読む順
   items: ArticleSummary[];
+  // 一覧に見せるときだけ逆に並べる（連載を新しい話から見せるなど）
+  displayReversed: boolean;
 }
 
 export interface AlbumMeta extends WorkBase {
