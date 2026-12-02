@@ -55,7 +55,7 @@ export async function Footer() {
         </p>
       </div>
       <nav aria-labelledby="footer-pages">
-        <h6 id="footer-pages" className="footer-title">Pages</h6>
+        <h2 id="footer-pages" className="footer-title">Pages</h2>
         {
           data.footerPages.map(({ name, href }) => (
             <Link key={name} href={href} className="link link-hover">
@@ -65,7 +65,7 @@ export async function Footer() {
         }
       </nav>
       <nav aria-labelledby="footer-social">
-        <h6 id="footer-social" className="footer-title">Social</h6>
+        <h2 id="footer-social" className="footer-title">Social</h2>
         <div className="flex flex-wrap justify-center gap-4">
           {
             data.socials.map(({ name, href }) => (

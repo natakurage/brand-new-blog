@@ -83,7 +83,7 @@ export default function Credit({ workType, title, author, artists, additionalInf
   const creator = author || artists?.join(", ");
   return (
     <section className="border border-base-content border-dashed rounded p-3 space-y-2">
-      <h6 className="font-bold">Credit</h6>
+      <h2 className="font-bold">Credit</h2>
       <ul>
         <li>タイトル: {title}</li>
         { author && <li>著者: {author}</li> }
@@ -93,9 +93,9 @@ export default function Credit({ workType, title, author, artists, additionalInf
         )) }
         <li>作成年: {year}</li>
       </ul>
-      <h6 className="font-bold">URL</h6>
+      <h3 className="font-bold">URL</h3>
       <p><Link href={url} className="text-primary-text">{url}</Link></p>
-      <h6 className="font-bold">License</h6>
+      <h3 className="font-bold">License</h3>
       <LicenseNotice
         workType={workType}
         title={title}
