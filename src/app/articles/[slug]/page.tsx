@@ -3,6 +3,7 @@ import { parseParams, SlugParams } from "@/lib/site/params";
 import { notFound } from "next/navigation";
 import { BlogPost, isReadableVertically } from "@/lib/model/types";
 import VerticalViewer from "@/components/VerticalViewer";
+import VerticalListNavigator from "@/components/VerticalListNavigator";
 import { getShareInfo } from "@/lib/site/share";
 import { repositories } from "@/lib/data/repositories";
 import { isPreview } from "@/lib/data/preview";
@@ -146,7 +147,11 @@ export default async function ArticlePage(props: PageProps<"/articles/[slug]">) 
           {
             verticalReadable
               ? (
-                <VerticalViewer title={post.title}>
+                <VerticalViewer
+                  title={post.title}
+                  toolbar={<VerticalListNavigator navigations={navigations} placement="toolbar" />}
+                  end={<VerticalListNavigator navigations={navigations} placement="end" />}
+                >
                   <ArticleBody content={post.content} verticalReadable className="my-12 sm:my-24" />
                 </VerticalViewer>
               )

@@ -100,6 +100,16 @@ export const hrefIn = (item: Addressable, collection: Addressable): string => {
   return `${hrefOf(item)}?${new URLSearchParams({ [listParam]: collection.slug })}`;
 };
 
+// 値は持たず、あるかどうかだけで、縦書きビューアーを開いていることを表す
+export const verticalParam = "vertical";
+
+export const verticalHref = (href: string): string => {
+  const at = href.indexOf("?");
+  const params = new URLSearchParams(at === -1 ? "" : href.slice(at + 1));
+  params.set(verticalParam, "");
+  return `${at === -1 ? href : href.slice(0, at)}?${params}`;
+};
+
 export const searchPath = "/search";
 
 export const canonicalTags = (tags: string[]): string[] => [...new Set(tags)].sort();

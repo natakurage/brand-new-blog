@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { verticalParam } from "@/lib/site/href";
 import { MdAutoStories, MdClose, MdViewColumn } from "react-icons/md";
 import { Box, pageIndexAt, pageStarts } from "@/lib/site/pageBreaks";
 
@@ -10,21 +11,40 @@ const MODE_LABELS: Record<Mode, string> = { scroll: "スクロール", page: "�
 const MODE_ICONS: Record<Mode, React.ReactNode> = { scroll: <MdViewColumn size={18} />, page: <MdAutoStories size={18} /> };
 const MODE_KEY = "vertical-viewer-mode";
 
-// 保存を禁じたブラウザでは、localStorage に触れるだけで例外になる
+// 保存を禁じたブラウザでは localStorage に触れるだけで例外になるので、そのときはページを開いている間だけ覚える
+let unsavedMode: Mode = "scroll";
+
 const loadMode = (): Mode => {
   try {
     return localStorage.getItem(MODE_KEY) === "page" ? "page" : "scroll";
   } catch {
-    return "scroll";
+    return unsavedMode;
   }
+};
+
+const isOpenInUrl = () => new URLSearchParams(location.search).has(verticalParam);
+
+// 開いているかどうかは URL、読み方は localStorage を正本にする。どちらも書き換えても知らせが来ないので、書き換えたら自分で知らせる
+const listeners = new Set<() => void>();
+const notify = () => listeners.forEach((listener) => listener());
+const subscribe = (listener: () => void) => {
+  listeners.add(listener);
+  window.addEventListener("popstate", listener);
+  window.addEventListener("storage", listener);
+  return () => {
+    listeners.delete(listener);
+    window.removeEventListener("popstate", listener);
+    window.removeEventListener("storage", listener);
+  };
 };
 
 const saveMode = (mode: Mode) => {
   try {
     localStorage.setItem(MODE_KEY, mode);
   } catch {
-    // 保存できなくても、開いている間は選んだ読み方で読める
+    unsavedMode = mode;
   }
+  notify();
 };
 
 // vertical-rl では右端が始まりで、読み進めるほど scrollLeft が負に大きくなる
@@ -65,9 +85,28 @@ const modeClass: Record<Mode, string> = {
   page: "[left:max(1.5rem,4vw)] [right:max(1.5rem,4vw)] [padding:2rem_0] overflow-hidden touch-pinch-zoom",
 };
 
-export default function VerticalViewer({ title, children }: { title: string; children: React.ReactNode }) {
-  const [open, setOpen] = useState(false);
-  const [mode, setMode] = useState<Mode>("scroll");
+// Next は history.replaceState をルーターに取り込むので、直接呼んでよい
+const reflectInUrl = (open: boolean) => {
+  const url = new URL(location.href);
+  if (open) {
+    url.searchParams.set(verticalParam, "");
+  } else {
+    url.searchParams.delete(verticalParam);
+  }
+  history.replaceState(null, "", url);
+  notify();
+};
+
+// toolbar と end は開いている間だけ描く
+export default function VerticalViewer({ title, toolbar, end, children }: {
+  title: string;
+  toolbar?: React.ReactNode;
+  end?: React.ReactNode;
+  children: React.ReactNode;
+}) {
+  // 作り置くときは URL も localStorage も読めない
+  const open = useSyncExternalStore(subscribe, isOpenInUrl, () => false);
+  const mode = useSyncExternalStore<Mode>(subscribe, loadMode, () => "scroll");
   const [progress, setProgress] = useState(0);
   const [page, setPage] = useState({ index: 0, count: 1 });
   const bodyRef = useRef<HTMLDivElement>(null);
@@ -88,7 +127,7 @@ export default function VerticalViewer({ title, children }: { title: string; chi
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
-        setOpen(false);
+        reflectInUrl(false);
       }
     };
     document.addEventListener("keydown", onKeyDown);
@@ -248,18 +287,9 @@ export default function VerticalViewer({ title, children }: { title: string; chi
     };
   }, [open, mode]);
 
-  const openViewer = () => {
-    setMode(loadMode());
-    setOpen(true);
-  };
-  const changeMode = (next: Mode) => {
-    setMode(next);
-    saveMode(next);
-  };
-
   return (
     <>
-      <button ref={openButtonRef} type="button" className="btn btn-sm" onClick={openViewer}>
+      <button ref={openButtonRef} type="button" className="btn btn-sm" onClick={() => reflectInUrl(true)}>
         縦書きで読む
       </button>
       <div
@@ -272,8 +302,9 @@ export default function VerticalViewer({ title, children }: { title: string; chi
         {
           open && (
             <div className="flex h-12 items-center gap-3 border-b border-base-300 px-3">
-              <p className="min-w-0 truncate text-sm font-bold">{title}</p>
-              <div className="join ms-auto shrink-0" role="group" aria-label="読み方">
+              <p className="me-auto min-w-0 truncate text-sm font-bold">{title}</p>
+              {toolbar}
+              <div className="join shrink-0" role="group" aria-label="読み方">
                 {
                   (["scroll", "page"] as const).map((value) => (
                     <button
@@ -283,7 +314,7 @@ export default function VerticalViewer({ title, children }: { title: string; chi
                       aria-label={MODE_LABELS[value]}
                       title={MODE_LABELS[value]}
                       aria-pressed={mode === value}
-                      onClick={() => changeMode(value)}
+                      onClick={() => saveMode(value)}
                     >
                       {MODE_ICONS[value]}
                     </button>
@@ -295,7 +326,7 @@ export default function VerticalViewer({ title, children }: { title: string; chi
                   ? <span className="shrink-0 text-xs tabular-nums" aria-label="ページ">{page.index + 1} / {page.count}</span>
                   : <span className="shrink-0 text-xs tabular-nums" aria-label="読んだ割合">{progress}%</span>
               }
-              <button type="button" className="btn btn-ghost btn-sm btn-square shrink-0" aria-label="縦書きを閉じる" onClick={() => setOpen(false)}>
+              <button type="button" className="btn btn-ghost btn-sm btn-square shrink-0" aria-label="縦書きを閉じる" onClick={() => reflectInUrl(false)}>
                 <MdClose size={20} />
               </button>
             </div>
@@ -303,6 +334,7 @@ export default function VerticalViewer({ title, children }: { title: string; chi
         }
         <div ref={bodyRef} tabIndex={open ? 0 : undefined} className={open ? `${bodyClass} ${modeClass[mode]}` : undefined}>
           {children}
+          {open && end}
           {/* 最後のページも始まりを右端に合わせられるよう、1ページ分の空きを足す */}
           {open && mode === "page" && <div aria-hidden className="w-full" />}
         </div>

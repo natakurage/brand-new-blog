@@ -14,6 +14,7 @@ import {
   searchHref,
   sitePagePathOf,
   sitePathOf,
+  verticalHref,
 } from "./href";
 import { itemKinds, kinds, type Addressable } from "@/lib/model/types";
 
@@ -42,6 +43,14 @@ describe("hrefIn", () => {
   test("リストの slug をクエリとしてエンコードする", () => {
     expect(hrefIn({ kind: "article", slug: "a" }, { kind: "postList", slug: "日本 語&x" }))
       .toBe("/articles/a?list=%E6%97%A5%E6%9C%AC+%E8%AA%9E%26x");
+  });
+});
+
+describe("verticalHref", () => {
+  test("ほかのクエリを残して加える", () => {
+    expect(verticalHref("/articles/a")).toBe("/articles/a?vertical=");
+    expect(verticalHref("/articles/a?list=l")).toBe("/articles/a?list=l&vertical=");
+    expect(verticalHref("/articles/a?vertical=&list=l")).toBe("/articles/a?vertical=&list=l");
   });
 });
 
