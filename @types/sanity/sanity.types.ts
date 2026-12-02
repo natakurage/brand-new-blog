@@ -21,14 +21,15 @@ export type Tag = {
   _createdAt: string
   _updatedAt: string
   _rev: string
-  slug?: Slug
-  name?: string
+  slug: Slug
+  name: string
   contentWarning?: string
+  verticalReading?: boolean
 }
 
 export type Slug = {
   _type: 'slug'
-  current?: string
+  current: string
   source?: string
 }
 
@@ -45,8 +46,8 @@ export type LinkList = {
   _createdAt: string
   _updatedAt: string
   _rev: string
-  id?: Slug
-  item?: Array<
+  id: Slug
+  item: Array<
     {
       _key: string
     } & LinkItemReference
@@ -60,8 +61,8 @@ export type LinkItem = {
   _createdAt: string
   _updatedAt: string
   _rev: string
-  name?: string
-  href?: string
+  name: string
+  href: string
   contentfulArchived?: boolean
 }
 
@@ -85,20 +86,20 @@ export type GlobalSettings = {
   _createdAt: string
   _updatedAt: string
   _rev: string
-  siteName?: string
+  siteName: string
   description?: Markdown
-  author?: string
+  author: string
   authorUrl?: string
   copyright?: string
   donate?: string
   donateUrl?: string
   bio?: Markdown
   contactUrl?: string
-  useSidebar?: boolean
-  adblock?: boolean
-  showRelatedPosts?: boolean
-  showNewPosts?: boolean
-  itemsPerPage?: number
+  useSidebar: boolean
+  adblock: boolean
+  showRelatedPosts: boolean
+  showNewPosts: boolean
+  itemsPerPage: number
   recommendedPosts?: Array<string>
   avatar?: {
     asset?: SanityImageAssetReference
@@ -121,12 +122,12 @@ export type GlobalSettings = {
     crop?: SanityImageCrop
     _type: 'image'
   }
-  favicon?: {
+  favicon: {
     asset?: SanityFileAssetReference
     media?: unknown
     _type: 'file'
   }
-  appleTouchIcon?: {
+  appleTouchIcon: {
     asset?: SanityImageAssetReference
     media?: unknown
     hotspot?: SanityImageHotspot
@@ -138,18 +139,18 @@ export type GlobalSettings = {
 
 export type SanityImageCrop = {
   _type: 'sanity.imageCrop'
-  top?: number
-  bottom?: number
-  left?: number
-  right?: number
+  top: number
+  bottom: number
+  left: number
+  right: number
 }
 
 export type SanityImageHotspot = {
   _type: 'sanity.imageHotspot'
-  x?: number
-  y?: number
-  height?: number
-  width?: number
+  x: number
+  y: number
+  height: number
+  width: number
 }
 
 export type Markdown = string
@@ -174,8 +175,8 @@ export type MusicAlbum = {
   _createdAt: string
   _updatedAt: string
   _rev: string
-  title?: string
-  slug?: Slug
+  title: string
+  slug: Slug
   description?: Markdown
   tracks?: Array<
     {
@@ -193,7 +194,7 @@ export type MusicAlbum = {
     | 'CC BY-NC-SA 4.0'
     | 'CC BY-ND 4.0'
     | 'CC BY-NC-ND 4.0'
-  license?: Markdown
+  license: Markdown
   tags?: Array<
     {
       _key: string
@@ -208,10 +209,10 @@ export type Song = {
   _createdAt: string
   _updatedAt: string
   _rev: string
-  title?: string
-  artist?: Array<string>
+  title: string
+  artist: Array<string>
   releaseDate?: string
-  slug?: Slug
+  slug: Slug
   credit?: Array<string>
   streamUrl?: string
   url?: Array<string>
@@ -225,7 +226,7 @@ export type Song = {
     | 'CC BY-NC-SA 4.0'
     | 'CC BY-ND 4.0'
     | 'CC BY-NC-ND 4.0'
-  license?: Markdown
+  license: Markdown
   tags?: Array<
     {
       _key: string
@@ -247,15 +248,15 @@ export type PostList = {
   _createdAt: string
   _updatedAt: string
   _rev: string
-  title?: string
-  posts?: Array<
+  title: string
+  posts: Array<
     {
       _key: string
     } & BlogPostReference
   >
   description?: Markdown
-  inverted?: boolean
-  slug?: Slug
+  inverted: boolean
+  slug: Slug
   tags?: Array<
     {
       _key: string
@@ -271,7 +272,7 @@ export type BlogPost = {
   _updatedAt: string
   _rev: string
   documentTimestamps?: string
-  title?: string
+  title: string
   image?: {
     asset?: SanityImageAssetReference
     media?: unknown
@@ -279,10 +280,10 @@ export type BlogPost = {
     crop?: SanityImageCrop
     _type: 'image'
   }
-  slug?: Slug
-  showToc?: boolean
+  slug: Slug
+  showToc: boolean
   description?: Markdown
-  body?: Markdown
+  body: Markdown
   licenseSelect?:
     | 'CC0 1.0'
     | 'CC BY 4.0'
@@ -291,13 +292,68 @@ export type BlogPost = {
     | 'CC BY-NC-SA 4.0'
     | 'CC BY-ND 4.0'
     | 'CC BY-NC-ND 4.0'
-  license?: Markdown
+  license: Markdown
   tags?: Array<
     {
       _key: string
     } & TagReference
   >
   contentfulArchived?: boolean
+}
+
+export type SanityReleaseMetadata = {
+  _type: 'sanity.releaseMetadata'
+  title?: string
+  description?: string
+  releaseType: 'asap' | 'scheduled' | 'undecided'
+  intendedPublishAt?: string
+  cardinality?: 'many' | 'one'
+}
+
+export type SystemRelease = {
+  _id: string
+  _type: 'system.release'
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
+  name?: string
+  state?:
+    | 'active'
+    | 'archiving'
+    | 'unarchiving'
+    | 'archived'
+    | 'published'
+    | 'publishing'
+    | 'scheduled'
+    | 'scheduling'
+  error?: {
+    message?: string
+  }
+  publishAt?: string
+  publishedAt?: string
+  metadata?: SanityReleaseMetadata
+  finalDocumentStates?: Array<{
+    id?: string
+    _key: string
+  }>
+  userId?: string
+}
+
+export type MediaFolderReference = {
+  _ref: string
+  _type: 'reference'
+  _weak?: boolean
+  [internalGroqTypeReferenceTo]?: 'media.folder'
+}
+
+export type MediaFolder = {
+  _id: string
+  _type: 'media.folder'
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
+  name?: string
+  parent?: MediaFolderReference
 }
 
 export type MediaTag = {
@@ -330,9 +386,9 @@ export type SanityImagePalette = {
 
 export type SanityImageDimensions = {
   _type: 'sanity.imageDimensions'
-  height?: number
-  width?: number
-  aspectRatio?: number
+  height: number
+  width: number
+  aspectRatio: number
 }
 
 export type SanityImageMetadata = {
@@ -358,14 +414,14 @@ export type SanityFileAsset = {
   title?: string
   description?: string
   altText?: string
-  sha1hash?: string
-  extension?: string
-  mimeType?: string
-  size?: number
-  assetId?: string
+  sha1hash: string
+  extension: string
+  mimeType: string
+  size: number
+  assetId: string
   uploadId?: string
-  path?: string
-  url?: string
+  path: string
+  url: string
   source?: SanityAssetSourceData
 }
 
@@ -387,14 +443,14 @@ export type SanityImageAsset = {
   title?: string
   description?: string
   altText?: string
-  sha1hash?: string
-  extension?: string
-  mimeType?: string
-  size?: number
-  assetId?: string
+  sha1hash: string
+  extension: string
+  mimeType: string
+  size: number
+  assetId: string
   uploadId?: string
-  path?: string
-  url?: string
+  path: string
+  url: string
   metadata?: SanityImageMetadata
   source?: SanityAssetSourceData
 }
@@ -425,6 +481,10 @@ export type AllSanitySchemaTypes =
   | BlogPostReference
   | PostList
   | BlogPost
+  | SanityReleaseMetadata
+  | SystemRelease
+  | MediaFolderReference
+  | MediaFolder
   | MediaTag
   | SanityImagePaletteSwatch
   | SanityImagePalette
