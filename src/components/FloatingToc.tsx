@@ -88,7 +88,7 @@ export default function FloatingToc({ bodyId }: { bodyId: string }) {
     return null;
   }
   return (
-    <aside className="absolute top-0 bottom-0 left-full ms-8 hidden w-56 xl:block">
+    <div className="absolute top-0 bottom-0 left-full ms-8 hidden w-56 xl:block">
       <nav ref={navRef} aria-label="目次" className="sticky top-20 max-h-[calc(100vh-7rem)] overflow-y-auto text-sm">
         <p className="mb-2 font-bold">目次</p>
         <ul className="border-s border-base-300">
@@ -112,6 +112,6 @@ export default function FloatingToc({ bodyId }: { bodyId: string }) {
           }
         </ul>
       </nav>
-    </aside>
+    </div>
   );
 }
