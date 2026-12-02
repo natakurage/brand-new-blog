@@ -1,4 +1,5 @@
 import { defineQuery } from "next-sanity";
+import type { SearchSort } from "@/lib/model/repository";
 import type { ContentKind } from "@/lib/model/types";
 import { sanityTypeOf } from "./kinds";
 import { searchFieldsOf } from "./search";
@@ -102,17 +103,39 @@ export const linkListsQuery = defineQuery(`*[_type == "linkList" && id.current i
 
 export const taggedAddressesQuery = defineQuery(`*[${taggedFilter}] | order(_createdAt desc)${addressProjection}`);
 
-// $types は Sanity の型名の配列。$search・$tags が null ならそれで絞らない
 // タグは参照を辿らずに references() で照らし合わせる。条件の中で -> を使うと、text::query の当たり方が変わって件数が減る
 const textMatch = (Object.entries(searchFieldsOf) as [ContentKind, string[]][])
   .map(([kind, fields]) => `(_type == "${sanityTypeOf[kind]}" && [${fields.join(", ")}] match text::query($search))`)
   .join(" || ");
 const searchFilter = /* groq */ `_type in $types && ${hasSlug} && ($search == null || ${textMatch})
-  && ($tags == null || references(*[_type == "${sanityTypeOf.tag}" && slug.current in $tags]._id))`;
+  && ($tags == null || references(*[_type == "${sanityTypeOf.tag}" && slug.current in $tags]._id))
+  && ($from == null || dateTime(_createdAt) >= dateTime($from))
+  && ($before == null || dateTime(_createdAt) < dateTime($before))`;
 
-export const searchQuery = defineQuery(`{
-  "items": *[${searchFilter}] | order(_createdAt desc) [$start...$end]${contentSummaryProjection},
+// 題名はどの種類にもあるので、ほかの欄より重くする。relevance は $search があるときだけ使う
+const otherSearchFields = [...new Set(Object.values(searchFieldsOf).flat())].filter((field) => field !== "title");
+const searchOrders: Record<SearchSort, string> = {
+  relevance: `score(boost(title match text::query($search), 3), [${otherSearchFields.join(", ")}] match text::query($search))
+    | order(_score desc, _createdAt desc)`,
+  newest: `order(_createdAt desc)`,
+  oldest: `order(_createdAt asc)`,
+};
+
+const searchQueryOrderedBy = (order: string) => defineQuery(`{
+  "items": *[${searchFilter}] | ${order} [$start...$end]${contentSummaryProjection},
   "total": count(*[${searchFilter}])
 }`);
 
-export const searchAddressesQuery = defineQuery(`*[${searchFilter}] | order(_createdAt desc)${addressProjection}`);
+const searchAddressesQueryOrderedBy = (order: string) => defineQuery(`*[${searchFilter}] | ${order}${addressProjection}`);
+
+export const searchQueries: Record<SearchSort, string> = {
+  relevance: searchQueryOrderedBy(searchOrders.relevance),
+  newest: searchQueryOrderedBy(searchOrders.newest),
+  oldest: searchQueryOrderedBy(searchOrders.oldest),
+};
+
+export const searchAddressesQueries: Record<SearchSort, string> = {
+  relevance: searchAddressesQueryOrderedBy(searchOrders.relevance),
+  newest: searchAddressesQueryOrderedBy(searchOrders.newest),
+  oldest: searchAddressesQueryOrderedBy(searchOrders.oldest),
+};

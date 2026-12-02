@@ -33,11 +33,18 @@ export type PageRequest = { page: number; size: number };
 // preview が true なら下書きを含めて読む
 export type ReadContext = { preview: boolean };
 
-// 空の条件では絞らない。kinds はどれかの種類、tags（slug）はどれかのタグが付いているもの
+// relevance は検索語との当たり具合の順。検索語がなければ newest として扱う
+export type SearchSort = "relevance" | "newest" | "oldest";
+
+// 空の条件では絞らない。kinds はどれかの種類、tags（slug）はどれかのタグが付いているもの。
+// 作成日時は createdFrom 以上 createdBefore 未満
 export type SearchQuery = {
   text: string;
   kinds: ContentKind[];
   tags: string[];
+  createdFrom: Date | null;
+  createdBefore: Date | null;
+  sort: SearchSort;
 };
 
 export type ArticleListQuery = {

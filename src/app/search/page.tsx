@@ -1,28 +1,37 @@
 import { Suspense } from "react";
+import { notFound } from "next/navigation";
 import ItemList from "@/components/ItemList";
 import SearchForm from "@/components/SearchForm";
 import { repositories } from "@/lib/data/repositories";
-import type { SearchQuery } from "@/lib/model/repository";
-import { parseSearchQuery } from "@/lib/site/params";
+import { CALENDAR } from "@/lib/config";
+import { parseSearchConditions } from "@/lib/site/params";
 import { searchHref } from "@/lib/site/href";
+import { hasCondition, toSearchQuery, type SearchConditions } from "@/lib/site/search";
 
 // 並びはサーバーで決める（ブラウザとで照合の規則が違うと、描画が食い違う）
 const byName = new Intl.Collator("ja");
 
-const hasCondition = ({ text, kinds, tags }: SearchQuery): boolean => text !== "" || kinds.length > 0 || tags.length > 0;
-
-const headingOf = (query: SearchQuery): string => {
-  if (query.text) {
-    return `“${query.text}”の検索結果`;
+const headingOf = (conditions: SearchConditions): string => {
+  if (conditions.text) {
+    return `“${conditions.text}”の検索結果`;
   }
-  return hasCondition(query) ? "検索結果" : "検索";
+  return hasCondition(conditions) ? "検索結果" : "検索";
+};
+
+const searchOf = async (searchParams: PageProps<"/search">["searchParams"]) => {
+  const { conditions, page } = parseSearchConditions(await searchParams);
+  const query = toSearchQuery(conditions, CALENDAR);
+  if (!query) {
+    notFound();
+  }
+  return { conditions, query, page };
 };
 
 export async function generateMetadata(props: PageProps<"/search">) {
-  const { query } = parseSearchQuery(await props.searchParams);
+  const { conditions } = await searchOf(props.searchParams);
   const data = await repositories.siteSettings.get();
   return {
-    title: headingOf(query) + " - " + data.siteName,
+    title: headingOf(conditions) + " - " + data.siteName,
     robots: {
       index: false
     }
@@ -47,14 +56,14 @@ function SearchFallback() {
 }
 
 async function SearchResults(props: Pick<PageProps<"/search">, "searchParams">) {
-  const { query, page } = parseSearchQuery(await props.searchParams);
+  const { conditions, query, page } = await searchOf(props.searchParams);
   const tags = (await repositories.tag.all()).toSorted((a, b) => byName.compare(a.name, b.name));
-  if (!hasCondition(query)) {
+  if (!hasCondition(conditions)) {
     return (
       <div className="space-y-4">
-        <h1 className="text-3xl font-bold">{headingOf(query)}</h1>
-        <SearchForm query={query} tags={tags} />
-        <p className="my-4">検索語を入力するか、種類かタグを選んでください。</p>
+        <h1 className="text-3xl font-bold">{headingOf(conditions)}</h1>
+        <SearchForm conditions={conditions} tags={tags} />
+        <p className="my-4">検索語を入力するか、種類・タグ・作成日のどれかを選んでください。</p>
       </div>
     );
   }
@@ -62,13 +71,13 @@ async function SearchResults(props: Pick<PageProps<"/search">, "searchParams">) 
   const { items, total } = await repositories.search.search(query, { page, size: data.itemsPerPage });
   return (
     <div className="space-y-4">
-      <h1 className="text-3xl font-bold">{headingOf(query)}</h1>
-      <SearchForm query={query} tags={tags} />
+      <h1 className="text-3xl font-bold">{headingOf(conditions)}</h1>
+      <SearchForm conditions={conditions} tags={tags} />
       {
         items.length === 0
           ? <p className="my-4">条件に合うものが見つかりません。</p>
           : <ItemList
-              hrefFor={(n) => searchHref(query, n)}
+              hrefFor={(n) => searchHref(conditions, n)}
               items={items}
               total={total}
               page={page}

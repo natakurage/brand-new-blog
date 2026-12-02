@@ -1,5 +1,5 @@
 import { describe, expect, test, vi } from "vitest";
-import { PageParams, parseParams, parseSearchParams, parseSearchQuery, SlugPageParams } from "./params";
+import { PageParams, parseParams, parseSearchParams, parseSearchConditions, SlugPageParams } from "./params";
 import * as v from "valibot";
 
 vi.mock("next/navigation", () => ({
@@ -31,31 +31,53 @@ describe("parseSearchParams", () => {
   });
 });
 
-describe("parseSearchQuery", () => {
+describe("parseSearchConditions", () => {
   test("クエリがなければ、条件なしの1ページ目", () => {
-    expect(parseSearchQuery({})).toEqual({ query: { text: "", kinds: [], tags: [] }, page: 1 });
+    expect(parseSearchConditions({})).toEqual({
+      conditions: { text: "", kinds: [], tags: [], since: null, until: null, sort: "newest" },
+      page: 1,
+    });
   });
 
   test("検索語は前後の空白を除く", () => {
-    expect(parseSearchQuery({ q: "  夢 " }).query.text).toBe("夢");
+    expect(parseSearchConditions({ q: "  夢 " }).conditions.text).toBe("夢");
   });
 
   test("種類は1つでも繰り返しでも配列にし、重複を除いて決まった順に並べる", () => {
-    expect(parseSearchQuery({ kind: "song" }).query.kinds).toEqual(["song"]);
-    expect(parseSearchQuery({ kind: ["album", "article", "album"] }).query.kinds).toEqual(["article", "album"]);
+    expect(parseSearchConditions({ kind: "song" }).conditions.kinds).toEqual(["song"]);
+    expect(parseSearchConditions({ kind: ["album", "article", "album"] }).conditions.kinds).toEqual(["article", "album"]);
   });
 
   test("タグは1つでも繰り返しでも配列にし、重複を除いて slug の順に並べる", () => {
-    expect(parseSearchQuery({ tag: "x" }).query.tags).toEqual(["x"]);
-    expect(parseSearchQuery({ tag: ["b", "a", "b"] }).query.tags).toEqual(["a", "b"]);
+    expect(parseSearchConditions({ tag: "x" }).conditions.tags).toEqual(["x"]);
+    expect(parseSearchConditions({ tag: ["b", "a", "b"] }).conditions.tags).toEqual(["a", "b"]);
   });
 
   test("空のタグは notFound", () => {
-    expect(() => parseSearchQuery({ tag: "" })).toThrow("notFound");
+    expect(() => parseSearchConditions({ tag: "" })).toThrow("notFound");
   });
 
   test("知らない種類や、種類としてのタグは notFound", () => {
-    expect(() => parseSearchQuery({ kind: "unknown" })).toThrow("notFound");
-    expect(() => parseSearchQuery({ kind: "tag" })).toThrow("notFound");
+    expect(() => parseSearchConditions({ kind: "unknown" })).toThrow("notFound");
+    expect(() => parseSearchConditions({ kind: "tag" })).toThrow("notFound");
+  });
+
+  test("日付は形だけを見て、空は指定なし", () => {
+    expect(parseSearchConditions({ since: "2025-01-01", until: "" }).conditions).toMatchObject({ since: "2025-01-01", until: null });
+    for (const since of ["2025-1-1", "2025/01/01", "x"]) {
+      expect(() => parseSearchConditions({ since }), since).toThrow("notFound");
+    }
+  });
+
+  test("並び順の既定は、検索語があれば関連度、なければ新しい順", () => {
+    expect(parseSearchConditions({ q: "a" }).conditions.sort).toBe("relevance");
+    expect(parseSearchConditions({ q: "a", sort: "" }).conditions.sort).toBe("relevance");
+    expect(parseSearchConditions({}).conditions.sort).toBe("newest");
+    expect(parseSearchConditions({ q: "a", sort: "oldest" }).conditions.sort).toBe("oldest");
+  });
+
+  test("検索語のない関連度の順は新しい順、知らない並び順は notFound", () => {
+    expect(parseSearchConditions({ sort: "relevance" }).conditions.sort).toBe("newest");
+    expect(() => parseSearchConditions({ sort: "random" })).toThrow("notFound");
   });
 });

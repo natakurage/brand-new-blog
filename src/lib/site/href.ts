@@ -1,4 +1,4 @@
-import type { SearchQuery } from "@/lib/model/repository";
+import { defaultSortOf, type SearchConditions } from "./search";
 import {
   contentKinds,
   isItemKind,
@@ -110,6 +110,12 @@ export const searchKindParam = "kind";
 
 export const searchTagParam = "tag";
 
+export const searchSinceParam = "since";
+
+export const searchUntilParam = "until";
+
+export const searchSortParam = "sort";
+
 export const rssPath = "/rss";
 
 export const sitemapPath = "/sitemap.xml";
@@ -153,7 +159,7 @@ export const sitePagePathOf = (href: string, origin: string): string | null => {
 export const siteOgImagePath = `/${ogImageSegment}`;
 
 // 同じ条件が同じ URL になるよう、種類とタグは決まった順に並べる
-export const searchHref = ({ text, kinds, tags }: SearchQuery, n: number): string => {
+export const searchHref = ({ text, kinds, tags, since, until, sort }: SearchConditions, n: number): string => {
   const params = new URLSearchParams();
   if (text) {
     params.set(searchQueryParam, text);
@@ -163,6 +169,15 @@ export const searchHref = ({ text, kinds, tags }: SearchQuery, n: number): strin
   }
   for (const tag of canonicalTags(tags)) {
     params.append(searchTagParam, tag);
+  }
+  if (since !== null) {
+    params.set(searchSinceParam, since);
+  }
+  if (until !== null) {
+    params.set(searchUntilParam, until);
+  }
+  if (sort !== defaultSortOf(text)) {
+    params.set(searchSortParam, sort);
   }
   if (n !== 1) {
     params.set("page", String(n));

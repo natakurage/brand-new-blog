@@ -1,3 +1,4 @@
+import type { SearchConditions } from "./search";
 import { describe, expect, test } from "vitest";
 import {
   absoluteUrlOf,
@@ -45,21 +46,34 @@ describe("hrefIn", () => {
 });
 
 describe("searchHref", () => {
+  const conditions = (overrides: Partial<SearchConditions>): SearchConditions => ({
+    text: "", kinds: [], tags: [], since: null, until: null, sort: "newest", ...overrides,
+  });
+
   test("検索語をクエリとしてエンコードし、1ページ目は page を付けない", () => {
-    expect(searchHref({ text: "C# & C++", kinds: [], tags: [] }, 1)).toBe("/search?q=C%23+%26+C%2B%2B");
-    expect(searchHref({ text: "a", kinds: [], tags: [] }, 2)).toBe("/search?q=a&page=2");
+    expect(searchHref(conditions({ text: "C# & C++", sort: "relevance" }), 1)).toBe("/search?q=C%23+%26+C%2B%2B");
+    expect(searchHref(conditions({ text: "a", sort: "relevance" }), 2)).toBe("/search?q=a&page=2");
   });
 
   test("種類は選んだ順によらず決まった順に並べ、空の検索語は付けない", () => {
-    expect(searchHref({ text: "", kinds: ["album", "article"], tags: [] }, 1)).toBe("/search?kind=article&kind=album");
+    expect(searchHref(conditions({ kinds: ["album", "article"] }), 1)).toBe("/search?kind=article&kind=album");
   });
 
   test("タグは重複を除いて slug の順に並べ、種類の後に付ける", () => {
-    expect(searchHref({ text: "", kinds: ["song"], tags: ["b", "a", "b"] }, 1)).toBe("/search?kind=song&tag=a&tag=b");
+    expect(searchHref(conditions({ kinds: ["song"], tags: ["b", "a", "b"] }), 1)).toBe("/search?kind=song&tag=a&tag=b");
+  });
+
+  test("期間の日付を付ける", () => {
+    expect(searchHref(conditions({ since: "2025-01-01", until: "2025-12-31" }), 1)).toBe("/search?since=2025-01-01&until=2025-12-31");
+  });
+
+  test("並び順は、検索語に応じた既定の順と違うときだけ付ける", () => {
+    expect(searchHref(conditions({ text: "a", sort: "newest" }), 1)).toBe("/search?q=a&sort=newest");
+    expect(searchHref(conditions({ sort: "oldest" }), 1)).toBe("/search?sort=oldest");
   });
 
   test("条件がなければ検索のパスだけ", () => {
-    expect(searchHref({ text: "", kinds: [], tags: [] }, 1)).toBe("/search");
+    expect(searchHref(conditions({}), 1)).toBe("/search");
   });
 });
 
