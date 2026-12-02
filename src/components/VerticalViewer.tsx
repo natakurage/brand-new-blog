@@ -181,7 +181,23 @@ export default function VerticalViewer({ title, toolbar, end, children }: {
       slides = [];
       body.scrollTo({ left: -starts[index], behavior: "instant" });
       setPage({ index, count: starts.length });
-      if (!slide || index === previous || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (!slide || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        hideNextPage();
+        return;
+      }
+      if (index === previous) {
+        // 最初や最後のページからめくろうとしたときは、その向きに少しだけ動いて戻り、これ以上めくれないことを伝える
+        if (target !== index) {
+          const offset = Math.sign(target - index) * 24;
+          const bounce = [...body.children].map((child) => child.animate(
+            [{ transform: "none" }, { transform: `translateX(${offset}px)` }, { transform: "none" }],
+            { duration: 250, easing: "ease-out" },
+          ));
+          slides = bounce;
+          Promise.all(bounce.map((animation) => animation.finished)).then(() => {
+            slides = [];
+          }, () => {});
+        }
         hideNextPage();
         return;
       }
