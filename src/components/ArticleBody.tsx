@@ -24,7 +24,8 @@ function isElementOfType<T extends ElementType>(node: React.ReactNode, tagName: 
 }
 
 // verticalReadable なら、縦書きのための印（縦中横）を付ける
-export default function ArticleBody({ content, className, verticalReadable = false }: {
+export default function ArticleBody({ id, content, className, verticalReadable = false }: {
+  id?: string;
   content: string;
   className?: string;
   verticalReadable?: boolean;
@@ -145,7 +146,8 @@ export default function ArticleBody({ content, className, verticalReadable = fal
         {content}
       </Markdown>
   );
-  return <div className={`prose max-w-none wrap-break-word ${className}`}>{body}</div>;
+  // 見出しへ飛んだとき、上に固定したナビバー（h-16）に隠れないようにする
+  return <div id={id} className={`prose max-w-none wrap-break-word prose-headings:scroll-mt-20 ${className}`}>{body}</div>;
 }
 async function BodyImage({ src, alt }: { src: string; alt: string }) {
   const asset = await repositories.images.assetOf(src);

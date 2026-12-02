@@ -14,6 +14,7 @@ import ListNavigator from "@/components/ListNavigator";
 import { navigationsFor } from "@/lib/site/navigation";
 import ShareButtons from "@/components/ShareButtons";
 import ArticleBody from "@/components/ArticleBody";
+import FloatingToc from "@/components/FloatingToc";
 import HeaderTime from "@/components/HeaderTime";
 import TagList from "@/components/TagList";
 import HeaderAuthor from "@/components/HeaderAuthor";
@@ -30,6 +31,8 @@ import { describe } from "@/lib/model/excerpt";
 
 export const ensureStatic = "navigation";
 export const instant = false;
+
+const BODY_ID = "article-body";
 
 export async function generateMetadata(props: PageProps<"/articles/[slug]">) {
   const params = parseParams(SlugParams, await props.params);
@@ -120,7 +123,8 @@ export default async function ArticlePage(props: PageProps<"/articles/[slug]">) 
             <ContentWarning key={index} warningContent={warningContent} />
           ))
         }
-        <article>
+        <article className="relative">
+          <FloatingToc bodyId={BODY_ID} />
           {
             post.mainImage && (
               <Image
@@ -152,10 +156,10 @@ export default async function ArticlePage(props: PageProps<"/articles/[slug]">) 
                   toolbar={<VerticalListNavigator navigations={navigations} placement="toolbar" />}
                   end={<VerticalListNavigator navigations={navigations} placement="end" />}
                 >
-                  <ArticleBody content={post.content} verticalReadable className="my-12 sm:my-24" />
+                  <ArticleBody id={BODY_ID} content={post.content} verticalReadable className="my-12 sm:my-24" />
                 </VerticalViewer>
               )
-              : <ArticleBody content={post.content} className="my-12 sm:my-24" />
+              : <ArticleBody id={BODY_ID} content={post.content} className="my-12 sm:my-24" />
           }
           <footer className="space-y-5">
             <Suspense>

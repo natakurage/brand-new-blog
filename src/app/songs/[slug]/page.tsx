@@ -17,6 +17,7 @@ import { FaExternalLinkAlt, FaFileSignature } from "react-icons/fa";
 import ShareButtons from "@/components/ShareButtons";
 import { getYouTubeId, isYouTube } from "@/components/LinkProcessor";
 import ArticleBody from "@/components/ArticleBody";
+import FloatingToc from "@/components/FloatingToc";
 import HLSAudioPlayer from "@/components/HLSAudioPlayer";
 import HeaderTime from "@/components/HeaderTime";
 import TagList from "@/components/TagList";
@@ -30,6 +31,8 @@ import { describe } from "@/lib/model/excerpt";
 
 export const ensureStatic = "navigation";
 export const instant = false;
+
+const BODY_ID = "song-body";
 
 export async function generateMetadata(props: PageProps<"/songs/[slug]">) {
   const params = parseParams(SlugParams, await props.params);
@@ -172,7 +175,8 @@ export default async function SongPage(props: PageProps<"/songs/[slug]">) {
     <>
       <JsonLD song={song} />
       <div className="space-y-5">
-        <article className="space-y-5">
+        <article className="relative space-y-5">
+          <FloatingToc bodyId={BODY_ID} />
           <header className="space-y-5">
             <h1 className="text-4xl font-bold">{song.title}</h1>
             <div>by {song.artist.join(", ")}</div>
@@ -209,7 +213,7 @@ export default async function SongPage(props: PageProps<"/songs/[slug]">) {
               <DownloadLinkTable urls={song.url} />
             </section>
           }
-          <ArticleBody content={song.content} />
+          <ArticleBody id={BODY_ID} content={song.content} />
           {
             song.credit.length > 0 && <ul className="text-right">
               {
