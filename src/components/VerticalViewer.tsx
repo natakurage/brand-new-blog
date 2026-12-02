@@ -289,7 +289,7 @@ export default function VerticalViewer({ title, toolbar, end, children }: {
 
   return (
     <>
-      <button ref={openButtonRef} type="button" className="btn btn-sm" onClick={() => reflectInUrl(true)}>
+      <button ref={openButtonRef} type="button" className="btn btn-sm mt-5" onClick={() => reflectInUrl(true)}>
         縦書きで読む
       </button>
       <div
