@@ -46,8 +46,16 @@ describe("hrefIn", () => {
 
 describe("searchHref", () => {
   test("検索語をクエリとしてエンコードし、1ページ目は page を付けない", () => {
-    expect(searchHref("C# & C++", 1)).toBe("/search?q=C%23+%26+C%2B%2B");
-    expect(searchHref("a", 2)).toBe("/search?q=a&page=2");
+    expect(searchHref({ text: "C# & C++", kinds: [] }, 1)).toBe("/search?q=C%23+%26+C%2B%2B");
+    expect(searchHref({ text: "a", kinds: [] }, 2)).toBe("/search?q=a&page=2");
+  });
+
+  test("種類は選んだ順によらず決まった順に並べ、空の検索語は付けない", () => {
+    expect(searchHref({ text: "", kinds: ["album", "article"] }, 1)).toBe("/search?kind=article&kind=album");
+  });
+
+  test("条件がなければ検索のパスだけ", () => {
+    expect(searchHref({ text: "", kinds: [] }, 1)).toBe("/search");
   });
 });
 

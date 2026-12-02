@@ -1,6 +1,6 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
-import type { ArticleListQuery, PageRequest, ReadContext, Repositories, SlugLookup } from "@/lib/model/repository";
+import type { ArticleListQuery, PageRequest, ReadContext, Repositories, SearchQuery, SlugLookup } from "@/lib/model/repository";
 import type { Addressable, ArticleMeta, EntryOf, Kind } from "@/lib/model/types";
 import { containingTag, documentTag, documentsIn, kindTag, siteSettingsTag, taggedTag, tagsFor, type Taggable } from "./cacheTags";
 import { source } from "./source";
@@ -64,15 +64,6 @@ async function articleAddresses() {
   return source.article.addresses(await readContext());
 }
 
-async function searchArticleAddresses(text: string) {
-  return source.article.searchAddresses(text, await readContext());
-}
-
-// 検索語ごとの結果は再利用されにくく、本文の変更でも結果が変わるため、キャッシュしない
-async function searchArticles(text: string, page: PageRequest) {
-  return source.article.search(text, page, await readContext());
-}
-
 async function listSongs(page: PageRequest) {
   "use cache";
   const result = await source.song.list(page, await readContext());
@@ -127,6 +118,15 @@ async function taggedAddresses(tagSlug: string) {
   return source.tag.taggedAddresses(tagSlug, await readContext());
 }
 
+// 検索条件ごとの結果は再利用されにくく、本文の変更でも結果が変わるため、キャッシュしない
+async function search(query: SearchQuery, page: PageRequest) {
+  return source.search.search(query, page, await readContext());
+}
+
+async function searchAddresses(query: SearchQuery) {
+  return source.search.addresses(query, await readContext());
+}
+
 async function imageAssetOf(url: string) {
   "use cache";
   cacheLife("days");
@@ -157,9 +157,7 @@ export const repositories: SiteRepositories = {
     ...slugLookupOf("article"),
     list: listArticles,
     related: relatedArticles,
-    search: searchArticles,
     addresses: articleAddresses,
-    searchAddresses: searchArticleAddresses,
   },
   song: { ...slugLookupOf("song"), list: listSongs, addresses: songAddresses },
   postList: {
@@ -173,6 +171,7 @@ export const repositories: SiteRepositories = {
     containing: albumsContaining,
   },
   tag: { ...slugLookupOf("tag"), tagged: taggedItems, taggedAddresses },
+  search: { search, addresses: searchAddresses },
   images: { assetOf: imageAssetOf, urlFor: imageUrlFor },
   siteSettings: { get: getSiteSettings },
 };

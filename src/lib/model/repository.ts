@@ -5,6 +5,7 @@ import type {
   ArticleMeta,
   ArticleSummary,
   BlogPost,
+  ContentKind,
   ContentSummary,
   EntryOf,
   GlobalSettings,
@@ -32,6 +33,12 @@ export type PageRequest = { page: number; size: number };
 // preview が true なら下書きを含めて読む
 export type ReadContext = { preview: boolean };
 
+// text が空なら語で絞らない。kinds が空ならすべての種類を探す
+export type SearchQuery = {
+  text: string;
+  kinds: ContentKind[];
+};
+
 export type ArticleListQuery = {
   page: PageRequest;
   slugs?: string[];
@@ -52,10 +59,8 @@ export interface ArticleRepository extends SlugLookup<BlogPost> {
   list(query: ArticleListQuery, ctx: ReadContext): Promise<Page<ArticleSummary>>;
   // タグを共有する記事を、article 自身を除いて返す
   related(article: ArticleMeta, limit: number, ctx: ReadContext): Promise<ArticleSummary[]>;
-  search(text: string, page: PageRequest, ctx: ReadContext): Promise<Page<ArticleSummary>>;
-  // 一覧・検索に当たるものすべての識別子を、同じ順に返す。本文などを取らないので軽い
+  // 一覧に当たるものすべての識別子を、同じ順に返す。本文などを取らないので軽い
   addresses(ctx: ReadContext): Promise<Addressable[]>;
-  searchAddresses(text: string, ctx: ReadContext): Promise<Addressable[]>;
 }
 
 export interface SongRepository extends SlugLookup<Song>, PagedList<SongSummary> {
@@ -74,6 +79,12 @@ export interface TagRepository extends SlugLookup<Tag> {
   // 種類を問わず、新しい順に混ぜて返す
   tagged(tagSlug: string, page: PageRequest, ctx: ReadContext): Promise<Page<ContentSummary>>;
   taggedAddresses(tagSlug: string, ctx: ReadContext): Promise<Addressable[]>;
+}
+
+export interface SearchRepository {
+  // 種類を問わず、新しい順に混ぜて返す
+  search(query: SearchQuery, page: PageRequest, ctx: ReadContext): Promise<Page<ContentSummary>>;
+  addresses(query: SearchQuery, ctx: ReadContext): Promise<Addressable[]>;
 }
 
 export interface ImageRepository {
@@ -95,6 +106,7 @@ export interface Repositories extends SlugLookups {
   postList: PostListRepository;
   album: AlbumRepository;
   tag: TagRepository;
+  search: SearchRepository;
   images: ImageRepository;
   siteSettings: SiteSettingsRepository;
 }

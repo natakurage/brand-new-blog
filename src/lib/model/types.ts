@@ -149,6 +149,8 @@ export const isContentKind = (kind: Kind): kind is ContentKind => kindTraits[kin
 export const isItemKind = (kind: Kind): kind is ItemKind => kindTraits[kind].item;
 export const isWorkKind = (kind: Kind): kind is WorkKind => kindTraits[kind].work;
 
+export const contentKinds = kinds.filter(isContentKind);
+
 export const itemKinds = kinds.filter(isItemKind);
 
 export const hasDigest = <T extends ContentBase>(value: T): value is Extract<T, Digest> => "excerpt" in value;

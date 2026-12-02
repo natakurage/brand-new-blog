@@ -1,21 +1,25 @@
 import { Suspense } from "react";
-import * as v from "valibot";
 import ItemList from "@/components/ItemList";
 import SearchForm from "@/components/SearchForm";
 import { repositories } from "@/lib/data/repositories";
-import { PageNumber, parseSearchParams } from "@/lib/site/params";
-import { searchHref, searchQueryParam } from "@/lib/site/href";
+import type { SearchQuery } from "@/lib/model/repository";
+import { parseSearchQuery } from "@/lib/site/params";
+import { searchHref } from "@/lib/site/href";
 
-const SearchParams = v.object({
-  [searchQueryParam]: v.optional(v.pipe(v.string(), v.trim())),
-  page: v.optional(PageNumber),
-});
+const hasCondition = ({ text, kinds }: SearchQuery): boolean => text !== "" || kinds.length > 0;
+
+const headingOf = (query: SearchQuery): string => {
+  if (query.text) {
+    return `“${query.text}”の検索結果`;
+  }
+  return hasCondition(query) ? "検索結果" : "検索";
+};
 
 export async function generateMetadata(props: PageProps<"/search">) {
-  const { q } = parseSearchParams(SearchParams, await props.searchParams);
+  const { query } = parseSearchQuery(await props.searchParams);
   const data = await repositories.siteSettings.get();
   return {
-    title: (q ? `"${q}"の検索結果` : "検索") + " - " + data.siteName,
+    title: headingOf(query) + " - " + data.siteName,
     robots: {
       index: false
     }
@@ -40,32 +44,33 @@ function SearchFallback() {
 }
 
 async function SearchResults(props: Pick<PageProps<"/search">, "searchParams">) {
-  const { q, page: pageNum = 1 } = parseSearchParams(SearchParams, await props.searchParams);
-  if (!q) {
+  const { query, page } = parseSearchQuery(await props.searchParams);
+  if (!hasCondition(query)) {
     return (
       <div className="space-y-4">
-        <h1 className="text-3xl font-bold">検索</h1>
-        <SearchForm />
-        <p className="my-4">検索語を入力してください。</p>
+        <h1 className="text-3xl font-bold">{headingOf(query)}</h1>
+        <SearchForm query={query} />
+        <p className="my-4">検索語を入力するか、種類を選んでください。</p>
       </div>
     );
   }
   const data = await repositories.siteSettings.get();
-  const { items: posts, total } = await repositories.article.search(q, { page: pageNum, size: data.itemsPerPage });
+  const { items, total } = await repositories.search.search(query, { page, size: data.itemsPerPage });
   return (
     <div className="space-y-4">
-      <h1 className="text-3xl font-bold">&ldquo;{q}&rdquo;の検索結果</h1>
-      <SearchForm q={q} />
+      <h1 className="text-3xl font-bold">{headingOf(query)}</h1>
+      <SearchForm query={query} />
       {
-        posts.length === 0
-          ? <p className="my-4">記事が見つかりません。</p>
+        items.length === 0
+          ? <p className="my-4">条件に合うものが見つかりません。</p>
           : <ItemList
-              hrefFor={(n) => searchHref(q, n)}
-              items={posts}
+              hrefFor={(n) => searchHref(query, n)}
+              items={items}
               total={total}
-              page={pageNum}
+              page={page}
               limit={data.itemsPerPage}
-              allItems={await repositories.article.searchAddresses(q)}
+              showKind
+              allItems={await repositories.search.addresses(query)}
             />
       }
     </div>

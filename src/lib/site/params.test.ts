@@ -1,5 +1,5 @@
 import { describe, expect, test, vi } from "vitest";
-import { PageParams, parseParams, parseSearchParams, SlugPageParams } from "./params";
+import { PageParams, parseParams, parseSearchParams, parseSearchQuery, SlugPageParams } from "./params";
 import * as v from "valibot";
 
 vi.mock("next/navigation", () => ({
@@ -28,5 +28,25 @@ describe("parseSearchParams", () => {
     const Query = v.object({ q: v.optional(v.string()) });
     const query = { q: "x", utm_source: "y" };
     expect(parseSearchParams(Query, query)).toEqual({ q: "x" });
+  });
+});
+
+describe("parseSearchQuery", () => {
+  test("クエリがなければ、条件なしの1ページ目", () => {
+    expect(parseSearchQuery({})).toEqual({ query: { text: "", kinds: [] }, page: 1 });
+  });
+
+  test("検索語は前後の空白を除く", () => {
+    expect(parseSearchQuery({ q: "  夢 " }).query.text).toBe("夢");
+  });
+
+  test("種類は1つでも繰り返しでも配列にし、重複を除いて決まった順に並べる", () => {
+    expect(parseSearchQuery({ kind: "song" }).query.kinds).toEqual(["song"]);
+    expect(parseSearchQuery({ kind: ["album", "article", "album"] }).query.kinds).toEqual(["article", "album"]);
+  });
+
+  test("知らない種類やタグは notFound", () => {
+    expect(() => parseSearchQuery({ kind: "unknown" })).toThrow("notFound");
+    expect(() => parseSearchQuery({ kind: "tag" })).toThrow("notFound");
   });
 });

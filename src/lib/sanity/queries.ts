@@ -1,5 +1,7 @@
 import { defineQuery } from "next-sanity";
+import type { ContentKind } from "@/lib/model/types";
 import { sanityTypeOf } from "./kinds";
+import { searchFieldsOf } from "./search";
 
 // 省略する条件には null を渡す（GROQ は渡されていないパラメータを参照するとエラーになる）
 // slug のない文書は存在しないものとして扱う。参照は辿る前に絞る（辿った後の [条件] は配列でなく各要素に掛かる）
@@ -14,6 +16,12 @@ const postListProjection = /* groq */ `{ ..., "tags": tags[${refHasSlug}]->, "po
 const albumProjection = /* groq */ `{ ..., "tags": tags[${refHasSlug}]->, "tracks": tracks[${refHasSlug}]->${songProjection} }`;
 const addressProjection = /* groq */ `{ _type, "slug": slug.current }`;
 const collectionSummaryProjection = /* groq */ `{ ..., "tags": tags[${refHasSlug}]-> }`;
+// 種類の混ざった一覧の項目。種類ごとの一覧の項目と同じ形にする
+const contentSummaryProjection = /* groq */ `{
+    ...,
+    "tags": tags[${refHasSlug}]->,
+    _type == "${sanityTypeOf.article}" => { "image": image.asset->${imageAssetProjection} }
+  }`;
 
 const articleFilter = /* groq */ `_type == "${sanityTypeOf.article}" && ${hasSlug}
   && ($slugs == null || slug.current in $slugs)
@@ -29,16 +37,8 @@ export const articleListQuery = defineQuery(`{
 export const relatedArticlesQuery = defineQuery(`*[_type == "${sanityTypeOf.article}" && ${hasSlug} && slug.current != $slug && count((tags[]->slug.current)[@ in $tagSlugs]) > 0]
     | order(_createdAt desc) [0...$limit]${articleProjection}`);
 
-const articleSearchFilter = /* groq */ `_type == "${sanityTypeOf.article}" && ${hasSlug} && [title, body] match text::query($search)`;
-
 export const articleAddressesQuery = defineQuery(`*[${articleFilter}] | order(_createdAt desc)${addressProjection}`);
 
-export const articleSearchAddressesQuery = defineQuery(`*[${articleSearchFilter}] | order(_createdAt desc)${addressProjection}`);
-
-export const articleSearchQuery = defineQuery(`{
-  "items": *[${articleSearchFilter}] | order(_createdAt desc) [$start...$end]${articleProjection},
-  "total": count(*[${articleSearchFilter}])
-}`);
 
 export const articleSlugsQuery = defineQuery(`*[_type == "${sanityTypeOf.article}" && ${hasSlug}].slug.current`);
 
@@ -83,11 +83,7 @@ export const tagSlugsQuery = defineQuery(`*[_type == "${sanityTypeOf.tag}" && ${
 const taggedFilter = /* groq */ `${hasSlug} && $tagSlug in tags[]->slug.current`;
 
 export const taggedListQuery = defineQuery(`{
-  "items": *[${taggedFilter}] | order(_createdAt desc) [$start...$end]{
-    ...,
-    "tags": tags[${refHasSlug}]->,
-    _type == "${sanityTypeOf.article}" => { "image": image.asset->${imageAssetProjection} }
-  },
+  "items": *[${taggedFilter}] | order(_createdAt desc) [$start...$end]${contentSummaryProjection},
   "total": count(*[${taggedFilter}])
 }`);
 
@@ -103,3 +99,16 @@ export const siteSettingsQuery = defineQuery(`*[_type == "globalSettings"][0]{
 export const linkListsQuery = defineQuery(`*[_type == "linkList" && id.current in $ids]{ ..., "item": item[]-> }`);
 
 export const taggedAddressesQuery = defineQuery(`*[${taggedFilter}] | order(_createdAt desc)${addressProjection}`);
+
+// $types は Sanity の型名の配列。$search が null なら語で絞らない
+const textMatch = (Object.entries(searchFieldsOf) as [ContentKind, string[]][])
+  .map(([kind, fields]) => `(_type == "${sanityTypeOf[kind]}" && [${fields.join(", ")}] match text::query($search))`)
+  .join(" || ");
+const searchFilter = /* groq */ `_type in $types && ${hasSlug} && ($search == null || ${textMatch})`;
+
+export const searchQuery = defineQuery(`{
+  "items": *[${searchFilter}] | order(_createdAt desc) [$start...$end]${contentSummaryProjection},
+  "total": count(*[${searchFilter}])
+}`);
+
+export const searchAddressesQuery = defineQuery(`*[${searchFilter}] | order(_createdAt desc)${addressProjection}`);

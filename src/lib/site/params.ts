@@ -1,5 +1,8 @@
 import * as v from "valibot";
 import { notFound } from "next/navigation";
+import type { SearchQuery } from "@/lib/model/repository";
+import { contentKinds } from "@/lib/model/types";
+import { searchKindParam, searchQueryParam } from "./href";
 
 export const PageNumber = v.pipe(v.string(), v.regex(/^[1-9]\d*$/), v.transform(Number));
 
@@ -30,3 +33,20 @@ export const PageParams = v.strictObject({ page: PageNumber });
 export const SlugParams = v.strictObject({ slug: SlugParam });
 
 export const SlugPageParams = v.strictObject({ slug: SlugParam, page: PageNumber });
+
+// 同じキーを繰り返したクエリは配列で届く
+const OneOrMany = v.pipe(v.union([v.string(), v.array(v.string())]), v.transform((value) => [value].flat()));
+
+const SearchParams = v.object({
+  [searchQueryParam]: v.optional(v.pipe(v.string(), v.trim()), ""),
+  [searchKindParam]: v.optional(
+    v.pipe(OneOrMany, v.array(v.picklist(contentKinds)), v.transform((kinds) => contentKinds.filter((k) => kinds.includes(k)))),
+    [],
+  ),
+  page: v.optional(PageNumber, "1"),
+});
+
+export const parseSearchQuery = (input: v.InferInput<typeof SearchParams>): { query: SearchQuery; page: number } => {
+  const { [searchQueryParam]: text, [searchKindParam]: kinds, page } = parseSearchParams(SearchParams, input);
+  return { query: { text, kinds }, page };
+};

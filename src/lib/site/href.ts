@@ -1,4 +1,6 @@
+import type { SearchQuery } from "@/lib/model/repository";
 import {
+  contentKinds,
   isItemKind,
   isWorkKind,
   type Addressable,
@@ -102,6 +104,8 @@ export const searchPath = "/search";
 
 export const searchQueryParam = "q";
 
+export const searchKindParam = "kind";
+
 export const rssPath = "/rss";
 
 export const sitemapPath = "/sitemap.xml";
@@ -144,10 +148,18 @@ export const sitePagePathOf = (href: string, origin: string): string | null => {
 // サイト全体の OG 画像（app/opengraph-image.tsx）
 export const siteOgImagePath = `/${ogImageSegment}`;
 
-export const searchHref = (q: string, n: number): string => {
-  const params = new URLSearchParams({ [searchQueryParam]: q });
+// 同じ条件が同じ URL になるよう、種類は決まった順に並べる
+export const searchHref = ({ text, kinds }: SearchQuery, n: number): string => {
+  const params = new URLSearchParams();
+  if (text) {
+    params.set(searchQueryParam, text);
+  }
+  for (const kind of contentKinds.filter((k) => kinds.includes(k))) {
+    params.append(searchKindParam, kind);
+  }
   if (n !== 1) {
     params.set("page", String(n));
   }
-  return `${searchPath}?${params}`;
+  const query = params.toString();
+  return query ? `${searchPath}?${query}` : searchPath;
 };
