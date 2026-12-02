@@ -9,6 +9,7 @@ import type { MusicAlbum, WithContext } from "schema-dts";
 import { licenseUrl } from "@/lib/model/license";
 import { ORIGIN } from "@/lib/config";
 import { absoluteUrlOf, hrefOf, ogImageHref, pageHref } from "@/lib/site/href";
+import BuiltAt from "@/components/BuiltAt";
 import { hasPage, pageOf } from "@/lib/site/pagination";
 import { pageMetadata } from "@/lib/site/metadata";
 import { describe } from "@/lib/model/excerpt";
@@ -96,6 +97,9 @@ export default async function AlbumPage(props: PageProps<"/albums/[slug]/page/[p
         <h1 className="text-3xl font-bold">アルバム &ldquo;{album.title}&rdquo;</h1>
         <div>{album.artist.join(", ")}</div>
         <p className="text-sm">{album.description}</p>
+        <div className="flex justify-end text-sm text-base-content/70">
+          <BuiltAt kind={album.kind} slug={album.slug} />
+        </div>
         <ItemList
           hrefFor={(n) => pageHref(hrefOf(album), n)}
           items={songs}

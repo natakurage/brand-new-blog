@@ -4,6 +4,7 @@ import ItemList from "@/components/ItemList";
 import { repositories } from "@/lib/data/repositories";
 import { notFound } from "next/navigation";
 import { hrefOf, pageHref } from "@/lib/site/href";
+import BuiltAt from "@/components/BuiltAt";
 import { hasPage, pageOf } from "@/lib/site/pagination";
 import { pageMetadata } from "@/lib/site/metadata";
 import { describe } from "@/lib/model/excerpt";
@@ -55,6 +56,9 @@ export default async function ListsPage(props: PageProps<"/lists/[slug]/page/[pa
     <div className="space-y-4">
       <h1 className="text-3xl font-bold">記事リスト &ldquo;{list.title}&rdquo;</h1>
       <p className="text-sm">{list.description}</p>
+      <div className="flex justify-end text-sm text-base-content/70">
+        <BuiltAt kind={list.kind} slug={list.slug} />
+      </div>
       <ItemList
         hrefFor={(n) => pageHref(hrefOf(list), n)}
         items={posts}
