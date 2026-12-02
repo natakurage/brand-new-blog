@@ -48,7 +48,7 @@ export type ArticleListQuery = {
 
 export interface SlugLookup<T> {
   findBySlug(slug: string, ctx: ReadContext): Promise<T | null>;
-  // 静的生成用。公開済みのもののみを返す
+  // 静的生成用。公開済みのもののみを、重複なく返す
   allSlugs(): Promise<string[]>;
 }
 

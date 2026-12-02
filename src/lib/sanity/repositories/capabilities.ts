@@ -14,8 +14,9 @@ export const slugLookup = <E, T>(
     return entry ? map(entry) : null;
   },
 
+  // Sanity は slug の重複を防がないので、同じ slug は1つにまとめる
   async allSlugs() {
-    return clientFor({ preview: false }).fetch<string[]>(slugsQuery);
+    return [...new Set(await clientFor({ preview: false }).fetch<string[]>(slugsQuery))];
   },
 });
 
