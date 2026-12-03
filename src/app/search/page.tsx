@@ -73,19 +73,16 @@ async function SearchResults(props: Pick<PageProps<"/search">, "searchParams">) 
     <div className="space-y-4">
       <h1 className="text-3xl font-bold">{headingOf(conditions)}</h1>
       <SearchForm conditions={conditions} tags={tags} />
-      {
-        items.length === 0
-          ? <p className="my-4">条件に合うものが見つかりません。</p>
-          : <ItemList
-              hrefFor={(n) => searchHref(conditions, n)}
-              items={items}
-              total={total}
-              page={page}
-              limit={data.itemsPerPage}
-              showKind
-              allItems={await repositories.search.addresses(query)}
-            />
-      }
+      <ItemList
+        hrefFor={(n) => searchHref(conditions, n)}
+        items={items}
+        total={total}
+        page={page}
+        limit={data.itemsPerPage}
+        showKind
+        allItems={await repositories.search.addresses(query)}
+        emptyMessage="条件に合うものが見つかりません。"
+      />
     </div>
   );
 }

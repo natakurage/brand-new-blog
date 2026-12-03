@@ -110,6 +110,7 @@ export default async function AlbumPage(props: PageProps<"/albums/[slug]/page/[p
           context={album}
           allItems={album.items}
           showDate={false}
+          emptyMessage="このアルバムにはまだ曲がありません。"
         />
       </div>
     </>

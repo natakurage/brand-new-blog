@@ -67,6 +67,7 @@ export default async function ListsPage(props: PageProps<"/lists/[slug]/page/[pa
         limit={data.itemsPerPage}
         context={list}
         allItems={items}
+        emptyMessage="このリストにはまだ記事がありません。"
       />
     </div>
   );

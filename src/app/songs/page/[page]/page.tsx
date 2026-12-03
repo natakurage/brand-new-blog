@@ -39,6 +39,7 @@ export default async function SongsPage(props: PageProps<"/songs/page/[page]">) 
         total={total}
         limit={data.itemsPerPage}
         allItems={await repositories.song.addresses()}
+        emptyMessage="まだ曲がありません。"
       />
     </div>
   );

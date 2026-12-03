@@ -23,20 +23,25 @@ interface ItemListProps {
   showExporter?: boolean;
   // 一覧の全項目。渡すと、書き出しで表示中の項目とすべての項目を選べる
   allItems?: Addressable[];
+  // 項目が1つもないときに、一覧の代わりに出す文
+  emptyMessage: string;
 }
 
 export default function ItemList(
   { hrefFor, items, total, page, limit, context,
     showDate = true, showLength = true, showKind = false,
-    showCount = true, showExporter = true, allItems,
+    showCount = true, showExporter = true, allItems, emptyMessage,
   }: ItemListProps
 ) {
+  if (items.length === 0) {
+    return <p className="my-4">{emptyMessage}</p>;
+  }
   const maxPages = pageCount(total, limit);
   const currentNum = items.length + (page - 1) * limit;
   return (
     <div className="space-y-8">
       <div className="flex flex-wrap items-center justify-between">
-        {total > 0 && showCount && (
+        {showCount && (
           <p className="text-sm text-base-content/70">
             {currentNum} / {total} 件
           </p>

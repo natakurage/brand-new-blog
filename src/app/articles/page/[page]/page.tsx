@@ -39,6 +39,7 @@ export default async function ArticlesPage(props: PageProps<"/articles/page/[pag
         total={total}
         limit={data.itemsPerPage}
         allItems={await repositories.article.addresses()}
+        emptyMessage="まだ記事がありません。"
       />
     </div>
   );

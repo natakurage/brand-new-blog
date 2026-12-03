@@ -32,7 +32,7 @@ export default async function AlbumsPage(props: PageProps<"/albums/page/[page]">
   return (
     <div className="space-y-4">
       <h1 className="text-3xl font-bold">アルバム一覧</h1>
-      <ItemList hrefFor={(n) => pageHref(indexHref("album"), n)} items={items} total={total} page={pageNum} limit={data.itemsPerPage} />
+      <ItemList hrefFor={(n) => pageHref(indexHref("album"), n)} items={items} total={total} page={pageNum} limit={data.itemsPerPage} emptyMessage="まだアルバムがありません。" />
     </div>
   );
 }

@@ -32,7 +32,7 @@ export default async function ListsPage(props: PageProps<"/lists/page/[page]">) 
   return (
     <div className="space-y-4">
       <h1 className="text-3xl font-bold">記事リスト一覧</h1>
-      <ItemList hrefFor={(n) => pageHref(indexHref("postList"), n)} items={items} total={total} page={pageNum} limit={data.itemsPerPage} />
+      <ItemList hrefFor={(n) => pageHref(indexHref("postList"), n)} items={items} total={total} page={pageNum} limit={data.itemsPerPage} emptyMessage="まだ記事リストがありません。" />
     </div>
   );
 }

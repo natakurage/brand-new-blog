@@ -45,12 +45,8 @@ export default async function TagPage(props: PageProps<"/tags/[slug]/page/[page]
     <div className="space-y-4">
       { tag.contentWarning && <ContentWarning warningContent={tag.contentWarning} /> }
       <h1 className="text-3xl font-bold">タグ #{tag.name} がつけられたページ</h1>
-      {
-        items.length === 0
-          ? <p className="my-4">このタグがつけられたページはありません。</p>
-          : <ItemList hrefFor={(n) => pageHref(hrefOf(tag), n)} items={items} total={total} page={pageNum} limit={data.itemsPerPage} showKind
-            allItems={await repositories.tag.taggedAddresses(tag.slug)} />
-      }
+      <ItemList hrefFor={(n) => pageHref(hrefOf(tag), n)} items={items} total={total} page={pageNum} limit={data.itemsPerPage} showKind
+        allItems={await repositories.tag.taggedAddresses(tag.slug)} emptyMessage="このタグがつけられたページはありません。" />
     </div>
   );
 }
