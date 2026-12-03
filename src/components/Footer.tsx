@@ -1,6 +1,6 @@
 import Link from "@/components/Link";
 import { repositories } from "@/lib/data/repositories";
-import { FaXTwitter, FaGithub, FaBluesky, FaYoutube, FaKey } from "react-icons/fa6";
+import { FaXTwitter, FaGithub, FaBluesky, FaYoutube, FaKey, FaLink } from "react-icons/fa6";
 import { IoIosGlobe } from "react-icons/io";
 import AvatarIcon from "./AvatarIcon";
 import { GiOstrich } from "react-icons/gi";
@@ -18,11 +18,11 @@ function SocialIcon({ site, href }: { site: string; href: string }) {
     ["Nostr (njump.me)", <GiOstrich key={"Nostr"} size={24} />],
   ]);
   return (
-    icons.has(site) && <Link
+    <Link
       href={href}
       aria-label={site}
     >
-      {icons.get(site)}
+      {icons.get(site) ?? <FaLink size={24} />}
     </Link>
   );
 }
