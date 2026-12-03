@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { MdClose, MdContentCopy } from "react-icons/md";
 import { PiExport } from "react-icons/pi";
 import useClipboard from "@/app/hooks/useClipboard";
@@ -37,6 +37,9 @@ export default function ListExporter(
   { origin, pageItems, allItems }: { origin: string; pageItems: Addressable[]; allItems?: Addressable[] }
 ) {
   const modalRef = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
+  const outputId = useId();
+  const formatNoteId = useId();
   const [scope, setScope] = useState<Scope>("page");
   const canChooseScope = !!allItems && allItems.length > pageItems.length;
   const items = canChooseScope && scope === "all" ? allItems : pageItems;
@@ -63,19 +66,19 @@ export default function ListExporter(
   return (
     <>
       <CopyNoticeToast notice={notice} />
-      <dialog ref={modalRef} className="modal">
+      <dialog ref={modalRef} className="modal" aria-labelledby={titleId}>
         <div className="modal-box">
           <form method="dialog">
-            <button className="btn btn-sm btn-circle btn-ghost absolute right-2 top-2">
+            <button className="btn btn-sm btn-circle btn-ghost absolute right-2 top-2" aria-label="閉じる">
               <MdClose size={24} />
             </button>
           </form>
           <form className="flex flex-col space-y-1">
-            <h2 className="text-2xl font-bold mb-4">URL一覧をエクスポート</h2>
+            <h2 id={titleId} className="text-2xl font-bold mb-4">URL一覧をエクスポート</h2>
             {
-              canChooseScope && <>
-                <h3 className="font-bold">範囲</h3>
-                <div className="flex flex-wrap gap-2 mb-4">
+              canChooseScope && <fieldset className="flex flex-col space-y-1 mb-4">
+                <legend><h3 className="font-bold">範囲</h3></legend>
+                <div className="flex flex-wrap gap-2">
                   {
                     (["page", "all"] as const).map((s) => (
                       <label className="w-full flex items-center gap-2" key={s}>
@@ -91,12 +94,12 @@ export default function ListExporter(
                     ))
                   }
                 </div>
-              </>
+              </fieldset>
             }
             {
-              canChooseFormat && <>
-                <h3 className="font-bold">{rawKindsLabel}のフォーマット</h3>
-                <p className="text-sm text-base-content/70">{rawKindsLabel}以外は通常のURLで書き出します。</p>
+              canChooseFormat && <fieldset className="flex flex-col space-y-1" aria-describedby={formatNoteId}>
+                <legend><h3 className="font-bold">{rawKindsLabel}のフォーマット</h3></legend>
+                <p id={formatNoteId} className="text-sm text-base-content/70">{rawKindsLabel}以外は通常のURLで書き出します。</p>
                 <div className="flex flex-wrap gap-2">
                   {
                     (["normal", "txt", "md"] as const).map((f) => (
@@ -113,9 +116,10 @@ export default function ListExporter(
                     ))
                   }
                 </div>
-              </>
+              </fieldset>
             }
-            <h3 className="font-bold mt-4">区切り文字</h3>
+            <fieldset className="flex flex-col space-y-1 mt-4">
+              <legend><h3 className="font-bold">区切り文字</h3></legend>
               <div className="flex flex-wrap gap-2">
               {
                 (["newline", "comma", "space"] as const).map((s) => (
@@ -131,13 +135,15 @@ export default function ListExporter(
                   </label>
                 ))
               }
-            </div>
+              </div>
+            </fieldset>
           </form>
           <div className="mt-4">
             <div className="flex items-center justify-between mb-2">
-            <h3 className="font-bold">エクスポートされたURL</h3>
+            <h3 id={outputId} className="font-bold">エクスポートされたURL</h3>
               <button
                 className="btn btn-sm btn-ghost btn-circle"
+                aria-label="URLをコピー"
                 onClick={(e) => handleCopy(e)}
               >
                 <MdContentCopy size={20} className="inline mr-2" />
@@ -147,6 +153,7 @@ export default function ListExporter(
               className="w-full h-40 p-2 border rounded"
               value={exportedContent()}
               readOnly
+              aria-labelledby={outputId}
             />
           </div>
         </div>
