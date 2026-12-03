@@ -7,4 +7,12 @@ export const kindLabels: Record<ContentKind, string> = {
   album: "アルバム",
 };
 
-export const kindsLabel = (kinds: readonly ContentKind[]): string => kinds.map((kind) => kindLabels[kind]).join("・");
+export const metaLabels = {
+  length: "Length",
+  readingTime: "Reading Time",
+  published: "Published",
+  updated: "Updated",
+  built: "Built",
+} as const;
+
+export const kindsLabel =(kinds: readonly ContentKind[]): string => kinds.map((kind) => kindLabels[kind]).join("・");

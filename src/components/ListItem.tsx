@@ -4,7 +4,7 @@ import TagList from "./TagList";
 import { FaRegHourglass, FaRulerHorizontal } from "react-icons/fa6";
 import { hasDigest, isWork, type ContentSummary } from "@/lib/model/types";
 import { hrefIn, hrefOf } from "@/lib/site/href";
-import { kindLabels } from "@/lib/site/labels";
+import { kindLabels, metaLabels } from "@/lib/site/labels";
 import type { Addressable } from "@/lib/model/types";
 import { CALENDAR } from "@/lib/config";
 import { describe } from "@/lib/model/excerpt";
@@ -26,21 +26,22 @@ export default function ListItem(
       </h2>
       <p>{digest ? digest.excerpt : describe(item)}</p>
       <TagList tags={item.tags} />
+      {/* カード全体を覆うリンクより上に出して、ホバーで tooltip が出るようにする */}
       <div className="flex flex-row gap-4 mt-2 justify-end text-sm text-base-content/70">
       {
-        showLength && digest && <div className="flex flex-row gap-1">
+        showLength && digest && <div className="flex flex-row gap-1 tooltip z-10" data-tip={metaLabels.length}>
           <FaRulerHorizontal className="my-auto" />
           {digest.length}文字
         </div>
       }
       {
-        showLength && digest && <div className="flex flex-row gap-1">
+        showLength && digest && <div className="flex flex-row gap-1 tooltip z-10" data-tip={metaLabels.readingTime}>
           <FaRegHourglass className="my-auto" />
           {digest.readingMinutes}分
         </div>
       }
       {
-        showDate && createdAt && <div className="flex flex-row gap-1">
+        showDate && createdAt && <div className="flex flex-row gap-1 tooltip z-10" data-tip={metaLabels.published}>
           <MdAccessTime className="my-auto" />
           <time dateTime={createdAt.toISOString()}>{CALENDAR.date(createdAt)}</time>
         </div>
