@@ -58,7 +58,7 @@ export function NavBar({
         <div className="drawer drawer-end">
           <input id="my-drawer" type="checkbox" checked={open} onChange={(e) => setOpen(e.target.checked)} className="drawer-toggle" />
           <div className="drawer-content">
-            <label htmlFor="my-drawer" className="btn btn-square btn-ghost" aria-label="メニューを開く">
+            <label htmlFor="my-drawer" className="drawer-button btn btn-square btn-ghost" aria-label="メニューを開く">
               <GiHamburgerMenu size={24} />
             </label>
           </div>
