@@ -10,20 +10,21 @@ import { CALENDAR } from "@/lib/config";
 import { describe } from "@/lib/model/excerpt";
 
 export default function ListItem(
-  { item, context, showLength = true, showDate = true, showKind = false }:
-  { item: ContentSummary; context?: Addressable; showLength?: boolean; showDate?: boolean; showKind?: boolean }
+  { item, context, showLength = true, showDate = true, showKind = false, headingLevel = 2 }:
+  { item: ContentSummary; context?: Addressable; showLength?: boolean; showDate?: boolean; showKind?: boolean; headingLevel?: 2 | 3 }
 ) {
+  const Heading = headingLevel === 2 ? "h2" : "h3";
   const digest = hasDigest(item) ? item : undefined;
   const createdAt = isWork(item) ? item.createdAt : undefined;
   return (
     <article className="relative p-4 shadow-lg hover:bg-base-content/20 hover:shadow-xl rounded-lg wrap-break-word">
       {showKind && <span className="badge badge-sm badge-outline mb-1">{kindLabels[item.kind]}</span>}
-      <h2 className="text-xl font-bold">
+      <Heading className="text-xl font-bold">
         {/* 見出しの文字をリンクにし、押せる範囲を疑似要素でカード全体に広げる。タイトルを読み上げるのは1回だけになる */}
         <Link href={context ? hrefIn(item, context) : hrefOf(item)} className="after:absolute after:inset-0 after:z-1">
           {item.title}
         </Link>
-      </h2>
+      </Heading>
       <p>{digest ? digest.excerpt : describe(item)}</p>
       <TagList tags={item.tags} />
       {/* カード全体を覆うリンクより上に出して、ホバーで tooltip が出るようにする */}

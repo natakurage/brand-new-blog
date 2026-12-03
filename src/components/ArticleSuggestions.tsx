@@ -16,7 +16,7 @@ function Suggestions({ title, posts }: { title: string; posts: ArticleSummary[] 
       <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {posts.map((post) => (
           <li key={post.slug}>
-            <ListItem item={post} showDate={true} showLength={true} />
+            <ListItem item={post} showDate={true} showLength={true} headingLevel={3} />
           </li>
         ))}
       </ul>
