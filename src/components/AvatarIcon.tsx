@@ -17,7 +17,7 @@ export default function AvatarIcon({ donate, donateURL, avatar, size }: {
     />
   ) : null;
   return (
-    <div className="tooltip" data-tip={donate}>
+    <div className={donate ? "tooltip" : undefined} data-tip={donate || undefined}>
       <div className="avatar">
         <div className="relative ring-primary hover:ring-secondary ring-offset-base-100 rounded-full ring-4 ring-offset-0" style={{ width: size }}>
           {

@@ -121,9 +121,11 @@ export default function ArticleBody({ id, content, className = "", verticalReada
                 <blockquote>
                   {content}
                 </blockquote>
-                <figcaption className="italic text-right">
-                  {source}
-                </figcaption>
+                {
+                  source && <figcaption className="italic text-right">
+                    {source}
+                  </figcaption>
+                }
               </figure>
             );
           },

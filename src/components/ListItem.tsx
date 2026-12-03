@@ -16,6 +16,7 @@ export default function ListItem(
   const Heading = headingLevel === 2 ? "h2" : "h3";
   const digest = hasDigest(item) ? item : undefined;
   const createdAt = isWork(item) ? item.createdAt : undefined;
+  const summary = digest ? digest.excerpt : describe(item);
   return (
     <article className="relative p-4 shadow-lg hover:bg-base-content/20 hover:shadow-xl rounded-lg wrap-break-word">
       {showKind && <span className="badge badge-sm badge-outline mb-1">{kindLabels[item.kind]}</span>}
@@ -25,7 +26,7 @@ export default function ListItem(
           {item.title}
         </Link>
       </Heading>
-      <p>{digest ? digest.excerpt : describe(item)}</p>
+      {summary && <p>{summary}</p>}
       <TagList tags={item.tags} />
       {/* カード全体を覆うリンクより上に出して、ホバーで tooltip が出るようにする */}
       <div className="flex flex-row gap-4 mt-2 justify-end text-sm text-base-content/70">

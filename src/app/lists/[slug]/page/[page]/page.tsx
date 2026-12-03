@@ -55,7 +55,7 @@ export default async function ListsPage(props: PageProps<"/lists/[slug]/page/[pa
   return (
     <div className="space-y-4">
       <h1 className="text-3xl font-bold">記事リスト &ldquo;{list.title}&rdquo;</h1>
-      <p className="text-sm">{list.description}</p>
+      {list.description && <p className="text-sm">{list.description}</p>}
       <div className="flex justify-end text-sm text-base-content/70">
         <BuiltAt kind={list.kind} slug={list.slug} />
       </div>

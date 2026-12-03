@@ -164,6 +164,7 @@ export default async function SongPage(props: PageProps<"/songs/[slug]">) {
   }
 
   const { youtube_url, mp3_url, flac_url, other_urls } = separate_urls(song.url);
+  const artists = song.artist.join(", ");
   const downloadable = !!(mp3_url || flac_url);
 
   const lyrics = song.lyrics && lyricsMarkdown(song.lyrics);
@@ -179,25 +180,27 @@ export default async function SongPage(props: PageProps<"/songs/[slug]">) {
           <FloatingToc bodyId={BODY_ID} />
           <header className="space-y-5">
             <h1 className="text-4xl font-bold">{song.title}</h1>
-            <div>by {song.artist.join(", ")}</div>
+            {artists && <div>by {artists}</div>}
             <TagList tags={song.tags} />
             <div className="text-sm flex flex-wrap">
               <HeaderTime item={song} className="ms-auto" />
             </div>
           </header>
           { youtube_url && <YouTubePlayer vid={getYouTubeId(youtube_url) || ""} /> }
-          <ul>
-            {
-              other_urls.map((url) => (
-                <li key={url} className="text-sm text-primary-text flex flex-row">
-                  <FaExternalLinkAlt />
-                  <Link href={url}>
-                    {url}
-                  </Link>
-                </li>
-              ))
-            }
-          </ul>
+          {
+            other_urls.length > 0 && <ul>
+              {
+                other_urls.map((url) => (
+                  <li key={url} className="text-sm text-primary-text flex flex-row">
+                    <FaExternalLinkAlt />
+                    <Link href={url}>
+                      {url}
+                    </Link>
+                  </li>
+                ))
+              }
+            </ul>
+          }
           {
             song.streamUrl && <section className="space-y-2">
               <h2 className="text-2xl font-bold"><MdMusicNote className="my-auto inline" />ここで全部聴く</h2>

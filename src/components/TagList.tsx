@@ -3,6 +3,9 @@ import { hrefOf } from "@/lib/site/href";
 import { Tag } from "@/lib/model/types";
 
 export default function TagList({ tags, className = "" }:{ tags: Tag[], className?: string }) {
+  if (tags.length === 0) {
+    return null;
+  }
   return (
     <ul className={`flex gap-2 flex-wrap ${className} relative z-10`}>
     {

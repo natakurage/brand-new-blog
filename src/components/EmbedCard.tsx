@@ -44,7 +44,12 @@ function PreviewCard({ url, meta }: { url: string; meta: LinkCardData }) {
         <h2 className="card-title line-clamp-2">
           <Link href={url} className="after:absolute after:inset-0">{meta.metadata.title}</Link>
         </h2>
-        <p className="line-clamp-1 min-h-5">{meta.metadata.description}</p>
+        {
+          // 説明のないカードも同じ高さにそろえる
+          meta.metadata.description
+            ? <p className="line-clamp-1 min-h-5">{meta.metadata.description}</p>
+            : <div className="min-h-5" />
+        }
         <div className="flex gap-1 justify-end">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -80,8 +85,8 @@ function EmbedCardSkeleton() {
     <div className="card glass card-side card-compact bg-base-100 shadow-xl my-5 not-prose">
       <figure className="w-1/3 skeleton" />
       <div className="card-body flex-1">
-        <h2 className="card-title h-14 line-clamp-2 skeleton" />
-        <p className="h-5 skeleton" />
+        <div className="card-title h-14 line-clamp-2 skeleton" />
+        <div className="h-5 skeleton" />
         <div className="flex gap-1 justify-end">
           <div className="w-4 h-4 my-auto skeleton" />
           <span className="w-24 h-5 my-auto skeleton" />
