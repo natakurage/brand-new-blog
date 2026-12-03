@@ -12,7 +12,7 @@ interface HeaderTimeProps {
   className?: string;
 }
 
-export default function HeaderTime({ item, updatedAt, className }: HeaderTimeProps) {
+export default function HeaderTime({ item, updatedAt, className = "" }: HeaderTimeProps) {
   return (
       <div className={`text-base-content/70 space-y-2 ${className}`}>
       <div className="flex flex-row flex-wrap gap-2 justify-end">

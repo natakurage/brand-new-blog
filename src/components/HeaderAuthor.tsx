@@ -8,7 +8,7 @@ interface HeaderAuthorProps {
   className?: string;
 }
 
-export default function HeaderAuthor({ author, avatar, donate, donateURL, className }: HeaderAuthorProps) {
+export default function HeaderAuthor({ author, avatar, donate, donateURL, className = "" }: HeaderAuthorProps) {
   return (
     <div className={`flex flex-row gap-3 items-center ${className}`}>
       <AvatarIcon

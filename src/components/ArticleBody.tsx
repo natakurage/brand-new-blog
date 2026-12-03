@@ -24,7 +24,7 @@ function isElementOfType<T extends ElementType>(node: React.ReactNode, tagName: 
 }
 
 // verticalReadable なら、縦書きのための印（縦中横）を付ける
-export default function ArticleBody({ id, content, className, verticalReadable = false }: {
+export default function ArticleBody({ id, content, className = "", verticalReadable = false }: {
   id?: string;
   content: string;
   className?: string;
