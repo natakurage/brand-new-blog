@@ -7,7 +7,7 @@ import { rssPath } from "@/lib/site/href";
 export default function SideBar({ pages }: { pages?: LinkItem[] }) {
   return (
     <nav aria-label="メニュー" className="hidden md:block max-w-72">
-      <ul className="menu p-3 overflow-y-auto w-full bg-base-100 text-base-content bg-opacity-100">
+      <ul className="menu p-3 overflow-y-auto w-full bg-base-100 text-base-content">
       {
           pages?.map(({ name, href }) => (
             <li key={name}>

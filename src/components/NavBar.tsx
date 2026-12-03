@@ -65,7 +65,7 @@ export function NavBar({
           <div className="drawer-side">
             <label htmlFor="my-drawer" aria-label="メニューを閉じる" className="drawer-overlay"></label>
             <nav aria-label="メニュー" className="h-full">
-            <ul className="menu p-4 overflow-y-auto w-80 bg-base-100 text-base-content bg-opacity-100 h-full">
+            <ul className="menu p-4 overflow-y-auto w-80 bg-base-100 text-base-content h-full">
               {
                 navbarPages.map(({ name, href }) => (
                   <li key={name}>
