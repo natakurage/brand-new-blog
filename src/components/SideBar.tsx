@@ -10,7 +10,7 @@ export default function SideBar({ pages }: { pages?: LinkItem[] }) {
       <ul className="menu p-3 overflow-y-auto w-full bg-base-100 text-base-content">
       {
           pages?.map(({ name, href }) => (
-            <li key={name}>
+            <li key={`${name} ${href}`}>
               <Link href={href}>{name}</Link>
             </li>
           ))

@@ -60,7 +60,7 @@ export default function ListExporter(
 
   const handleCopy = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
-    copy(exportedContent(), "URLをコピーしました!");
+    copy(exportedContent(), "URLをコピーしました！");
   };
 
   return (

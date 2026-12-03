@@ -68,7 +68,7 @@ export function NavBar({
             <ul className="menu p-4 overflow-y-auto w-80 bg-base-100 text-base-content h-full">
               {
                 navbarPages.map(({ name, href }) => (
-                  <li key={name}>
+                  <li key={`${name} ${href}`}>
                     <Link
                       href={href}
                       onClick={() => setOpen(false)}

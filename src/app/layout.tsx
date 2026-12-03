@@ -38,7 +38,7 @@ export default async function RootLayout({
       <body>
         <ThemeProvider>
           <NextTopLoader
-            color="#ED5126"
+            color="var(--color-primary)"
           />
           <NavBar
             topLogo={data.topLogo}

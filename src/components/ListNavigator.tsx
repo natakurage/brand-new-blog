@@ -35,7 +35,7 @@ export default function ListNavigator({ navigations }: { navigations: ListNaviga
             <span className="flex-1">{truncate(prev.title, 20)}</span>
           </Link>
           :
-          <button className="join-item invisible flex-1 flex-nowrap" />
+          <div className="join-item invisible flex-1 flex-nowrap" />
         }
         {
           next ? <Link
@@ -46,7 +46,7 @@ export default function ListNavigator({ navigations }: { navigations: ListNaviga
           <MdNavigateNext size={24} />
         </Link>
         :
-        <button className="join-item invisible flex-1 flex-nowrap" />
+        <div className="join-item invisible flex-1 flex-nowrap" />
         }
       </div>
     </nav>

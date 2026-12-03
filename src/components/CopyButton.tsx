@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useId, useRef } from "react";
 import { MdContentCopy } from "react-icons/md";
 import useClipboard from "@/app/hooks/useClipboard";
 import CopyNoticeToast from "./CopyNoticeToast";
@@ -8,11 +8,14 @@ import CopyNoticeToast from "./CopyNoticeToast";
 // 全文は fullTextHref から取得する。本文をページのデータに重ねて持たないため
 export default function CopyButton({ url, fullTextHref, className }: { url: string, fullTextHref?: string, className?: string }) {
   const popoverRef = useRef<HTMLUListElement | null>(null);
+  const popoverId = useId();
+  // アンカー名は CSS の識別子なので、useId の記号を除く
+  const anchorName = `--copy-${popoverId.replace(/[^\w-]/g, "")}`;
   const { copy, notice } = useClipboard();
 
   const copyUrl = () => {
     closePopover();
-    copy(url, "URLをコピーしました!");
+    copy(url, "URLをコピーしました！");
   };
 
   const copyFullText = (href: string) => {
@@ -23,7 +26,7 @@ export default function CopyButton({ url, fullTextHref, className }: { url: stri
       }
       return new Blob([await response.text()], { type: "text/plain" });
     });
-    copy(text, "全文をコピーしました!");
+    copy(text, "全文をコピーしました！");
   };
 
   const closePopover = () => {
@@ -37,17 +40,17 @@ export default function CopyButton({ url, fullTextHref, className }: { url: stri
       <CopyNoticeToast notice={notice} />
       <button
         aria-label="コピー"
-        popoverTarget="copy-popover"
+        popoverTarget={popoverId}
         className={className}
-        style={{ anchorName: "--anchor-1"}}
+        style={{ anchorName }}
       >
         <MdContentCopy size={24} />
       </button>
       <ul
         ref={popoverRef}
-        id="copy-popover"
+        id={popoverId}
         popover="auto"
-        style={{ positionAnchor: "--anchor-1" }}
+        style={{ positionAnchor: anchorName }}
         className="dropdown dropdown-end menu p-2 shadow bg-base-100 rounded-box w-52"
       >
         <li>
