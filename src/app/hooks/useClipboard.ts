@@ -9,6 +9,8 @@ export default function useClipboard() {
   const { set: hideLater } = useTimeout(() => setNotice(null), 3000);
 
   const copy = async (data: string | Promise<Blob>, successMessage: string) => {
+    // 同じ通知が続くと中身が変わらず、2回目が読み上げられない
+    setNotice(null);
     try {
       await (typeof data === "string"
         ? navigator.clipboard.writeText(data)

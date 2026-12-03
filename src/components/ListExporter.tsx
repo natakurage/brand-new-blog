@@ -65,8 +65,9 @@ export default function ListExporter(
 
   return (
     <>
-      <CopyNoticeToast notice={notice} />
       <dialog ref={modalRef} className="modal" aria-labelledby={titleId}>
+        {/* 開いている間は外側が読み上げの対象から外れるので、通知はダイアログの中に置く */}
+        <CopyNoticeToast notice={notice} />
         <div className="modal-box">
           <form method="dialog">
             <button className="btn btn-sm btn-circle btn-ghost absolute right-2 top-2" aria-label="閉じる">
