@@ -4,7 +4,7 @@ import Link from "@/components/Link";
 import { GiHamburgerMenu } from "react-icons/gi";
 import SearchBar from "./SearchBar";
 import { useState } from "react";
-import { MdComputer, MdDarkMode, MdLightMode, MdRssFeed } from "react-icons/md";
+import { MdCheck, MdComputer, MdDarkMode, MdLightMode, MdRssFeed } from "react-icons/md";
 import Image from "next/image";
 import { useTheme } from "next-themes";
 import { useMounted } from "@/app/hooks/useMounted";
@@ -55,7 +55,8 @@ export function NavBar({
             {
               (Object.keys(themeLabels) as Theme[]).map((value) => (
                 <li key={value}>
-                  <button type="button" onClick={() => setTheme(value)}>
+                  <button type="button" aria-current={theme === value || undefined} onClick={() => setTheme(value)}>
+                    <MdCheck size={16} className={theme === value ? "" : "invisible"} />
                     {themeLabels[value]}
                   </button>
                 </li>
