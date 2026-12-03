@@ -7,7 +7,8 @@ import ItemList from "@/components/ItemList";
 import StructuredData from "@/components/StructuredData";
 import type { MusicAlbum, WithContext } from "schema-dts";
 import { licenseUrl } from "@/lib/model/license";
-import { ORIGIN } from "@/lib/config";
+import { CALENDAR, ORIGIN } from "@/lib/config";
+import Credit from "@/components/Credit";
 import { absoluteUrlOf, hrefOf, ogImageHref, pageHref } from "@/lib/site/href";
 import BuiltAt from "@/components/BuiltAt";
 import { hasPage, pageOf } from "@/lib/site/pagination";
@@ -111,6 +112,15 @@ export default async function AlbumPage(props: PageProps<"/albums/[slug]/page/[p
           allItems={album.items}
           showDate={false}
           emptyMessage="このアルバムにはまだ曲がありません。"
+        />
+        <Credit
+          workType="アルバム"
+          title={album.title}
+          artists={album.artist}
+          url={absoluteUrlOf(album, ORIGIN)}
+          year={CALENDAR.year(album.createdAt)}
+          additionalInfo={album.credit}
+          license={album.license}
         />
       </div>
     </>
