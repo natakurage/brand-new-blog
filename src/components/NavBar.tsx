@@ -33,9 +33,9 @@ export function NavBar({
       <div className="flex-1">
         <Link href="/" className="btn btn-ghost text-xl font-mono">
           {topLogo && (
-            <Image src={topLogo.url} alt="site logo" width={topLogo.width} height={topLogo.height} sizes="48px" className="w-12 h-auto" />
+            <Image src={topLogo.url} alt="" width={topLogo.width} height={topLogo.height} sizes="48px" className="w-12 h-auto" />
           )}
-          <span className="hidden sm:block">{siteName}</span>
+          <span className="sr-only sm:not-sr-only">{siteName}</span>
           {isDevelopment && <span className="badge badge-accent ml-2">DEV MODE</span>}
         </Link>
       </div>
