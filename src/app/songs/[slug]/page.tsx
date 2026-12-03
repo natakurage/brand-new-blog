@@ -2,6 +2,7 @@ import Link from "@/components/Link";
 import { parseParams, SlugParams } from "@/lib/site/params";
 import { notFound } from "next/navigation";
 import Markdown from "react-markdown";
+import MarkdownLink from "@/components/MarkdownLink";
 import { MdMusicNote, MdDownload } from "react-icons/md";
 import StructuredData from "@/components/StructuredData";
 import { Song } from "@/lib/model/types";
@@ -235,7 +236,7 @@ export default async function SongPage(props: PageProps<"/songs/[slug]">) {
             song.lyrics && <section className="space-y-2">
               <h2 className="text-2xl font-bold">Lyrics</h2>
                 <div className="prose wrap-break-word">
-                  <Markdown>
+                  <Markdown components={{ a: MarkdownLink }}>
                     {lyrics}
                   </Markdown>
                 </div>

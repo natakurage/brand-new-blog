@@ -11,6 +11,7 @@ import { ElementType, isValidElement, ReactElement, ComponentProps, Children } f
 import Image from "next/image";
 import { isElement } from "hast-util-is-element";
 import LinkProcessor from "./LinkProcessor";
+import MarkdownLink from "./MarkdownLink";
 import { repositories } from "@/lib/data/repositories";
 import "katex/dist/katex.min.css";
 import CopyCodeButton from "./CopyCodeButton";
@@ -44,6 +45,7 @@ export default function ArticleBody({ id, content, className = "", verticalReada
         rehypePlugins={verticalReadable ? [rehypeSlug, rehypeTateChuYoko, rehypeKatex] : [rehypeSlug, rehypeKatex]}
         remarkRehypeOptions={footnoteLabels}
         components={{
+          a: MarkdownLink,
           img: ({ src, alt, title }) => {
             if (typeof src !== "string") {
               return <span>Invalid image</span>;

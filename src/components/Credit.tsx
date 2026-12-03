@@ -1,5 +1,6 @@
 import Link from "@/components/Link";
 import Markdown from "react-markdown";
+import MarkdownLink from "./MarkdownLink";
 import type { CcLicenseId, License } from "@/lib/model/license";
 import { ccLicenses } from "@/lib/model/license";
 import Image from "next/image";
@@ -69,7 +70,7 @@ function LicenseNotice({ license, ...rest }: LicenseNoticeProps) {
     case "custom":
       return (
         <div className="prose wrap-break-word">
-          <Markdown>{license.text}</Markdown>
+          <Markdown components={{ a: MarkdownLink }}>{license.text}</Markdown>
         </div>
       );
     case "unspecified":
