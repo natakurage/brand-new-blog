@@ -1,4 +1,4 @@
-import type { CopyNotice } from "@/app/hooks/useClipboard";
+import type { CopyNotice } from "@/hooks/useClipboard";
 
 // 読み上げは場所の中身の変化を伝えるので、通知がないときも場所は置いておく。ボタンと同じく段落の中にも置かれるので span にする
 export default function CopyNoticeToast({ notice }: { notice: CopyNotice | null }) {

@@ -2,7 +2,7 @@
 
 import { useId, useRef } from "react";
 import { MdContentCopy } from "react-icons/md";
-import useClipboard from "@/app/hooks/useClipboard";
+import useClipboard from "@/hooks/useClipboard";
 import CopyNoticeToast from "@/components/CopyNoticeToast";
 
 // 全文は fullTextHref から取得する。本文をページのデータに重ねて持たないため

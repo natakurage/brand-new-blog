@@ -2,7 +2,7 @@
 
 import Hls from "hls.js";
 import { useEffect, useRef } from "react";
-import { useMounted } from "@/app/hooks/useMounted";
+import { useMounted } from "@/hooks/useMounted";
 
 const canPlayHls = () => Hls.isSupported() || document.createElement("audio").canPlayType("application/vnd.apple.mpegurl") !== "";
 

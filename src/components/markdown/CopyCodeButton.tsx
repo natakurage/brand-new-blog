@@ -1,7 +1,7 @@
 "use client";
 
 import { MdContentCopy } from "react-icons/md";
-import useClipboard from "@/app/hooks/useClipboard";
+import useClipboard from "@/hooks/useClipboard";
 import CopyNoticeToast from "@/components/CopyNoticeToast";
 
 export default function CopyCodeButton({
