@@ -1,4 +1,4 @@
-import AvatarIcon from "./AvatarIcon";
+import AvatarIcon from "@/components/layout/AvatarIcon";
 
 interface HeaderAuthorProps {
   author: string;

@@ -1,4 +1,4 @@
-import ItemList from "@/components/ItemList";
+import ItemList from "@/components/list/ItemList";
 import { parseParams, PageParams } from "@/lib/site/params";
 import { repositories } from "@/lib/data/repositories";
 import { indexHref, pageHref } from "@/lib/site/href";

@@ -1,5 +1,5 @@
 import Link from "@/components/Link";
-import SearchBar from "@/components/SearchBar";
+import SearchBar from "@/components/search/SearchBar";
 import { MdRssFeed } from "react-icons/md";
 import { LinkItem } from "@/lib/model/types";
 import { rssPath } from "@/lib/site/href";

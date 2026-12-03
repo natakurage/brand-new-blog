@@ -4,7 +4,7 @@ import type { CcLicenseId } from "@/lib/model/license";
 import { ccLicenses } from "@/lib/model/license";
 import { MdContentCopy } from "react-icons/md";
 import useClipboard from "@/app/hooks/useClipboard";
-import CopyNoticeToast from "./CopyNoticeToast";
+import CopyNoticeToast from "@/components/CopyNoticeToast";
 
 interface LicenseInfo {
   workType: string;

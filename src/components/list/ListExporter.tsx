@@ -4,7 +4,7 @@ import { useId, useRef, useState } from "react";
 import { MdClose, MdContentCopy } from "react-icons/md";
 import { PiExport } from "react-icons/pi";
 import useClipboard from "@/app/hooks/useClipboard";
-import CopyNoticeToast from "./CopyNoticeToast";
+import CopyNoticeToast from "@/components/CopyNoticeToast";
 import { absoluteUrlOf, hasRawFormats, rawHref } from "@/lib/site/href";
 import { kindsLabel } from "@/lib/site/labels";
 import { itemKinds, type Addressable } from "@/lib/model/types";

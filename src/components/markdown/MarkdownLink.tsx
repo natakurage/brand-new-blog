@@ -3,7 +3,7 @@ import type { ExtraProps } from "react-markdown";
 import { FaExternalLinkAlt } from "react-icons/fa";
 import { ORIGIN } from "@/lib/config";
 import { isExternalHref } from "@/lib/site/href";
-import Link from "./Link";
+import Link from "@/components/Link";
 
 // markdown の中のリンクも Link を通すため、react-markdown の components.a に渡す。
 // node は markdown の木なので DOM には渡さない。href のない a は印としての意味しかないので、中身だけ出す。

@@ -63,7 +63,7 @@ const nextConfig = {
             {
                 hostname: "cdn.sanity.io"
             },
-            // react-tweet のアイコン・画像（components/TweetEmbed.tsx）
+            // react-tweet のアイコン・画像（components/markdown/TweetEmbed.tsx）
             {
                 hostname: "pbs.twimg.com"
             }

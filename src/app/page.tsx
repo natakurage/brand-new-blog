@@ -1,4 +1,4 @@
-import ItemList from "@/components/ItemList";
+import ItemList from "@/components/list/ItemList";
 import { repositories } from "@/lib/data/repositories";
 import StructuredData from "@/components/StructuredData";
 import type { WebSite, WithContext } from "schema-dts";

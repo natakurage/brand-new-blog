@@ -1,6 +1,6 @@
 import Link from "@/components/Link";
 import Markdown from "react-markdown";
-import MarkdownLink from "./MarkdownLink";
+import MarkdownLink from "@/components/markdown/MarkdownLink";
 import type { CcLicenseId, License } from "@/lib/model/license";
 import { ccLicenses } from "@/lib/model/license";
 import Image from "next/image";

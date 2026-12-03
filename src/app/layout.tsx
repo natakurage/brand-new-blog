@@ -1,12 +1,12 @@
-import { NavBar } from "@/components/NavBar";
+import { NavBar } from "@/components/layout/NavBar";
 import "./globals.css";
-import { Footer } from "@/components/Footer";
+import { Footer } from "@/components/layout/Footer";
 import { repositories } from "@/lib/data/repositories";
 import NextTopLoader from "nextjs-toploader";
 import { ThemeProvider } from "next-themes";
 import { isPreview } from "@/lib/data/preview";
-import PreviewWarning from "@/components/PreviewWarning";
-import SideBar from "@/components/SideBar";
+import PreviewWarning from "@/components/layout/PreviewWarning";
+import SideBar from "@/components/layout/SideBar";
 import { ORIGIN } from "@/lib/config";
 import { siteAlternateTypes, siteOpenGraph } from "@/lib/site/metadata";
 import { PreviewTools } from "@/lib/data/source";

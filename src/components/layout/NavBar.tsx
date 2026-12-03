@@ -2,7 +2,7 @@
 
 import Link from "@/components/Link";
 import { GiHamburgerMenu } from "react-icons/gi";
-import SearchBar from "./SearchBar";
+import SearchBar from "@/components/search/SearchBar";
 import { useState } from "react";
 import { MdCheck, MdComputer, MdDarkMode, MdLightMode, MdRssFeed } from "react-icons/md";
 import Image from "next/image";

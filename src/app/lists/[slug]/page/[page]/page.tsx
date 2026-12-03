@@ -1,10 +1,10 @@
 import { cache } from "react";
 import { parseParams, SlugPageParams } from "@/lib/site/params";
-import ItemList from "@/components/ItemList";
+import ItemList from "@/components/list/ItemList";
 import { repositories } from "@/lib/data/repositories";
 import { notFound } from "next/navigation";
 import { hrefOf, pageHref } from "@/lib/site/href";
-import BuiltAt from "@/components/BuiltAt";
+import BuiltAt from "@/components/work/BuiltAt";
 import { hasPage, pageOf } from "@/lib/site/pagination";
 import { pageMetadata } from "@/lib/site/metadata";
 import { describe } from "@/lib/model/excerpt";

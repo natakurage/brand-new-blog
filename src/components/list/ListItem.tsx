@@ -1,6 +1,6 @@
 import Link from "@/components/Link";
 import { MdAccessTime } from "react-icons/md";
-import TagList from "./TagList";
+import TagList from "@/components/work/TagList";
 import { FaRegHourglass, FaRulerHorizontal } from "react-icons/fa6";
 import { hasDigest, isWork, type ContentSummary } from "@/lib/model/types";
 import { hrefIn, hrefOf } from "@/lib/site/href";

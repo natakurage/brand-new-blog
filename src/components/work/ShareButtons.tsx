@@ -1,6 +1,6 @@
 import Link from "@/components/Link";
 import { FaBluesky, FaLine, FaXTwitter } from "react-icons/fa6";
-import CopyButton from "@/components/CopyButton";
+import CopyButton from "./CopyButton";
 import { SiMisskey, SiHatenabookmark } from "react-icons/si";
 
 interface SocialButton {

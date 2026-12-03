@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import ItemList from "@/components/ItemList";
-import SearchForm from "@/components/SearchForm";
+import ItemList from "@/components/list/ItemList";
+import SearchForm from "@/components/search/SearchForm";
 import { repositories } from "@/lib/data/repositories";
 import { CALENDAR } from "@/lib/config";
 import { parseSearchConditions } from "@/lib/site/params";

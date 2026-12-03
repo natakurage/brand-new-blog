@@ -1,6 +1,6 @@
-import ItemList from "@/components/ItemList";
+import ItemList from "@/components/list/ItemList";
 import { parseParams, SlugPageParams } from "@/lib/site/params";
-import ContentWarning from "@/components/ContentWarning";
+import ContentWarning from "@/components/work/ContentWarning";
 import { repositories } from "@/lib/data/repositories";
 import { notFound } from "next/navigation";
 import { hrefOf, pageHref } from "@/lib/site/href";
