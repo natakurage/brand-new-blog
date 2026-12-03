@@ -205,7 +205,11 @@ export default async function SongPage(props: PageProps<"/songs/[slug]">) {
           {
             song.streamUrl && <section className="space-y-2">
               <h2 id={STREAM_HEADING_ID} className="text-2xl font-bold"><MdMusicNote className="my-auto inline" />ここで全部聴く</h2>
-              <HLSAudioPlayer url={song.streamUrl} labelledBy={STREAM_HEADING_ID} />
+              <HLSAudioPlayer
+                url={song.streamUrl}
+                labelledBy={STREAM_HEADING_ID}
+                unsupportedNotice={`このブラウザでは、ここで再生できません。${downloadable ? "下の Download から聴けます。" : ""}`}
+              />
             </section>
           }
           {

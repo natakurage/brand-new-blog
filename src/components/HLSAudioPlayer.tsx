@@ -2,9 +2,15 @@
 
 import Hls from "hls.js";
 import { useEffect, useRef } from "react";
+import { useMounted } from "@/app/hooks/useMounted";
 
-export default function HLSAudioPlayer({ url, labelledBy }: { url: string; labelledBy?: string }) {
+const canPlayHls = () => Hls.isSupported() || document.createElement("audio").canPlayType("application/vnd.apple.mpegurl") !== "";
+
+// unsupportedNotice は、HLS を再生できないブラウザで再生ボタンの代わりに出す
+export default function HLSAudioPlayer({ url, labelledBy, unsupportedNotice }: { url: string; labelledBy?: string; unsupportedNotice: string }) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  // サーバーでは判定できないので、描き終わるまではプレイヤーを出しておく
+  const supported = !useMounted() || canPlayHls();
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -24,11 +30,14 @@ export default function HLSAudioPlayer({ url, labelledBy }: { url: string; label
         audio.load();
       };
     }
-    console.error("HLS is not supported in this browser.");
   }, [url]);
 
   if (!url) {
     return <p>No URL provided.</p>;
+  }
+
+  if (!supported) {
+    return <p>{unsupportedNotice}</p>;
   }
 
   return (
