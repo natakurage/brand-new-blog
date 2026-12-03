@@ -93,7 +93,7 @@ function DownloadLinkTable({ urls }: { urls: string[] }) {
   ].flatMap(({ url, ...format }) => url ? [{ ...format, url }] : []);
 
   return (
-    <table className="table w-full text-center bg-base-100 text-base-content rounded-box border border-base-300">
+    <table className="table w-full text-center bg-base-100 text-base-content rounded-box border border-base-content/20">
       <thead>
         <tr>
           <th>Format</th>

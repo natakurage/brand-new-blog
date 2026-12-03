@@ -359,7 +359,7 @@ export default function VerticalViewer({ title, toolbar, end, children }: {
       >
         {
           open && (
-            <div className="flex h-12 items-center gap-3 border-b border-base-300 px-3">
+            <div className="flex h-12 items-center gap-3 border-b border-base-content/20 px-3">
               <p className="me-auto min-w-0 truncate text-sm font-bold">{title}</p>
               {toolbar}
               <div className="join shrink-0" role="group" aria-label="読み方">
