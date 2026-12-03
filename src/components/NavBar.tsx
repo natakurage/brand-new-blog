@@ -11,6 +11,9 @@ import { useMounted } from "@/app/hooks/useMounted";
 import { rssPath } from "@/lib/site/href";
 import type { ImageAsset } from "@/lib/model/types";
 
+const themeLabels = { light: "Light", dark: "Dark", system: "System Default" } as const;
+type Theme = keyof typeof themeLabels;
+
 export function NavBar({
   topLogo,
   siteName,
@@ -42,15 +45,22 @@ export function NavBar({
       {
         mounted &&
         <div className="dropdown dropdown-end">
-          <div tabIndex={0} role="button" className="btn" aria-label="テーマを切り替える">
+          <div tabIndex={0} role="button" className="btn" aria-label={`テーマを切り替える（今は ${themeLabels[theme as Theme] ?? theme}）`}>
             { theme === "light" && <MdLightMode size={24} /> }
             { theme === "dark" && <MdDarkMode size={24} /> }
             { theme === "system" && <MdComputer size={24} /> }
           </div>
-          <ul tabIndex={0} className="dropdown-content menu bg-base-100 rounded-box z-1 w-52 p-2 shadow">
-            <li><button type="button" onClick={() => setTheme("light")}>Light</button></li>
-            <li><button type="button" onClick={() => setTheme("dark")}>Dark</button></li>
-            <li><button type="button" onClick={() => setTheme("system")}>System Default</button></li>
+          {/* Safari はボタンを押してもフォーカスしないので、押したときにフォーカスを受けてメニューを開いたままにする。Tab では止めない */}
+          <ul tabIndex={-1} className="dropdown-content menu bg-base-100 rounded-box z-1 w-52 p-2 shadow">
+            {
+              (Object.keys(themeLabels) as Theme[]).map((value) => (
+                <li key={value}>
+                  <button type="button" onClick={() => setTheme(value)}>
+                    {themeLabels[value]}
+                  </button>
+                </li>
+              ))
+            }
           </ul>
         </div>
       }

@@ -33,6 +33,7 @@ export const ensureStatic = "navigation";
 export const instant = false;
 
 const BODY_ID = "song-body";
+const STREAM_HEADING_ID = "song-stream";
 
 export async function generateMetadata(props: PageProps<"/songs/[slug]">) {
   const params = parseParams(SlugParams, await props.params);
@@ -203,8 +204,8 @@ export default async function SongPage(props: PageProps<"/songs/[slug]">) {
           }
           {
             song.streamUrl && <section className="space-y-2">
-              <h2 className="text-2xl font-bold"><MdMusicNote className="my-auto inline" />ここで全部聴く</h2>
-              <HLSAudioPlayer url={song.streamUrl} />
+              <h2 id={STREAM_HEADING_ID} className="text-2xl font-bold"><MdMusicNote className="my-auto inline" />ここで全部聴く</h2>
+              <HLSAudioPlayer url={song.streamUrl} labelledBy={STREAM_HEADING_ID} />
             </section>
           }
           {

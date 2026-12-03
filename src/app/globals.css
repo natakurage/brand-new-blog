@@ -48,6 +48,12 @@
   --tw-prose-captions: color-mix(in oklab, var(--color-base-content) 70%, #0000);
 }
 
+/* daisyUI のメニューは、キーボードで止まった項目を背景を少し濃くするだけで示し、枠を消している */
+.menu li > :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
 @theme {
   --font-mincho: "YuMincho", "Yu Mincho", "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Noto Serif CJK JP", "Noto Serif JP", "Source Han Serif JP", serif;
 }

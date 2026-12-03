@@ -3,7 +3,7 @@
 import Hls from "hls.js";
 import { useEffect, useRef } from "react";
 
-export default function HLSAudioPlayer({ url }: { url: string }) {
+export default function HLSAudioPlayer({ url, labelledBy }: { url: string; labelledBy?: string }) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
@@ -32,7 +32,7 @@ export default function HLSAudioPlayer({ url }: { url: string }) {
   }
 
   return (
-    <audio ref={audioRef} controls className="w-full">
+    <audio ref={audioRef} controls className="w-full" aria-labelledby={labelledBy}>
       Your browser does not support the audio element.
     </audio>
   );

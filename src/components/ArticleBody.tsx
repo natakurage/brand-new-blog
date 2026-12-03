@@ -19,6 +19,13 @@ import { rehypeTateChuYoko } from "@/lib/site/tateChuYoko";
 
 const TOC_STRING = "_toc";
 
+// 既定は英語（"Footnotes"・"Back to reference 1"）。脚注の見出しは見えず、読み上げだけに使われる
+const footnoteLabels = {
+  footnoteLabel: "脚注",
+  footnoteBackLabel: (referenceIndex: number, rereferenceIndex: number) =>
+    `参照 ${referenceIndex + 1}${rereferenceIndex > 1 ? `-${rereferenceIndex}` : ""} に戻る`,
+};
+
 function isElementOfType<T extends ElementType>(node: React.ReactNode, tagName: T): node is ReactElement<ComponentProps<T>, T> {
   return isValidElement(node) && node.type === tagName;
 }
@@ -35,6 +42,7 @@ export default function ArticleBody({ id, content, className = "", verticalReada
       <Markdown
         remarkPlugins={[remarkGfm, remarkMath, [remarkFlexibleToc, { tocRef: tocResult }]]}
         rehypePlugins={verticalReadable ? [rehypeSlug, rehypeTateChuYoko, rehypeKatex] : [rehypeSlug, rehypeKatex]}
+        remarkRehypeOptions={footnoteLabels}
         components={{
           img: ({ src, alt, title }) => {
             if (typeof src !== "string") {

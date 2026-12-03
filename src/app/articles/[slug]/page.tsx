@@ -129,7 +129,7 @@ export default async function ArticlePage(props: PageProps<"/articles/[slug]">) 
             post.mainImage && (
               <Image
                 src={post.mainImage.url}
-                alt={post.title}
+                alt=""
                 width={post.mainImage.width}
                 height={post.mainImage.height}
                 sizes={contentImageSizes}
@@ -185,7 +185,8 @@ export default async function ArticlePage(props: PageProps<"/articles/[slug]">) 
             </section>
           </footer>
         </article>
-        <aside className="space-y-4" aria-label="こちらもおすすめ">
+        {/* 3つとも出ないときは、空のまとまりを残さない */}
+        <aside className="space-y-4 not-has-[section]:hidden" aria-label="こちらもおすすめ">
           {data.showRelatedPosts && <RelatedArticles post={post} />}
           {data.showNewPosts && <NewArticles post={post} />}
           {data.recommendedPosts.length > 0 && <RecommendedArticles post={post} slugs={data.recommendedPosts} />}
