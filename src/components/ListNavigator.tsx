@@ -21,7 +21,7 @@ export default function ListNavigator({ navigations }: { navigations: ListNaviga
   return (
     <nav aria-labelledby={headingId}>
       <h2 id={headingId} className="text-sm text-center text-base-content">
-        <Link href={href} className="link link-hover">
+        <Link href={href} className="link link-hover inline-block py-1">
           {title}
         </Link>
       </h2>

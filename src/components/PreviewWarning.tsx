@@ -13,7 +13,7 @@ export default async function PreviewWarning() {
   const data = await repositories.siteSettings.get();
   return (
     <div className="my-4 space-y-2">
-      <div role="alert" className="alert alert-warning">
+      <div className="alert alert-warning">
         <MdWarning size={24} />
         <span>
           このページはプレビューです！

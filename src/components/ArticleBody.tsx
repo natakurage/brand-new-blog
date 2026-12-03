@@ -42,7 +42,7 @@ export default function ArticleBody({ id, content, className = "", verticalReada
             }
             return (
               <figure>
-                <BodyImage key={src} src={src} alt={alt || "Article image"} />
+                <BodyImage key={src} src={src} alt={alt ?? ""} />
                 {
                   title && <figcaption className="italic text-center">{title}</figcaption>
                 }

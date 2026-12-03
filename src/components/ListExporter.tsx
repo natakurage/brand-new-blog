@@ -147,7 +147,7 @@ export default function ListExporter(
                 aria-label="URLをコピー"
                 onClick={(e) => handleCopy(e)}
               >
-                <MdContentCopy size={20} className="inline mr-2" />
+                <MdContentCopy size={20} />
               </button>
             </div>
             <textarea
@@ -159,7 +159,8 @@ export default function ListExporter(
           </div>
         </div>
         <form method="dialog" className="modal-backdrop">
-          <button>閉じる</button>
+          {/* 背景を押して閉じるためのもの。キーボードでは × と Esc で閉じられるので、Tab では止めない */}
+          <button tabIndex={-1}>閉じる</button>
         </form>
       </dialog>
       <button
