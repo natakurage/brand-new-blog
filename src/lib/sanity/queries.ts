@@ -1,6 +1,7 @@
 import { defineQuery } from "next-sanity";
 import type { SearchSort } from "@/lib/model/repository";
 import type { ContentKind } from "@/lib/model/types";
+import { digestSourceLength } from "@/lib/model/excerpt";
 import { sanityTypeOf } from "./kinds";
 import { searchFieldsOf } from "./search";
 
@@ -11,17 +12,31 @@ const hasSlug = /* groq */ `defined(slug.current)`;
 const refHasSlug = /* groq */ `defined(@->slug.current)`;
 
 const imageAssetProjection = /* groq */ `{ url, "width": metadata.dimensions.width, "height": metadata.dimensions.height }`;
+// 一覧の項目には本文を送らず、抜粋と文字数に要る原文の先頭と長さだけを送る（model の digestSourceOf と同じ値になる）。
+// GROQ の length() と string::split(s, "") はコードポイント単位。文字列の範囲 s[a...b] は null になるので使えない。
+// 欄ごとに同じ式を書かないよう、{ "text": 欄 } に続けて使う
+const digestSourceProjection = /* groq */ `{
+    "head": array::join(string::split(text, "")[0...${digestSourceLength}], ""),
+    "length": length(text)
+  }`;
+const articleSummaryFields = `"image": image.asset->${imageAssetProjection}, "body": null,
+    "digestSource": ({ "text": coalesce(body, "") })${digestSourceProjection}`;
+const songSummaryFields = `"description": null, "lyrics": null,
+    "digestSource": ({ "text": coalesce(description, "") })${digestSourceProjection}`;
 const articleProjection = /* groq */ `{ ..., "tags": tags[${refHasSlug}]->, "image": image.asset->${imageAssetProjection} }`;
+const articleSummaryProjection = /* groq */ `{ ..., "tags": tags[${refHasSlug}]->, ${articleSummaryFields} }`;
 const songProjection = /* groq */ `{ ..., "tags": tags[${refHasSlug}]-> }`;
-const postListProjection = /* groq */ `{ ..., "tags": tags[${refHasSlug}]->, "posts": posts[${refHasSlug}]->${articleProjection} }`;
-const albumProjection = /* groq */ `{ ..., "tags": tags[${refHasSlug}]->, "tracks": tracks[${refHasSlug}]->${songProjection} }`;
+const songSummaryProjection = /* groq */ `{ ..., "tags": tags[${refHasSlug}]->, ${songSummaryFields} }`;
+const postListProjection = /* groq */ `{ ..., "tags": tags[${refHasSlug}]->, "posts": posts[${refHasSlug}]->${articleSummaryProjection} }`;
+const albumProjection = /* groq */ `{ ..., "tags": tags[${refHasSlug}]->, "tracks": tracks[${refHasSlug}]->${songSummaryProjection} }`;
 const addressProjection = /* groq */ `{ _type, "slug": slug.current }`;
 const collectionSummaryProjection = /* groq */ `{ ..., "tags": tags[${refHasSlug}]-> }`;
 // 種類の混ざった一覧の項目。種類ごとの一覧の項目と同じ形にする
 const contentSummaryProjection = /* groq */ `{
     ...,
     "tags": tags[${refHasSlug}]->,
-    _type == "${sanityTypeOf.article}" => { "image": image.asset->${imageAssetProjection} }
+    _type == "${sanityTypeOf.article}" => { ${articleSummaryFields} },
+    _type == "${sanityTypeOf.song}" => { ${songSummaryFields} }
   }`;
 
 const articleFilter = /* groq */ `_type == "${sanityTypeOf.article}" && ${hasSlug}
@@ -31,12 +46,12 @@ const articleFilter = /* groq */ `_type == "${sanityTypeOf.article}" && ${hasSlu
 export const articleBySlugQuery = defineQuery(`*[_type == "${sanityTypeOf.article}" && slug.current == $slug][0]${articleProjection}`);
 
 export const articleListQuery = defineQuery(`{
-  "items": *[${articleFilter}] | order(_createdAt desc) [$start...$end]${articleProjection},
+  "items": *[${articleFilter}] | order(_createdAt desc) [$start...$end]${articleSummaryProjection},
   "total": count(*[${articleFilter}])
 }`);
 
 export const relatedArticlesQuery = defineQuery(`*[_type == "${sanityTypeOf.article}" && ${hasSlug} && slug.current != $slug && count((tags[]->slug.current)[@ in $tagSlugs]) > 0]
-    | order(_createdAt desc) [0...$limit]${articleProjection}`);
+    | order(_createdAt desc) [0...$limit]${articleSummaryProjection}`);
 
 export const articleAddressesQuery = defineQuery(`*[${articleFilter}] | order(_createdAt desc)${addressProjection}`);
 
@@ -46,7 +61,7 @@ export const articleSlugsQuery = defineQuery(`*[_type == "${sanityTypeOf.article
 export const songBySlugQuery = defineQuery(`*[_type == "${sanityTypeOf.song}" && slug.current == $slug][0]${songProjection}`);
 
 export const songListQuery = defineQuery(`{
-  "items": *[_type == "${sanityTypeOf.song}" && ${hasSlug}] | order(_createdAt desc) [$start...$end]${songProjection},
+  "items": *[_type == "${sanityTypeOf.song}" && ${hasSlug}] | order(_createdAt desc) [$start...$end]${songSummaryProjection},
   "total": count(*[_type == "${sanityTypeOf.song}" && ${hasSlug}])
 }`);
 

@@ -8,6 +8,7 @@ import type {
   LinkItem as SanityLinkItem,
   LinkList as SanityLinkList,
 } from "../../../@types/sanity/sanity.types";
+import type { DigestSource } from "@/lib/model/excerpt";
 
 export type ResolveReferences<T, R extends { [K in keyof T]?: unknown }> = Omit<T, keyof R> & R;
 
@@ -21,10 +22,14 @@ export type SanitySongResolved = ResolveReferences<
   SanitySong, { tags?: (SanityTag | null)[]; }
 >;
 
+// 一覧の項目。本文の代わりに、抜粋と文字数に要る原文の先頭と長さを持つ（曲は description が本文）
+export type SanityBlogPostSummaryResolved = Omit<SanityBlogPostResolved, "body"> & { digestSource: DigestSource };
+export type SanitySongSummaryResolved = Omit<SanitySongResolved, "description" | "lyrics"> & { digestSource: DigestSource };
+
 export type SanityPostListResolved = ResolveReferences<
   SanityPostList,
   {
-    posts?: (SanityBlogPostResolved | null)[];
+    posts?: (SanityBlogPostSummaryResolved | null)[];
     tags?: (SanityTag | null)[];
   }
 >;
@@ -32,10 +37,16 @@ export type SanityPostListResolved = ResolveReferences<
 export type SanityMusicAlbumResolved = ResolveReferences<
   SanityMusicAlbum,
   {
-    tracks?: (SanitySongResolved | null)[];
+    tracks?: (SanitySongSummaryResolved | null)[];
     tags?: (SanityTag | null)[];
   }
 >;
+
+export type SanityContentSummaryResolved =
+  | SanityBlogPostSummaryResolved
+  | SanitySongSummaryResolved
+  | SanityPostListResolved
+  | SanityMusicAlbumResolved;
 
 export type SanityGlobalSettingsResolved = ResolveReferences<
   SanityGlobalSettings,

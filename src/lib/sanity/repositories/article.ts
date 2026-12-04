@@ -7,11 +7,11 @@ import {
   relatedArticlesQuery,
 } from "../queries";
 import { toAddress, toArticleSummary, toBlogPost } from "../mappers";
-import type { SanityBlogPostResolved } from "../types";
+import type { SanityBlogPostSummaryResolved } from "../types";
 import { sliceOf, type ClientFor } from "../fetchOptions";
 import { slugLookup } from "./capabilities";
 
-type ArticlePage = { items: SanityBlogPostResolved[]; total: number };
+type ArticlePage = { items: SanityBlogPostSummaryResolved[]; total: number };
 type Address = { _type: string; slug: string };
 
 export const createSanityArticleRepository = (clientFor: ClientFor): ArticleRepository => ({
@@ -27,7 +27,7 @@ export const createSanityArticleRepository = (clientFor: ClientFor): ArticleRepo
 
   async related(article, limit, ctx) {
     const tagSlugs = article.tags.map((tag) => tag.slug);
-    const entries = await clientFor(ctx).fetch<SanityBlogPostResolved[]>(
+    const entries = await clientFor(ctx).fetch<SanityBlogPostSummaryResolved[]>(
       relatedArticlesQuery,
       { slug: article.slug, tagSlugs, limit },
     );

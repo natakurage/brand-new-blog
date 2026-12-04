@@ -1,8 +1,9 @@
 import type { SearchQuery, SearchRepository, SearchSort } from "@/lib/model/repository";
-import { contentKinds, type ContentKind } from "@/lib/model/types";
+import { contentKinds } from "@/lib/model/types";
 import { searchAddressesQueries, searchQueries } from "../queries";
 import { toAddress, toContentSummary } from "../mappers";
-import { sanityTypeOf, type SanityEntryOf } from "../kinds";
+import { sanityTypeOf } from "../kinds";
+import type { SanityContentSummaryResolved } from "../types";
 import { sliceOf, type ClientFor } from "../fetchOptions";
 import { textQueryOf } from "../search";
 
@@ -38,7 +39,7 @@ export const createSanitySearchRepository = (clientFor: ClientFor): SearchReposi
     if (!params) {
       return { items: [], total: 0 };
     }
-    const result = await clientFor(ctx).fetch<{ items: SanityEntryOf[ContentKind][]; total: number }>(
+    const result = await clientFor(ctx).fetch<{ items: SanityContentSummaryResolved[]; total: number }>(
       searchQueries[sortOf(query, params)],
       { ...params, ...sliceOf(page) },
     );

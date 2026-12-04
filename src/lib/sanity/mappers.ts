@@ -7,7 +7,6 @@ import type {
   ArticleMeta,
   ArticleSummary,
   BlogPost,
-  ContentKind,
   ContentSummary,
   GlobalSettings,
   ImageAsset,
@@ -21,17 +20,20 @@ import type {
   Tag,
 } from "@/lib/model/types";
 import type { CcLicenseId, License } from "@/lib/model/license";
-import { digestOf } from "@/lib/model/excerpt";
+import { digestOf, digestSourceOf } from "@/lib/model/excerpt";
 import type {
   SanityBlogPostResolved,
+  SanityBlogPostSummaryResolved,
+  SanityContentSummaryResolved,
   SanityGlobalSettingsResolved,
   SanityImageAssetResolved,
   SanityLinkListResolved,
   SanityMusicAlbumResolved,
   SanityPostListResolved,
   SanitySongResolved,
+  SanitySongSummaryResolved,
 } from "./types";
-import { kindOfSanityType, type SanityEntryOf } from "./kinds";
+import { kindOfSanityType } from "./kinds";
 
 // Sanity の文書の形を知っているのは、このファイルと queries.ts だけにする
 
@@ -71,7 +73,7 @@ const toImageAsset = (asset?: SanityImageAssetResolved): ImageAsset | undefined 
   asset?.url && asset.width && asset.height ? { url: asset.url, width: asset.width, height: asset.height } : undefined
 );
 
-const toArticleMeta = (entry: SanityBlogPostResolved): ArticleMeta => ({
+const toArticleMeta = (entry: Omit<SanityBlogPostResolved, "body">): ArticleMeta => ({
   kind: "article",
   title: entry.title ?? "Untitled Article",
   slug: slugOf(entry),
@@ -83,17 +85,18 @@ const toArticleMeta = (entry: SanityBlogPostResolved): ArticleMeta => ({
   license: toLicense(entry.licenseSelect, entry.license),
 });
 
-export const toArticleSummary = (entry: SanityBlogPostResolved): ArticleSummary => ({
+export const toArticleSummary = (entry: SanityBlogPostSummaryResolved): ArticleSummary => ({
   ...toArticleMeta(entry),
-  ...digestOf(entry.body ?? ""),
+  ...digestOf(entry.digestSource),
 });
 
 export const toBlogPost = (entry: SanityBlogPostResolved): BlogPost => ({
-  ...toArticleSummary(entry),
+  ...toArticleMeta(entry),
+  ...digestOf(digestSourceOf(entry.body ?? "")),
   content: entry.body ?? "",
 });
 
-const toSongMeta = (entry: SanitySongResolved): SongMeta => ({
+const toSongMeta = (entry: Omit<SanitySongResolved, "description" | "lyrics">): SongMeta => ({
   kind: "song",
   title: entry.title ?? "Untitled Song",
   slug: slugOf(entry),
@@ -109,13 +112,14 @@ const toSongMeta = (entry: SanitySongResolved): SongMeta => ({
 });
 
 // CMS の曲の description は長い Markdown で、本文にあたるため content に入れる
-export const toSongSummary = (entry: SanitySongResolved): SongSummary => ({
+export const toSongSummary = (entry: SanitySongSummaryResolved): SongSummary => ({
   ...toSongMeta(entry),
-  ...digestOf(entry.description ?? ""),
+  ...digestOf(entry.digestSource),
 });
 
 export const toSong = (entry: SanitySongResolved): Song => ({
-  ...toSongSummary(entry),
+  ...toSongMeta(entry),
+  ...digestOf(digestSourceOf(entry.description ?? "")),
   content: entry.description ?? "",
   lyrics: entry.lyrics,
 });
@@ -167,7 +171,7 @@ export const toAddress = ({ _type, slug }: { _type: string; slug: string }): Add
   return { kind, slug };
 };
 
-export const toContentSummary = (entry: SanityEntryOf[ContentKind]): ContentSummary => {
+export const toContentSummary = (entry: SanityContentSummaryResolved): ContentSummary => {
   switch (entry._type) {
     case "blogPost":
       return toArticleSummary(entry);

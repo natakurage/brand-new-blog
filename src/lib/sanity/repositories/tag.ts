@@ -1,8 +1,8 @@
 import type { TagRepository } from "@/lib/model/repository";
-import type { ContentKind } from "@/lib/model/types";
 import { allTagsQuery, taggedAddressesQuery, taggedListQuery, tagBySlugQuery, tagSlugsQuery } from "../queries";
 import { toAddress, toContentSummary, toTag } from "../mappers";
 import type { SanityEntryOf } from "../kinds";
+import type { SanityContentSummaryResolved } from "../types";
 import { sliceOf, type ClientFor } from "../fetchOptions";
 import { slugLookup } from "./capabilities";
 
@@ -16,7 +16,7 @@ export const createSanityTagRepository = (clientFor: ClientFor): TagRepository =
   },
 
   async tagged(tagSlug, page, ctx) {
-    const result = await clientFor(ctx).fetch<{ items: SanityEntryOf[ContentKind][]; total: number }>(
+    const result = await clientFor(ctx).fetch<{ items: SanityContentSummaryResolved[]; total: number }>(
       taggedListQuery,
       { tagSlug, ...sliceOf(page) },
     );
